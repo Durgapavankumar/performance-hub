@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Monitoring System — Durga</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Barlow+Condensed:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --bg:      #0a0a08;
+  --bg2:     #111110;
+  --bg3:     #1a1a18;
+  --bg4:     #222220;
+  --line:    rgba(255,255,255,0.06);
+  --line2:   rgba(255,255,255,0.12);
+  --line3:   rgba(255,255,255,0.2);
+  --text:    #e8e6df;
+  --muted:   #7a7870;
+  --dim:     #3a3a38;
+  --gold:    #d4a84b;
+  --gold2:   #f0c96a;
+  --gold3:   rgba(212,168,75,0.08);
+  --red:     #c94040;
+  --red2:    #e85555;
+  --green:   #4a9c6a;
+  --green2:  #5dbf83;
+  --blue:    #4a7ab5;
+  --blue2:   #6b9fd4;
+  --amber:   #c47c2a;
+  --amber2:  #e8962a;
+  --display: 'Bebas Neue', sans-serif;
+  --cond:    'Barlow Condensed', sans-serif;
+  --body:    'Barlow', sans-serif;
+  --mono:    'Share Tech Mono', monospace;
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 1.5rem 8rem;
+}
+
+/* HEADER */
+.masthead {
+  padding: 2.5rem 0 1.5rem;
+  border-bottom: 1px solid var(--line2);
+  margin-bottom: 0;
+  position: relative;
+  overflow: hidden;
+}
+.masthead::before {
+  content: 'MONITOR';
+  position: absolute;
+  right: -2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--display);
+  font-size: 12rem;
+  color: rgba(255,255,255,0.02);
+  pointer-events: none;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.masthead-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 2rem;
+}
+.masthead-eyebrow {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+.masthead h1 {
+  font-family: var(--display);
+  font-size: 5.5rem;
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+.masthead h1 .accent { color: var(--gold); }
+.masthead-meta { text-align: right; }
+.meta-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-bottom: 0.4rem;
+}
+.meta-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.meta-val { font-family: var(--display); font-size: 1.8rem; line-height: 1; color: var(--gold); }
+.masthead-sub {
+  margin-top: 0.8rem;
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+}
+
+/* NAV */
+.nav-bar {
+  display: flex;
+  border-bottom: 1px solid var(--line2);
+  overflow-x: auto;
+  gap: 0;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 100;
+}
+.nav-bar::-webkit-scrollbar { height: 0; }
+.nb {
+  font-family: var(--cond);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 11px 16px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.nb:hover { color: var(--text); }
+.nb.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* SECTIONS */
+.sec { display: none; padding: 2rem 0; }
+.sec.active { display: block; }
+
+.sec-title {
+  font-family: var(--display);
+  font-size: 2.5rem;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+  line-height: 1;
+}
+.sec-title .g { color: var(--gold); }
+.sec-subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line2);
+}
+
+/* CARDS */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--line2);
+  border-radius: 2px;
+  padding: 1.2rem 1.4rem;
+}
+.card.full { margin-bottom: 1rem; }
+.card.gold-border { border-left: 3px solid var(--gold); border-radius: 0 2px 2px 0; }
+.card.red-border { border-left: 3px solid var(--red); border-radius: 0 2px 2px 0; }
+.card.green-border { border-left: 3px solid var(--green); border-radius: 0 2px 2px 0; }
+.card-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+.card-label.r { color: var(--red2); }
+.card-label.g { color: var(--green2); }
+.card-label.b { color: var(--blue2); }
+.card h3 {
+  font-family: var(--cond);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+.card p { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.card strong { color: var(--text); font-weight: 500; }
+
+/* GRIDS */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 0.8rem; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; margin-bottom: 0.8rem; }
+.g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; margin-bottom: 1rem; border: 1px solid var(--line2); border-radius: 2px; overflow: hidden; }
+
+/* METRIC STRIP */
+.mstrip {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 0;
+  border: 1px solid var(--line2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+.ms {
+  padding: 0.9rem 0.8rem;
+  border-right: 1px solid var(--line);
+  text-align: center;
+  background: var(--bg2);
+}
+.ms:last-child { border-right: none; }
+.ms-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+.ms-val { font-family: var(--display); font-size: 1.6rem; line-height: 1; color: var(--text); }
+.ms-val.g { color: var(--green2); }
+.ms-val.a { color: var(--amber2); }
+.ms-val.r { color: var(--red2); }
+.ms-sub { font-size: 9px; color: var(--muted); margin-top: 0.15rem; font-family: var(--mono); }
+
+/* TABLES */
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl thead th {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.5rem 0.8rem;
+  text-align: left;
+  background: var(--bg3);
+  border-bottom: 1px solid var(--line2);
+  font-weight: 400;
+}
+.tbl tbody td {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  vertical-align: top;
+}
+.tbl tbody tr:last-child td { border-bottom: none; }
+.tbl tbody tr:hover td { background: rgba(255,255,255,0.015); }
+.tbl td .sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; font-style: italic; }
+.m { font-family: var(--mono); font-size: 11px; }
+.g2c .g { color: var(--green2); }
+.g2c .a { color: var(--amber2); }
+.g2c .r { color: var(--red2); }
+
+/* CHECKIN FORM STYLE */
+.checkin-section { margin-bottom: 1.4rem; }
+.cs-header {
+  font-family: var(--cond);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 0.5rem 1rem;
+  background: var(--bg3);
+  border: 1px solid var(--line2);
+  border-bottom: none;
+}
+.cs-body {
+  border: 1px solid var(--line2);
+  background: var(--bg2);
+  padding: 1rem;
+}
+.field-row { margin-bottom: 0.8rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.field-row.single { grid-template-columns: 1fr; }
+.field-row.triple { grid-template-columns: 1fr 1fr 1fr; }
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.field label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.field-input {
+  background: var(--bg3);
+  border: 1px solid var(--line2);
+  border-radius: 2px;
+  padding: 0.45rem 0.7rem;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11px;
+  width: 100%;
+  cursor: default;
+}
+.field-note { font-size: 10.5px; color: var(--muted); font-style: italic; line-height: 1.5; }
+
+/* SCORE SCALE */
+.score-scale {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--line2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+.score-cell {
+  flex: 1;
+  text-align: center;
+  padding: 6px 4px;
+  border-right: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+.score-cell:last-child { border-right: none; }
+.score-cell .sc-num { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.score-cell .sc-label { font-size: 8px; color: var(--muted); }
+.sc1,.sc2 { background: rgba(201,64,64,0.1); color: var(--red2); }
+.sc3,.sc4 { background: rgba(196,124,42,0.1); color: var(--amber2); }
+.sc5,.sc6 { background: rgba(196,124,42,0.08); color: var(--amber); }
+.sc7,.sc8 { background: rgba(74,156,106,0.08); color: var(--green); }
+.sc9,.sc10 { background: rgba(74,156,106,0.15); color: var(--green2); }
+
+/* DECISION TREE */
+.decision-block {
+  border: 1px solid var(--line2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 0.8rem;
+}
+.db-trigger {
+  background: var(--bg3);
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--line2);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.db-trigger .dt-icon {
+  font-family: var(--mono);
+  font-size: 9px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.dt-red { background: rgba(201,64,64,0.15); color: var(--red2); }
+.dt-amber { background: rgba(196,124,42,0.15); color: var(--amber2); }
+.dt-green { background: rgba(74,156,106,0.15); color: var(--green2); }
+.dt-blue { background: rgba(74,122,181,0.15); color: var(--blue2); }
+.db-trigger h4 {
+  font-family: var(--cond);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.db-condition {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  margin-left: auto;
+  white-space: nowrap;
+}
+.db-body { padding: 0.9rem 1rem; background: var(--bg2); }
+.db-body p { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin-bottom: 0.5rem; }
+.db-body p:last-child { margin-bottom: 0; }
+.db-body strong { color: var(--text); font-weight: 500; }
+.db-action {
+  background: var(--bg3);
+  border: 1px solid var(--line2);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 2px 2px 0;
+  padding: 0.6rem 0.9rem;
+  font-size: 12px;
+  color: var(--text);
+  margin-top: 0.7rem;
+}
+.db-action .da-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+
+/* MEASUREMENT PROTOCOL */
+.measure-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 0;
+  border: 1px solid var(--line2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.mg { padding: 1rem; border-right: 1px solid var(--line); background: var(--bg2); }
+.mg:last-child { border-right: none; }
+.mg .mg-body { font-family: var(--display); font-size: 2rem; line-height: 1; color: var(--gold); margin: 0.3rem 0; }
+.mg .mg-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+.mg .mg-note { font-size: 11px; color: var(--muted); line-height: 1.55; margin-top: 0.3rem; }
+
+/* PHOTO PROTOCOL */
+.photo-angles {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 0;
+  border: 1px solid var(--line2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.pa { padding: 1rem 0.8rem; border-right: 1px solid var(--line); background: var(--bg2); text-align: center; }
+.pa:last-child { border-right: none; }
+.pa .pa-num {
+  font-family: var(--display);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--dim);
+  margin-bottom: 0.3rem;
+}
+.pa .pa-name { font-family: var(--cond); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); margin-bottom: 0.4rem; }
+.pa ul { list-style: none; text-align: left; }
+.pa ul li { font-size: 11px; color: var(--muted); padding: 2px 0 2px 0.7rem; position: relative; line-height: 1.5; }
+.pa ul li::before { content: '—'; position: absolute; left: 0; font-size: 8px; color: var(--dim); }
+
+/* PSYCHOLOGY */
+.psych-block {
+  border: 1px solid var(--line2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 0.8rem;
+}
+.psych-header {
+  background: var(--bg3);
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--line2);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.psych-header .psych-num {
+  font-family: var(--display);
+  font-size: 1.8rem;
+  color: var(--gold);
+  line-height: 1;
+  flex-shrink: 0;
+}
+.psych-header h4 {
+  font-family: var(--cond);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.psych-body { padding: 0.9rem 1rem; background: var(--bg2); font-size: 12.5px; color: var(--muted); line-height: 1.75; }
+.psych-body strong { color: var(--text); font-weight: 500; }
+.psych-body em { color: var(--gold); font-style: normal; }
+
+/* REVIEW */
+.review-phases {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 0;
+  border: 1px solid var(--line2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.rp { padding: 1.1rem 0.9rem; border-right: 1px solid var(--line); background: var(--bg2); }
+.rp:last-child { border-right: none; }
+.rp .rp-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+.rp .rp-title { font-family: var(--cond); font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 0.5rem; }
+.rp ul { list-style: none; }
+.rp ul li { font-size: 11px; color: var(--muted); padding: 2px 0 2px 0.8rem; position: relative; line-height: 1.5; }
+.rp ul li::before { content: '·'; position: absolute; left: 0; color: var(--gold); }
+
+/* DAILY LOG TABLE */
+.log-wrapper { border: 1px solid var(--line2); border-radius: 2px; overflow: hidden; margin-bottom: 1rem; }
+.log-header { background: var(--bg3); padding: 0.5rem 1rem; border-bottom: 1px solid var(--line2); display: flex; align-items: center; justify-content: space-between; }
+.log-header h4 { font-family: var(--cond); font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text); }
+.log-tag { font-family: var(--mono); font-size: 8px; color: var(--muted); }
+
+/* INSIGHT BOX */
+.insight {
+  background: var(--gold3);
+  border: 1px solid rgba(212,168,75,0.2);
+  border-radius: 2px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.8rem;
+}
+.insight .ins-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+.insight p { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.insight strong { color: var(--gold2); font-weight: 500; }
+
+/* RULE LIST */
+.rule-ol { list-style: none; counter-reset: rules; }
+.rule-ol li {
+  counter-increment: rules;
+  padding: 0.6rem 0.8rem 0.6rem 2.2rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+  position: relative;
+  line-height: 1.6;
+}
+.rule-ol li:last-child { border-bottom: none; }
+.rule-ol li::before {
+  content: counter(rules, decimal-leading-zero);
+  position: absolute;
+  left: 0.5rem;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--gold);
+  top: 0.65rem;
+}
+.rule-ol li strong { color: var(--text); font-weight: 500; }
+
+@media (max-width: 640px) {
+  body { padding: 0 0.8rem 5rem; }
+  .masthead h1 { font-size: 3.5rem; }
+  .masthead-inner { grid-template-columns: 1fr; }
+  .mstrip, .g4 { grid-template-columns: repeat(3,1fr); }
+  .g2, .g3, .measure-grid, .review-phases { grid-template-columns: 1fr; }
+  .photo-angles { grid-template-columns: 1fr 1fr; }
+  .field-row, .field-row.triple { grid-template-columns: 1fr; }
+  .hrv-decision, .phase-row { grid-template-columns: 1fr; }
+}
+
+@media print {
+  body { background: #fff; color: #111; max-width: 100%; padding: 1rem; }
+  .nav-bar { display: none; }
+  .sec { display: block !important; page-break-before: always; }
+  :root { --bg:#fff; --bg2:#f5f5f0; --bg3:#eeeee8; --text:#111; --muted:#555; --line:rgba(0,0,0,0.1); --line2:rgba(0,0,0,0.18); }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <div class="masthead-eyebrow">Performance Monitoring System · 12-Week Block · Athlete: Durga Pavan Kumar</div>
+      <h1>ATHLETE<br><span class="accent">MONITOR</span></h1>
+      <p class="masthead-sub">Data-driven accountability infrastructure. Every metric tracked with purpose. Every number connected to a decision. No vanity data — only signal.</p>
+    </div>
+    <div class="masthead-meta">
+      <div class="meta-row"><span class="meta-label">Version</span><span class="meta-val">V1.0</span></div>
+      <div class="meta-row"><span class="meta-label">Start Week</span><span class="meta-val">W01</span></div>
+      <div class="meta-row"><span class="meta-label">Block Length</span><span class="meta-val">12W</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <button class="nb active" onclick="show('weekly')">Weekly Check-in</button>
+  <button class="nb" onclick="show('photos')">Photo Protocol</button>
+  <button class="nb" onclick="show('measurements')">Measurements</button>
+  <button class="nb" onclick="show('decisions')">Decision Guide</button>
+  <button class="nb" onclick="show('monthly')">Monthly Review</button>
+  <button class="nb" onclick="show('psychology')">Psychology</button>
+</nav>
+
+<!-- ════════════════════════════════
+     WEEKLY CHECK-IN
+════════════════════════════════ -->
+<div class="sec active" id="weekly">
+  <div class="sec-title">WEEKLY <span class="g">CHECK-IN</span></div>
+  <div class="sec-subtitle">Every Sunday morning. Same time. Same conditions. No exceptions.</div>
+
+  <div class="card full gold-border">
+    <div class="card-label">Non-negotiable protocol</div>
+    <h3>The Sunday Check-in Ritual</h3>
+    <p>Complete this every Sunday, <strong>before eating or drinking anything, after your first void of the day, wearing the same clothing (or none)</strong>. Same scale, same position on the floor, same time within a 30-minute window. Any deviation in protocol invalidates the comparison. This is not a weigh-in — it is a data collection event. Treat it like one.</p>
+  </div>
+
+  <!-- SECTION 1: BODYWEIGHT -->
+  <div class="checkin-section">
+    <div class="cs-header">01 · Bodyweight Tracking</div>
+    <div class="cs-body">
+      <div class="field-row triple">
+        <div class="field">
+          <label>Sunday AM Weight (kg)</label>
+          <div class="field-input">___ . ___ kg</div>
+          <div class="field-note">Weigh 3× — take the median, not the average. If spread > 0.3kg, re-weigh tomorrow.</div>
+        </div>
+        <div class="field">
+          <label>7-Day Average (Mon–Sun)</label>
+          <div class="field-input">___ . ___ kg</div>
+          <div class="field-note">Calculate from daily morning weights. This is your real number. Sunday weigh-in alone is noise.</div>
+        </div>
+        <div class="field">
+          <label>Change vs Last Week (7d avg)</label>
+          <div class="field-input">+ / − ___ kg</div>
+          <div class="field-note">Target: −0.3 to −0.5 kg/week in cut. If outside this range, see Decision Guide.</div>
+        </div>
+      </div>
+
+      <div class="card" style="background:var(--bg3);border-color:var(--line2);margin-top:0.8rem;">
+        <div class="card-label b">Understanding bodyweight fluctuation</div>
+        <p>Day-to-day fluctuations of ±1.5–2.5 kg are <strong>completely normal</strong> and reflect: food volume in the gut (400g–1.2kg), water retention from high-sodium or high-carb meals, hormonal water retention (weekly cycles for all athletes), creatine-driven intramuscular water, glycogen depletion vs repletion. <strong>You are not tracking day-to-day weight. You are tracking the 7-day rolling average trend over weeks.</strong> A single bad reading means nothing. Four consecutive weeks of rising average means everything.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: LIFT NUMBERS -->
+  <div class="checkin-section">
+    <div class="cs-header">02 · Key Lift Log</div>
+    <div class="cs-body">
+      <div class="insight">
+        <div class="ins-label">How to log lifts meaningfully</div>
+        <p>Log the <strong>load × reps × sets × RPE</strong> for every main compound, every session. Do not just log "bench: 80kg." Log "bench: 80kg × 8, 80kg × 7, 80kg × 7 — RPE 8, session recovery 62%." The context is the data. A 80kg × 8 at RPE 7 on a green day is different from 80kg × 6 at RPE 9 on a red day — the second is not a regression, it's a measurement artefact.</p>
+      </div>
+
+      <table class="tbl">
+        <thead><tr><th>Lift</th><th>Week Load × Sets × Reps</th><th>Top Set RPE</th><th>Whoop Recovery</th><th>vs Last Week</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Bench Press</strong><div class="sub">Tuesday · Push A</div></td><td class="m">___ kg × _× _</td><td class="m">RPE ___</td><td class="m">___%</td><td class="m g">↑ / → / ↓</td><td style="font-size:11px;color:var(--muted)">____________</td></tr>
+          <tr><td><strong>Deadlift</strong><div class="sub">Wednesday · Pull A</div></td><td class="m">___ kg × _× _</td><td class="m">RPE ___</td><td class="m">___%</td><td class="m g">↑ / → / ↓</td><td style="font-size:11px;color:var(--muted)">____________</td></tr>
+          <tr><td><strong>Back Squat</strong><div class="sub">Friday · Legs A</div></td><td class="m">___ kg × _× _</td><td class="m">RPE ___</td><td class="m">___%</td><td class="m g">↑ / → / ↓</td><td style="font-size:11px;color:var(--muted)">____________</td></tr>
+          <tr><td><strong>OHP (Standing)</strong><div class="sub">Saturday · Upper</div></td><td class="m">___ kg × _× _</td><td class="m">RPE ___</td><td class="m">___%</td><td class="m g">↑ / → / ↓</td><td style="font-size:11px;color:var(--muted)">____________</td></tr>
+          <tr><td><strong>Pull-Up / Lat Pulldown</strong><div class="sub">Wednesday · Pull A</div></td><td class="m">___ kg × _× _</td><td class="m">RPE ___</td><td class="m">___%</td><td class="m g">↑ / → / ↓</td><td style="font-size:11px;color:var(--muted)">____________</td></tr>
+        </tbody>
+      </table>
+
+      <div class="g2" style="margin-top:0.8rem;">
+        <div class="card" style="background:var(--bg3);">
+          <div class="card-label">What "meaningful progression" looks like</div>
+          <p>More reps at the same weight. Same reps at higher weight. Same reps and weight at lower RPE. <strong>All three count equally as progression.</strong> An athlete who goes from 80kg × 6 at RPE 9 to 80kg × 8 at RPE 8 has progressed — even though the load didn't move. Log RPE with every set. It makes silent progress visible.</p>
+        </div>
+        <div class="card" style="background:var(--bg3);">
+          <div class="card-label r">When strength appears to drop</div>
+          <p>Before concluding regression: check recovery score that day (was it Red?), check sleep duration (under 6h?), check calories (were you under by 500+ the day before?). <strong>Most "strength drops" are measurement artefacts caused by poor recovery conditions, not real detraining.</strong> Two consecutive weeks of drops on green days = genuine signal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: SUBJECTIVE SCORES -->
+  <div class="checkin-section">
+    <div class="cs-header">03 · Subjective Performance Scores</div>
+    <div class="cs-body">
+      <div class="insight">
+        <div class="ins-label">Why subjective data matters as much as objective</div>
+        <p>Your subjective scores, when tracked consistently over weeks, become <strong>leading indicators</strong> that predict objective performance changes 5–7 days in advance. A week of 5/10 energy scores reliably precedes a week of stalled lifts. A week of 8/10 mood reliably precedes PRs. Tracking subjective data is not journalling — it's predictive analytics.</p>
+      </div>
+
+      <div class="card-label" style="margin-bottom:0.5rem;">Rate each 1–10. Use the scale below as reference.</div>
+      <div class="score-scale">
+        <div class="score-cell sc1"><div class="sc-num">1</div><div class="sc-label">Collapsed</div></div>
+        <div class="score-cell sc2"><div class="sc-num">2</div><div class="sc-label">Very bad</div></div>
+        <div class="score-cell sc3"><div class="sc-num">3</div><div class="sc-label">Poor</div></div>
+        <div class="score-cell sc4"><div class="sc-num">4</div><div class="sc-label">Below avg</div></div>
+        <div class="score-cell sc5"><div class="sc-num">5</div><div class="sc-label">Average</div></div>
+        <div class="score-cell sc6"><div class="sc-num">6</div><div class="sc-label">Decent</div></div>
+        <div class="score-cell sc7"><div class="sc-num">7</div><div class="sc-label">Good</div></div>
+        <div class="score-cell sc8"><div class="sc-num">8</div><div class="sc-label">Great</div></div>
+        <div class="score-cell sc9"><div class="sc-num">9</div><div class="sc-label">Excellent</div></div>
+        <div class="score-cell sc10"><div class="sc-num">10</div><div class="sc-label">Peak</div></div>
+      </div>
+
+      <div class="field-row" style="margin-top:0.8rem;">
+        <div class="field">
+          <label>Energy (weekly average)</label>
+          <div class="field-input">___ / 10</div>
+          <div class="field-note">How energised did you feel across the week? Average across all 7 days, not just training days.</div>
+        </div>
+        <div class="field">
+          <label>Recovery Quality</label>
+          <div class="field-input">___ / 10</div>
+          <div class="field-note">How recovered did you feel going into each training session? Average across the 4 training days.</div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Mood / Stress (1=high stress, 10=very calm)</label>
+          <div class="field-input">___ / 10</div>
+          <div class="field-note">Inverted scale: high score = low stress / positive mindset. Include job search stress.</div>
+        </div>
+        <div class="field">
+          <label>Training Performance</label>
+          <div class="field-input">___ / 10</div>
+          <div class="field-note">How well did your sessions feel? Were you focused, motivated, hitting targets? Your gut read.</div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Sleep Quality (subjective)</label>
+          <div class="field-input">___ / 10</div>
+          <div class="field-note">Different from Whoop data — this is how refreshed you felt on waking, not just duration.</div>
+        </div>
+        <div class="field">
+          <label>Hunger / Appetite (1=never hungry, 10=always starving)</label>
+          <div class="field-input">___ / 10</div>
+          <div class="field-note">Chronic high hunger (8–10) suggests deficit too aggressive. Low hunger (1–3) with no progress = underreporting food.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: SLEEP & WHOOP -->
+  <div class="checkin-section">
+    <div class="cs-header">04 · Sleep & Whoop Summary</div>
+    <div class="cs-body">
+      <div class="field-row triple">
+        <div class="field">
+          <label>Week Avg Sleep Duration</label>
+          <div class="field-input">___ h ___ min</div>
+          <div class="field-note">Target: ≥7h30m average. Pull from Whoop weekly summary.</div>
+        </div>
+        <div class="field">
+          <label>Week Avg HRV</label>
+          <div class="field-input">___ ms</div>
+          <div class="field-note">Target: trending toward 54ms by week 12. Check weekly trend arrow in Whoop app.</div>
+        </div>
+        <div class="field">
+          <label>Week Avg Recovery %</label>
+          <div class="field-input">___%</div>
+          <div class="field-note">Target: ≥60% weekly average. Below 45% = intervention required (see Decision Guide).</div>
+        </div>
+      </div>
+      <div class="field-row triple">
+        <div class="field">
+          <label>Green Days This Week</label>
+          <div class="field-input">___ / 7 days</div>
+          <div class="field-note">Target: ≥4 green days per week by week 4.</div>
+        </div>
+        <div class="field">
+          <label>Avg SWS (Deep Sleep)</label>
+          <div class="field-input">___ h ___ min</div>
+          <div class="field-note">Target: ≥1h50m average. Below 1h30m = sleep protocol failure. Review the evening timeline.</div>
+        </div>
+        <div class="field">
+          <label>Nights Under 7 Hours</label>
+          <div class="field-input">___ nights</div>
+          <div class="field-note">Target: ≤1 per week. Currently averaging 3–4. This is the #1 fix for the next 12 weeks.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: NUTRITION -->
+  <div class="checkin-section">
+    <div class="cs-header">05 · Nutritional Adherence</div>
+    <div class="cs-body">
+      <div class="field-row triple">
+        <div class="field">
+          <label>Days Hitting Protein Target (180g)</label>
+          <div class="field-input">___ / 7 days</div>
+          <div class="field-note">Target: 7/7 every week. 5/7 is acceptable in weeks 1–2 while adjusting. Below 5/7 = track every gram.</div>
+        </div>
+        <div class="field">
+          <label>Training Day Calories Hit</label>
+          <div class="field-input">___ / ___ training days</div>
+          <div class="field-note">Target: within ±100 kcal of 2,460 kcal on all 3–4 training days.</div>
+        </div>
+        <div class="field">
+          <label>Cheat Meals This Week</label>
+          <div class="field-input">___ meals</div>
+          <div class="field-note">Target: max 1 per week (Saturday evening only). 2+ = weekly deficit likely broken. Log it honestly.</div>
+        </div>
+      </div>
+      <div class="field-row single">
+        <div class="field">
+          <label>Nutrition notes / deviations</label>
+          <div class="field-input" style="min-height:40px;"></div>
+          <div class="field-note">Note any meals that were significantly off-plan. Context matters: business lunch, illness, social event. Record without judgement, then plan the correction.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: WEEKLY SUMMARY SCORE -->
+  <div class="checkin-section">
+    <div class="cs-header">06 · Weekly Summary Score</div>
+    <div class="cs-body">
+      <div class="insight">
+        <div class="ins-label">Calculate your Weekly Performance Score (WPS)</div>
+        <p>Add your five subjective scores (energy + recovery + mood + training + sleep quality). <strong>Maximum: 50 points.</strong> WPS ≥40 = excellent week, maintain everything. WPS 30–39 = good week, one area needs attention. WPS 20–29 = difficult week, identify the primary limiter. WPS &lt;20 = intervention week — reduce training load, review sleep and nutrition, and identify the stress source. Track this number weekly. A consistent downtrend over 3 weeks is an injury/burnout warning.</p>
+      </div>
+      <div class="mstrip">
+        <div class="ms"><div class="ms-label">Energy</div><div class="ms-val">__ /10</div></div>
+        <div class="ms"><div class="ms-label">Recovery</div><div class="ms-val">__ /10</div></div>
+        <div class="ms"><div class="ms-label">Mood</div><div class="ms-val">__ /10</div></div>
+        <div class="ms"><div class="ms-label">Training</div><div class="ms-val">__ /10</div></div>
+        <div class="ms"><div class="ms-label">Sleep</div><div class="ms-val">__ /10</div></div>
+      </div>
+      <div class="field-row single" style="margin-top:0.5rem;">
+        <div class="field">
+          <label>WPS Total (out of 50) + One-line week summary</label>
+          <div class="field-input">WPS: ___ / 50 — ________________________________</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PHOTO PROTOCOL
+════════════════════════════════ -->
+<div class="sec" id="photos">
+  <div class="sec-title">PHOTO <span class="g">PROTOCOL</span></div>
+  <div class="sec-subtitle">Taken every 4 weeks (Week 1, 5, 9, 12). Same day, same conditions, no exceptions.</div>
+
+  <div class="card full gold-border">
+    <div class="card-label">Why 4 weeks, not weekly</div>
+    <h3>Physique change is invisible at the weekly scale. It's vivid at the monthly scale.</h3>
+    <p>Body composition changes so slowly that weekly photos produce <strong>zero useful information</strong> and significant emotional noise. A photo taken 7 days apart that looks "the same" demoralises you despite genuine ongoing change. A photo 4 weeks apart often shows dramatically clear progress. The athletes who take weekly photos and get discouraged are measuring the wrong time interval. Monthly photos are a professional standard for a reason.</p>
+  </div>
+
+  <!-- ANGLES -->
+  <div class="photo-angles">
+    <div class="pa">
+      <div class="pa-num">01</div>
+      <div class="pa-name">Front Relaxed</div>
+      <ul>
+        <li>Arms at sides, 1cm from body</li>
+        <li>Feet shoulder-width, toes forward</li>
+        <li>Face camera directly</li>
+        <li>Neutral expression, no flexing</li>
+        <li>Hands open, fingers pointing down</li>
+      </ul>
+    </div>
+    <div class="pa">
+      <div class="pa-num">02</div>
+      <div class="pa-name">Side (Right)</div>
+      <ul>
+        <li>90° from camera, right shoulder forward</li>
+        <li>Arms relaxed at sides</li>
+        <li>Do not push chest out</li>
+        <li>Natural standing posture</li>
+        <li>Both feet visible and flat</li>
+      </ul>
+    </div>
+    <div class="pa">
+      <div class="pa-num">03</div>
+      <div class="pa-name">Back Relaxed</div>
+      <ul>
+        <li>180° from camera</li>
+        <li>Same foot position as front</li>
+        <li>Arms slightly away from body</li>
+        <li>Capture full back width</li>
+        <li>Don't tense glutes or back</li>
+      </ul>
+    </div>
+    <div class="pa">
+      <div class="pa-num">04</div>
+      <div class="pa-name">Front Flexed</div>
+      <ul>
+        <li>Same position as Front Relaxed</li>
+        <li>Flex all muscles simultaneously</li>
+        <li>Same flex intensity each time</li>
+        <li>Note: flexing shows shape — relaxed shows fat</li>
+        <li>Both photos needed for full picture</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CONDITIONS -->
+  <div class="g2">
+    <div class="card">
+      <div class="card-label">Lighting protocol</div>
+      <h3>Same light source every time</h3>
+      <p>Natural side lighting (window to your left or right, not behind) shows muscle definition best. <strong>Avoid:</strong> overhead lighting (flattens physique), direct frontal flash (removes all definition), mixed natural + artificial (unpredictable across months). <strong>Do:</strong> use the same room, same window, same time of day, same curtain position. Write down your exact setup after week 1 and replicate it precisely every 4 weeks.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Background & setup</div>
+      <h3>Controlled, boring, consistent</h3>
+      <p>Blank wall, same colour background every time. <strong>Camera position:</strong> phone on a tripod or stable surface, lens at navel height (not held at face height — this distorts proportions). Same horizontal distance from the wall every time (measure it — 2.5m is a good standard). Wear the same shorts/underwear every time — exactly the same item. No filters, no colour correction, raw photo only.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Timing relative to food/water</div>
+      <h3>Sunday morning, same as weigh-in</h3>
+      <p>Take photos immediately after your Sunday morning weigh-in — <strong>before eating or drinking, after your first void.</strong> This is your most depleted, consistent state. Avoid taking photos after high-carb days (glycogen stores muscles), after alcohol (inflammation), or after high-sodium meals (water retention). The most "depressing" looking photos are often taken after low-carb days — that's consistency, not failure.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">How to compare accurately</div>
+      <h3>Side-by-side only, never from memory</h3>
+      <p>Human memory of visual appearance is <strong>completely unreliable</strong>. Always compare using actual side-by-side photos at the same size on the same screen. Look for: waist narrowing, shoulder-to-waist ratio improving, fuller muscle bellies, visible separation appearing. Do not try to compare Week 1 and Week 5 photos from memory 5 minutes apart. Put them literally side by side on one screen and spend 60 seconds observing systematically, area by area.</p>
+    </div>
+  </div>
+
+  <div class="card full" style="margin-top:0.5rem;">
+    <div class="card-label">Photo session checklist — Week 1, 5, 9, 12</div>
+    <ul class="rule-ol">
+      <li><strong>Sunday morning after weigh-in.</strong> No food or water yet. Same clothing (note the item and colour in your log permanently).</li>
+      <li><strong>Same room, same wall, same lighting source.</strong> Write the exact room setup in your Week 1 log and never deviate. Measure the distance from the wall (use a tape measure — 2.5m recommended).</li>
+      <li><strong>Phone on tripod at navel height.</strong> Not handheld. Not at face height. Navel height, horizontal. Use your phone's timer or remote.</li>
+      <li><strong>Take all 4 angles: Front Relaxed, Right Side, Back, Front Flexed.</strong> In that exact order, every time. Do not add or remove angles mid-block.</li>
+      <li><strong>Name files with week and date:</strong> W01_Front_2026-03-30.jpg. Store in a dedicated folder. Never rely on phone's camera roll for comparison — the scroll is too unpredictable.</li>
+      <li><strong>Compare immediately after taking Week 5 photos</strong> — place W01 and W05 side by side on your device and spend 3 minutes observing. Write one sentence about what you see. This is your progress note.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     MEASUREMENTS
+════════════════════════════════ -->
+<div class="sec" id="measurements">
+  <div class="sec-title">MEASUREMENT <span class="g">PROTOCOL</span></div>
+  <div class="sec-subtitle">Every 4 weeks, on the same day as photos. Use a fabric tape measure — never a metal one.</div>
+
+  <div class="measure-grid">
+    <div class="mg">
+      <div class="mg-label">Measurement frequency</div>
+      <div class="mg-body">4-WEEK</div>
+      <div class="mg-note">Same as photos. Weekly measurements create noise, not signal. A 0.5cm difference week-to-week is within measurement error. A 1cm difference over 4 weeks is real data.</div>
+    </div>
+    <div class="mg">
+      <div class="mg-label">Sites measured</div>
+      <div class="mg-body">8 SITES</div>
+      <div class="mg-note">Chest, waist, hips, right arm flexed, right arm relaxed, right thigh, right calf, neck. Eight sites covers all major muscle groups and the primary fat-loss indicator (waist).</div>
+    </div>
+    <div class="mg">
+      <div class="mg-label">Tape tension</div>
+      <div class="mg-body">SNUG</div>
+      <div class="mg-note">Tape should be snug enough that you can slide a finger underneath — not tight, not loose. Inconsistent tension is the most common measurement error. Same pressure every time.</div>
+    </div>
+  </div>
+
+  <table class="tbl" style="margin-bottom:1rem;">
+    <thead>
+      <tr><th>Site</th><th>Measurement Point</th><th>Tape Position</th><th>Interpretation</th><th>Wk 1</th><th>Wk 5</th><th>Wk 9</th><th>Wk 12</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Waist</strong></td>
+        <td>At naval level</td>
+        <td>Horizontal, taken at end of gentle exhale. Do not suck in.</td>
+        <td>Primary fat-loss indicator. Should decrease over the block. Every 1cm reduction ≈ 0.5–0.8kg fat loss.</td>
+        <td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td>
+      </tr>
+      <tr>
+        <td><strong>Chest</strong></td>
+        <td>Nipple level, across back</td>
+        <td>Horizontal, arms relaxed at sides. Not raised or tensed.</td>
+        <td>Combined pec + back indicator. Should increase or hold stable during recomp. Reduction = muscle loss risk.</td>
+        <td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td>
+      </tr>
+      <tr>
+        <td><strong>Hips</strong></td>
+        <td>Widest point across glutes</td>
+        <td>Horizontal, feet together. Largest circumference of the glutes.</td>
+        <td>Combined glute + fat indicator. Reduction = fat loss. Increase = glute growth (positive in recomp).</td>
+        <td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td>
+      </tr>
+      <tr>
+        <td><strong>Right Arm (flexed)</strong></td>
+        <td>Peak of bicep when fully flexed</td>
+        <td>Arm raised to 90°, full contraction. Measure at maximum circumference.</td>
+        <td>Primary arm hypertrophy indicator. Increases of 0.5cm+ over 4 weeks = real muscle growth (slow process).</td>
+        <td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td>
+      </tr>
+      <tr>
+        <td><strong>Right Arm (relaxed)</strong></td>
+        <td>Same position, arm relaxed at side</td>
+        <td>Arm hanging naturally. Tape at the same height as flexed measurement.</td>
+        <td>Compare to flexed: larger flexed-to-relaxed gap = better muscle separation and definition emerging.</td>
+        <td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td>
+      </tr>
+      <tr>
+        <td><strong>Right Thigh</strong></td>
+        <td>10cm above top of kneecap</td>
+        <td>Measure this distance and mark it with a pen each time. Standing relaxed.</td>
+        <td>Quad + hamstring hypertrophy indicator. Primary leg development measure. Should increase with consistent leg training.</td>
+        <td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td>
+      </tr>
+      <tr>
+        <td><strong>Right Calf</strong></td>
+        <td>Widest circumference of calf</td>
+        <td>Standing, weight distributed evenly. Measure both sides — note if asymmetry exists.</td>
+        <td>Slow-adapting muscle. Expect minimal change. Useful for monitoring left-right symmetry over time.</td>
+        <td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td>
+      </tr>
+      <tr>
+        <td><strong>Neck</strong></td>
+        <td>Widest circumference of neck</td>
+        <td>Horizontal at Adam's apple height. Chin neutral.</td>
+        <td>Indirect lean mass indicator — neck circumference correlates with overall lean mass. Should be stable or increasing.</td>
+        <td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td><td class="m">___ cm</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-label">How to measure consistently</div>
+      <h3>The landmark method</h3>
+      <p>For every site, identify an anatomical landmark (belly button, 10cm above kneecap, nipple line) and measure from that landmark <strong>every time</strong>. Variation in measurement site is the #1 source of false data in self-measurement. For the arm, flex it the same way — same angle, same contraction effort, same exact position. Consider taking each measurement 3× and logging the median.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Interpreting measurement data</div>
+      <h3>What the patterns mean</h3>
+      <p><strong>Waist down + Chest same or up:</strong> Textbook successful recomp. Fat is coming off, muscle is holding or growing. <strong>All measurements down:</strong> Deficit too aggressive — muscle loss alongside fat. Increase calories 200 kcal/day. <strong>Waist same + Arms/Thighs up:</strong> Gaining muscle without losing fat — deficit not real. Tighten nutrition tracking. <strong>Everything stable:</strong> Maintenance — need to assess whether deficit is actually being achieved.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     DECISION GUIDE
+════════════════════════════════ -->
+<div class="sec" id="decisions">
+  <div class="sec-title">DATA-DRIVEN <span class="g">DECISIONS</span></div>
+  <div class="sec-subtitle">Exact adjustments for every scenario your data might show. No guessing required.</div>
+
+  <div class="card full gold-border" style="margin-bottom:1.2rem;">
+    <div class="card-label">The decision hierarchy</div>
+    <h3>Always fix sleep before fixing nutrition. Always fix nutrition before changing training.</h3>
+    <p>Most performance problems trace back to sleep first, nutrition second, and training programme third. Before making any training change, ask: is my sleep averaging 7.5+ hours? Is my protein hitting 180g daily? If either answer is no, fix that first. A well-constructed training programme performed on poor recovery will underperform a mediocre programme performed on excellent recovery. <strong>The order matters: Sleep → Protein → Calories → Training.</strong></p>
+  </div>
+
+  <!-- BODYWEIGHT SCENARIOS -->
+  <div style="font-family:var(--cond);font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;border-bottom:1px solid var(--line2);padding-bottom:0.5rem;">BODYWEIGHT SCENARIOS</div>
+
+  <div class="decision-block">
+    <div class="db-trigger">
+      <span class="dt-icon dt-red">RED</span>
+      <h4>7-day average bodyweight has not moved for 2 consecutive weeks</h4>
+      <span class="db-condition">Stall: 0.0–0.1 kg/week × 2wks</span>
+    </div>
+    <div class="db-body">
+      <p>First, confirm the deficit is real. Are you tracking every meal including cooking oil, sauces, and drinks? Is the weekend cheat strictly one meal? Underreporting calories is far more common than metabolic adaptation in 12-week blocks.</p>
+      <p>If tracking is accurate, apply the adjustment in this order:</p>
+      <div class="db-action">
+        <div class="da-label">Action</div>
+        Step 1: Remove 50g of cooked rice from rest day dinner for 7 days. Check 7-day average again. Step 2: If still no movement after another week, remove 50g rice from rest day lunch also. Step 3: If still no movement after a third week, add one 30-minute Zone 2 walk on both rest days. Do NOT drop below 1,800 kcal total. Do NOT touch protein — it stays at 180g regardless.
+      </div>
+    </div>
+  </div>
+
+  <div class="decision-block">
+    <div class="db-trigger">
+      <span class="dt-icon dt-red">RED</span>
+      <h4>Bodyweight dropping more than 0.7 kg per week for 2 consecutive weeks</h4>
+      <span class="db-condition">Rapid loss: &gt;0.7 kg/wk × 2wks</span>
+    </div>
+    <div class="db-body">
+      <p>This rate of loss strongly suggests muscle tissue is being catabolised alongside fat. At your current training intensity, losing more than 0.7 kg/week consistently means the deficit is too large for muscle retention. Your WPS scores are also likely showing energy and recovery below 6/10.</p>
+      <div class="db-action">
+        <div class="da-label">Action</div>
+        Add 200 kcal to each training day (add 60g cooked rice to lunch). Maintain rest day calories. Confirm protein is hitting 180g daily — this is non-negotiable during rapid loss. Check if cheat meals have been zero — occasionally being at maintenance is not a problem and can protect muscle. Re-measure arms in 2 weeks — if arm measurement is dropping, the loss is definitively including muscle.
+      </div>
+    </div>
+  </div>
+
+  <div class="decision-block">
+    <div class="db-trigger">
+      <span class="dt-icon dt-green">GREEN</span>
+      <h4>Measurements increasing but bodyweight is stable (±0.1 kg)</h4>
+      <span class="db-condition">Recomp signal: best case scenario</span>
+    </div>
+    <div class="db-body">
+      <p>This is the gold standard recomposition signal. Your arm, thigh, or chest measurements are increasing while the scale doesn't move and your waist is decreasing or stable. This means you are gaining lean mass and losing fat mass in approximately equal amounts — a genuine body recomposition.</p>
+      <div class="db-action">
+        <div class="da-label">Interpretation</div>
+        <strong>Do nothing different.</strong> This is working. Every week you feel "why isn't the scale moving?" — come back and read this. The scale lies in recomp. The measurements and photos tell the real story. Maintain all current training, nutrition, and sleep protocols exactly. Celebrate this signal — it's rare and it's real.
+      </div>
+    </div>
+  </div>
+
+  <!-- STRENGTH SCENARIOS -->
+  <div style="font-family:var(--cond);font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin:1.2rem 0 0.6rem;border-bottom:1px solid var(--line2);padding-bottom:0.5rem;">STRENGTH SCENARIOS</div>
+
+  <div class="decision-block">
+    <div class="db-trigger">
+      <span class="dt-icon dt-red">RED</span>
+      <h4>Strength dropping on 2+ lifts on green-day sessions for 2 consecutive weeks</h4>
+      <span class="db-condition">Real regression: not a measurement artefact</span>
+    </div>
+    <div class="db-body">
+      <p>Genuine strength regression on green-day sessions despite adequate nutrition is almost always caused by one of three things: accumulated fatigue (volume too high), a caloric deficit that is too large for your current training intensity, or a non-training stressor (job search, sleep debt, illness) elevating cortisol persistently.</p>
+      <div class="db-action">
+        <div class="da-label">Action sequence</div>
+        First: take 5 days of reduced training (all loads −25%, no isolation work). This "mini-deload" often resolves what appears to be regression. Second: if after the mini-deload strength has not recovered, add 150 kcal to training days for 2 weeks. Third: if HRV has been below 42ms for 10+ consecutive days, the issue is systemic stress — not fixable through training or nutrition adjustments alone. Identify and address the primary stressor (likely job search anxiety — implement the journalling protocol).
+      </div>
+    </div>
+  </div>
+
+  <div class="decision-block">
+    <div class="db-trigger">
+      <span class="dt-icon dt-amber">AMBER</span>
+      <h4>Strength plateau: same weight, same reps, same RPE for 3+ weeks</h4>
+      <span class="db-condition">Stall: no progression signal</span>
+    </div>
+    <div class="db-body">
+      <p>A strength plateau at stable RPE means the stimulus is insufficient to drive further adaptation, or recovery is capping adaptation despite adequate stimulus. Distinguish between the two by checking your WPS scores and Whoop data for those weeks.</p>
+      <div class="db-action">
+        <div class="da-label">Action</div>
+        If WPS ≥35 and Whoop avg ≥60%: The stimulus needs increasing. Add one technique variation to break the neural pattern — for bench, switch to a 2-second pause at the chest for 2 weeks. For deadlift, add a deficit pull (standing on 2.5cm plates). For squat, add a box squat. These variations overcome accommodation without increasing load. If WPS &lt;35 or Whoop avg &lt;50%: The recovery is the problem. Address sleep and stress before changing training.
+      </div>
+    </div>
+  </div>
+
+  <div class="decision-block">
+    <div class="db-trigger">
+      <span class="dt-icon dt-green">GREEN</span>
+      <h4>Strength increasing every week with reps and load progressing on schedule</h4>
+      <span class="db-condition">On track: do not intervene</span>
+    </div>
+    <div class="db-body">
+      <p>This is the most important decision protocol: when things are working, make no changes. The instinct to "optimise" a working programme is one of the most common reasons intermediate lifters stall.</p>
+      <div class="db-action">
+        <div class="da-label">Action</div>
+        <strong>Nothing.</strong> Follow the programme as written. Log the numbers. Show up next week. The most productive thing you can do when your data shows everything is working is to resist the urge to change anything.
+      </div>
+    </div>
+  </div>
+
+  <!-- WHOOP/RECOVERY SCENARIOS -->
+  <div style="font-family:var(--cond);font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin:1.2rem 0 0.6rem;border-bottom:1px solid var(--line2);padding-bottom:0.5rem;">RECOVERY & WHOOP SCENARIOS</div>
+
+  <div class="decision-block">
+    <div class="db-trigger">
+      <span class="dt-icon dt-red">RED</span>
+      <h4>7-day HRV average drops more than 8ms from previous week</h4>
+      <span class="db-condition">Whoop trend: significant drop</span>
+    </div>
+    <div class="db-body">
+      <p>A weekly HRV drop of 8+ ms is a systemic fatigue signal — your autonomic nervous system is overwhelmed. This is distinct from a single bad day (noise) and represents an accumulated recovery debt across multiple days.</p>
+      <div class="db-action">
+        <div class="da-label">Action</div>
+        Reduce all training volume by 20% next week (not intensity — volume). Cut the last isolation exercise from every session. Add 30 minutes to sleep by moving bedtime 30 minutes earlier for 7 days. If the drop coincides with a life stressor (job search activity spike, social disruption), the stressor is the cause — address it directly. HRV should recover within 5–7 days. If it doesn't, take a 4-day full rest from training.
+      </div>
+    </div>
+  </div>
+
+  <div class="decision-block">
+    <div class="db-trigger">
+      <span class="dt-icon dt-amber">AMBER</span>
+      <h4>Weekly recovery average below 45% for two consecutive weeks</h4>
+      <span class="db-condition">Chronic under-recovery</span>
+    </div>
+    <div class="db-body">
+      <p>Sub-45% recovery average sustained over two weeks means your training adaptations are being severely limited. This is not a "push through it" situation — this is a physiological emergency requiring structural change.</p>
+      <div class="db-action">
+        <div class="da-label">Action</div>
+        Run a 4-day mini-deload immediately: all loads at 60%, compound movements only, no isolation, sessions capped at 45 minutes. Review sleep protocol — something in the evening routine is not being followed. Review nutrition — is deficit too aggressive? (Hunger score ≥8/10 + poor recovery = over-restricting). Review life stress — identify the single largest non-training stressor and implement one concrete change to reduce it.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     MONTHLY REVIEW
+════════════════════════════════ -->
+<div class="sec" id="monthly">
+  <div class="sec-title">MONTHLY <span class="g">REVIEW</span></div>
+  <div class="sec-subtitle">End of Week 4, Week 8, and Week 12. 45 minutes minimum. This is where the data becomes intelligence.</div>
+
+  <div class="review-phases">
+    <div class="rp">
+      <div class="rp-label">Step 1 · 10 minutes</div>
+      <div class="rp-title">Data Audit</div>
+      <ul>
+        <li>Pull all 4 weekly check-ins</li>
+        <li>Calculate 4-week average WPS</li>
+        <li>Calculate 4-week avg bodyweight trend</li>
+        <li>List all strength changes (up/down/stable)</li>
+        <li>Review Whoop monthly summary in app</li>
+        <li>Note any weeks with outliers</li>
+      </ul>
+    </div>
+    <div class="rp">
+      <div class="rp-label">Step 2 · 10 minutes</div>
+      <div class="rp-title">Pattern Finding</div>
+      <ul>
+        <li>Which day consistently had lowest WPS?</li>
+        <li>Which week was your best? Why?</li>
+        <li>Correlation: sleep duration vs strength?</li>
+        <li>Correlation: protein compliance vs energy?</li>
+        <li>Did your cheat meal pattern hold?</li>
+        <li>Any recurring niggles or pain patterns?</li>
+      </ul>
+    </div>
+    <div class="rp">
+      <div class="rp-label">Step 3 · 15 minutes</div>
+      <div class="rp-title">Photo + Measurement Review</div>
+      <ul>
+        <li>Side-by-side photo comparison</li>
+        <li>Measurement changes from 4 weeks ago</li>
+        <li>Waist: down? (fat loss confirmed)</li>
+        <li>Arms/Thighs: up? (muscle growth confirmed)</li>
+        <li>Write 3-sentence objective assessment</li>
+        <li>No subjective "I look the same" — use numbers</li>
+      </ul>
+    </div>
+    <div class="rp">
+      <div class="rp-label">Step 4 · 10 minutes</div>
+      <div class="rp-title">Target Reset</div>
+      <ul>
+        <li>Set specific targets for next 4 weeks</li>
+        <li>Bodyweight target (based on trend)</li>
+        <li>Strength targets per lift</li>
+        <li>Sleep target (hours per night)</li>
+        <li>HRV target (ms improvement)</li>
+        <li>One specific behaviour change to implement</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MONTHLY REVIEW TEMPLATE -->
+  <div class="checkin-section">
+    <div class="cs-header">Monthly Review Template</div>
+    <div class="cs-body">
+      <div class="g2" style="margin-bottom:0.8rem;">
+        <div class="field">
+          <label>Review Period</label>
+          <div class="field-input">Weeks ___ to ___ · Date: ___________</div>
+        </div>
+        <div class="field">
+          <label>4-Week Average WPS</label>
+          <div class="field-input">___ / 50 (avg of 4 weekly scores)</div>
+        </div>
+      </div>
+      <div class="field-row triple">
+        <div class="field">
+          <label>Bodyweight change (4-week avg)</label>
+          <div class="field-input">___ kg → ___ kg (± ___ kg)</div>
+        </div>
+        <div class="field">
+          <label>Waist measurement change</label>
+          <div class="field-input">___ cm → ___ cm (± ___ cm)</div>
+        </div>
+        <div class="field">
+          <label>Right Arm (flexed) change</label>
+          <div class="field-input">___ cm → ___ cm (± ___ cm)</div>
+        </div>
+      </div>
+      <div class="field-row triple">
+        <div class="field">
+          <label>Bench 1RM estimate change</label>
+          <div class="field-input">___ kg → ___ kg</div>
+        </div>
+        <div class="field">
+          <label>Deadlift top set change</label>
+          <div class="field-input">___ kg → ___ kg</div>
+        </div>
+        <div class="field">
+          <label>Squat top set change</label>
+          <div class="field-input">___ kg → ___ kg</div>
+        </div>
+      </div>
+      <div class="field-row triple">
+        <div class="field">
+          <label>Avg HRV this month</label>
+          <div class="field-input">___ ms (prev: ___ ms)</div>
+        </div>
+        <div class="field">
+          <label>Avg sleep duration this month</label>
+          <div class="field-input">___ h ___ min (prev: ___)</div>
+        </div>
+        <div class="field">
+          <label>% Green recovery days</label>
+          <div class="field-input">___% (target: ≥55%)</div>
+        </div>
+      </div>
+      <div class="field-row single">
+        <div class="field">
+          <label>Best week of the month and why</label>
+          <div class="field-input" style="min-height:36px;"></div>
+        </div>
+      </div>
+      <div class="field-row single">
+        <div class="field">
+          <label>Biggest obstacle this month and what I'll do differently</label>
+          <div class="field-input" style="min-height:36px;"></div>
+        </div>
+      </div>
+      <div class="field-row single">
+        <div class="field">
+          <label>One specific, measurable goal for next 4 weeks</label>
+          <div class="field-input" style="min-height:36px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-label">Monthly assessment benchmarks</div>
+      <h3>What a successful month looks like</h3>
+      <p><strong>Excellent month:</strong> WPS avg ≥38, bodyweight trend −1.2 to −2.0 kg, 3+ lifts progressed, HRV stable or up. <strong>Good month:</strong> WPS avg 30–37, bodyweight trend −0.5 to −1.2 kg, 2 lifts progressed. <strong>Challenging month:</strong> WPS avg 25–30, minimal weight change, 1 lift progressed — review what limited performance and address the root cause for the next block. <strong>Concerning month:</strong> WPS below 25, strength dropping, weight not moving — something is structurally wrong. Do not simply repeat the same month. Change one significant variable.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Pattern recognition questions</div>
+      <h3>The patterns most athletes miss</h3>
+      <p><strong>"My worst weeks always follow weekends where…"</strong> — identify the weekend behaviour that correlates with poor Monday/Tuesday performance. <strong>"My best training sessions happen when…"</strong> — identify the conditions that produce green days and replicate them. <strong>"The weeks I hit my protein target, my [energy/strength/mood] scores are always higher."</strong> This causal relationship, if consistent in your data, is the most powerful motivational tool available — seeing your own data confirm that behaviour X produces outcome Y.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PSYCHOLOGY
+════════════════════════════════ -->
+<div class="sec" id="psychology">
+  <div class="sec-title">THE <span class="g">PSYCHOLOGY</span> OF TRACKING</div>
+  <div class="sec-subtitle">How to use data as fuel, not a weapon. How to interpret slow progress without losing momentum.</div>
+
+  <div class="card full gold-border" style="margin-bottom:1.2rem;">
+    <div class="card-label">The core principle</div>
+    <h3>Data is a map, not a verdict.</h3>
+    <p>A map that shows you're not where you want to be yet is not a failure — it's information. The number on the scale on a given morning is not a judgement of your effort, your worth, or your future. It is a data point in a long series of data points. <strong>Professional athletes do not feel good or bad based on a single number. They look for trends across weeks and let the trend inform action.</strong> Adopt this relationship with your data completely and it becomes one of the most powerful tools you have. Let it become a source of daily emotional feedback and it becomes a source of suffering.</p>
+  </div>
+
+  <div class="psych-block">
+    <div class="psych-header"><span class="psych-num">01</span><h4>The comparison problem — why you feel no progress when progress is real</h4></div>
+    <div class="psych-body">The human brain compares its current state to the most vivid memory of the past — and that memory is almost always distorted. You remember how you looked "at your best" or "before you started," and your brain uses that as the comparison point even when it's inaccurate. <strong>This is why objective data is essential:</strong> your subjective perception of your own body is one of the least reliable sources of information about your body. Professional athletes don't rely on how they feel they look — they rely on what the tape measure, the scale trend, and the photos show. Your job is to build the same relationship with data. When you feel "nothing is working," look at the numbers. The numbers are usually telling a different story. <em>Trust the data over the feeling, every time.</em></div>
+  </div>
+
+  <div class="psych-block">
+    <div class="psych-header"><span class="psych-num">02</span><h4>When to track more and when tracking becomes obsession</h4></div>
+    <div class="psych-body">Tracking becomes pathological when it drives behaviour instead of informing it. Signs you have crossed from productive to obsessive tracking: checking the scale multiple times per day, having your entire mood determined by a morning weight reading, skipping social events to avoid breaking tracking, spending more mental energy on logging than on living. The system here is designed to prevent this: <strong>one weigh-in per day (morning only), one weekly check-in, four photo sessions per block, four measurement sessions per block.</strong> Outside of those moments, the data is off-limits. You do not get to re-examine your Week 1 photos daily. That is not analysis — that is rumination. Track what is prescribed. Close the app. Live the life that produces the data. <em>The tracking serves the training. Not the other way around.</em></div>
+  </div>
+
+  <div class="psych-block">
+    <div class="psych-header"><span class="psych-num">03</span><h4>How to interpret slow progress without abandoning the process</h4></div>
+    <div class="psych-body">Slow progress is not a signal that the approach is wrong. It is almost always a signal that consistency hasn't been long enough. The physiology of body recomposition is brutal in its patience requirements — meaningful visual change in a natural intermediate athlete requires 8–16 weeks of consistency before it becomes clearly visible to an outside observer. This means <strong>most of your progress happens below the threshold of visibility</strong> — at the cellular level, in your connective tissue, in the neuromuscular adaptations that are building the foundation for the strength and size gains that will eventually become obvious. The question is never "is it working?" in the early weeks. The question is "am I executing the inputs consistently?" If yes to inputs — it is working. It just isn't visible yet. <em>The period before results are visible is not the failure period — it is the investment period.</em></div>
+  </div>
+
+  <div class="psych-block">
+    <div class="psych-header"><span class="psych-num">04</span><h4>Using your own data as motivation — not others' data</h4></div>
+    <div class="psych-body">Comparing your progress to someone else's transformation on social media is not motivation — it is sabotage. You are comparing your internal experience (all the doubt, the bad days, the slow weeks) with someone else's curated highlight reel (usually their best photos, often involving PEDs, always involving angles and lighting). <strong>The only valid comparison is your Week 1 self to your Week 12 self.</strong> This is why the photo and measurement protocol exists. When you feel like you're not progressing, you will open your Week 1 photo next to your Week 9 photo and see something your daily mirror cannot show you. This is the function of objective data as motivation: it bypasses the distorted lens of daily self-perception and shows you the real trajectory. <em>Your competition is your previous week's numbers. Nothing else.</em></div>
+  </div>
+
+  <div class="psych-block">
+    <div class="psych-header"><span class="psych-num">05</span><h4>Consistency is not perfection — how to handle missed days and bad weeks</h4></div>
+    <div class="psych-body">Perfection is not the target. Consistency over time is the target. A bad week followed by a return to the plan is not a failure — it is the plan working as designed. The tracking system accounts for this: the weekly check-in captures one bad week, the monthly review puts it in context, and the decision guide tells you specifically what to do next. <strong>The athletes who make the best 12-week progress are not the ones who have perfect weeks — they are the ones who recover quickest from imperfect ones.</strong> One missed training session does not need to be compensated for. One bad eating day does not need to be "made up." The next meal is always the next opportunity to execute correctly. The next session is always the next opportunity to train well. Nothing that happened yesterday needs to be punished or compensated — it only needs to be noted and moved past. <em>Progress is the sum of your average weeks, not the product of your perfect ones.</em></div>
+  </div>
+
+  <div class="psych-block">
+    <div class="psych-header"><span class="psych-num">06</span><h4>The specific challenge of job search stress — tracking during uncertainty</h4></div>
+    <div class="psych-body">You are running this 12-week programme during active job searching. This creates a specific psychological challenge: your mood and stress scores will fluctuate with application responses, interview outcomes, and the emotional weight of uncertainty in a way that has nothing to do with your training or nutrition. This is important to understand explicitly. <strong>A low mood score in week 4 may be caused entirely by a job rejection — not by your programme.</strong> When you interpret your data, note when external stressors are the primary driver of poor subjective scores. This prevents you from making training or nutrition changes in response to emotional states that are not actually caused by training or nutrition. Your training is one of the only arenas in your life right now where you have full control and can make measurable progress every week. Use it as that — a reliable source of accomplishment and forward momentum in an otherwise uncertain time. <em>The gym is the one place where the outcome is entirely proportional to your input. Honour that.</em></div>
+  </div>
+
+  <div class="card full" style="margin-top:1rem;">
+    <div class="card-label">The 12-week perspective — read this in week 6 when it feels slow</div>
+    <h3>What you are actually building in 12 weeks</h3>
+    <p style="margin-top:0.4rem;">You are not just building a slightly different body in 12 weeks. You are building the data literacy, the training consistency, the sleep discipline, the nutrition structure, and the recovery management skills that separate intermediate athletes who plateau from those who keep progressing for years. The body composition changes are the outcome. The habits are the vehicle. The athletes who make extraordinary long-term progress are not blessed with better genetics — they are the ones who, after 12 weeks of this, know exactly how their body responds to training, exactly what their HRV means, exactly how to modify their nutrition for a given week, and exactly how to return to training after a setback. <strong>That knowledge is not given to you by the programme. It is built by you through the tracking.</strong> By week 12, you will know your body better than most people ever will. That is the real outcome of this system.</p>
+  </div>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

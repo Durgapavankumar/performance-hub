@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Injury Prevention & Prehab — Physiotherapy Consultation</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=JetBrains+Mono:wght@300;400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap');
+
+:root {
+  --ink: #1a1410;
+  --paper: #faf7f2;
+  --paper2: #f2ede4;
+  --paper3: #e8e1d4;
+  --rule: rgba(26,20,16,0.12);
+  --rule2: rgba(26,20,16,0.22);
+  --red: #9b2c2c;
+  --red2: #c0392b;
+  --amber: #7a4f1a;
+  --amber2: #d4870a;
+  --green: #1a5c35;
+  --green2: #27ae60;
+  --blue: #1a3a5c;
+  --blue2: #2980b9;
+  --muted: #6b5f52;
+  --serif: 'Playfair Display', Georgia, serif;
+  --body: 'Source Serif 4', Georgia, serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.75;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 3rem 2rem 8rem;
+}
+
+/* ── HEADER ── */
+.header {
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 1.5rem 0 1.2rem;
+  margin-bottom: 0.3rem;
+}
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.header-kicker {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.header h1 {
+  font-family: var(--serif);
+  font-size: 3.2rem;
+  font-weight: 900;
+  line-height: 0.95;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.header h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--red);
+}
+.header-meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+.header-meta .doc-type {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.header-meta .doc-num {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: block;
+  line-height: 1;
+}
+.header-sub {
+  margin-top: 0.8rem;
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.6rem;
+}
+
+/* ── NAV ── */
+.nav-strip {
+  display: flex;
+  border-bottom: 1px solid var(--rule2);
+  margin-bottom: 2.5rem;
+  overflow-x: auto;
+  gap: 0;
+}
+.nav-strip::-webkit-scrollbar { height: 0; }
+.nb {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.nb:hover { color: var(--ink); }
+.nb.active { color: var(--red); border-bottom-color: var(--red); }
+
+/* ── SECTION ── */
+.sec { display: none; }
+.sec.active { display: block; }
+
+/* ── SECTION HEADING ── */
+.sec-title {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule2);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.15;
+}
+.sec-title em { font-weight: 400; font-style: italic; color: var(--red); }
+
+/* ── LIFT CARDS ── */
+.lift-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.lift-card {
+  background: var(--paper2);
+  border: 1px solid var(--rule2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.lift-card.full { grid-column: 1/-1; }
+.lift-header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+}
+.lift-header .l-num {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  opacity: 0.5;
+}
+.lift-header h3 {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.lift-body { padding: 0.9rem 1rem; }
+
+.risk-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 0.6rem;
+}
+.risk-cell {
+  padding: 0.6rem 0.8rem;
+  border-right: 1px solid var(--rule);
+  font-size: 12px;
+}
+.risk-cell:last-child { border-right: none; }
+.risk-cell .rc-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+.risk-cell.injury .rc-label { color: var(--red); }
+.risk-cell.cause .rc-label { color: var(--amber); }
+.risk-cell.detect .rc-label { color: var(--blue); }
+.risk-cell ul { list-style: none; }
+.risk-cell ul li {
+  padding-left: 0.7rem;
+  position: relative;
+  line-height: 1.5;
+  margin-bottom: 2px;
+  color: var(--muted);
+}
+.risk-cell ul li::before { content: '–'; position: absolute; left: 0; }
+
+/* ── PREHAB ── */
+.prehab-zone {
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--rule2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.prehab-zone-header {
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border-bottom: 1px solid var(--rule);
+}
+.zone-tag {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+.z-shoulder { background: rgba(155,44,44,0.1); color: var(--red); }
+.z-hip { background: rgba(122,79,26,0.1); color: var(--amber); }
+.z-knee { background: rgba(26,92,53,0.1); color: var(--green); }
+.z-back { background: rgba(26,58,92,0.1); color: var(--blue); }
+.z-elbow { background: rgba(80,40,80,0.1); color: #6a2a8a; }
+.prehab-zone-header .zh-title { font-family: var(--serif); font-size: 1rem; font-weight: 700; }
+.prehab-zone-header .zh-time {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.ex-table { width: 100%; border-collapse: collapse; }
+.ex-table thead th {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.45rem 0.8rem;
+  text-align: left;
+  background: var(--paper3);
+  border-bottom: 1px solid var(--rule2);
+  font-weight: 400;
+}
+.ex-table tbody tr { border-bottom: 1px solid var(--rule); }
+.ex-table tbody tr:last-child { border-bottom: none; }
+.ex-table tbody tr:hover { background: rgba(26,20,16,0.02); }
+.ex-table td { padding: 0.6rem 0.8rem; vertical-align: top; font-size: 12.5px; }
+.ex-name { font-weight: 600; color: var(--ink); font-family: var(--body); }
+.ex-sets { font-family: var(--mono); font-size: 11px; color: var(--red); white-space: nowrap; }
+.ex-cue { font-size: 11.5px; color: var(--muted); font-style: italic; line-height: 1.6; }
+.ex-why { font-size: 11px; color: var(--blue); }
+
+/* ── WARMUP ── */
+.warmup-phases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--rule2);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+.wp {
+  padding: 1rem 0.9rem;
+  border-right: 1px solid var(--rule);
+}
+.wp:last-child { border-right: none; }
+.wp .wp-num {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--rule2);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+.wp .wp-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+.wp .wp-title { font-family: var(--serif); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+.wp .wp-time { font-family: var(--mono); font-size: 10px; color: var(--red); margin-bottom: 0.5rem; }
+.wp ul { list-style: none; }
+.wp ul li { font-size: 11.5px; color: var(--muted); padding: 2px 0 2px 0.8rem; position: relative; line-height: 1.5; }
+.wp ul li::before { content: '·'; position: absolute; left: 0; }
+
+.warmup-table-wrap { overflow-x: auto; margin-bottom: 1rem; }
+.warmup-table { width: 100%; border-collapse: collapse; min-width: 580px; }
+.warmup-table th {
+  font-family: var(--mono); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); padding: 0.4rem 0.8rem; text-align: left;
+  background: var(--paper3); border-bottom: 1px solid var(--rule2); font-weight: 400;
+}
+.warmup-table td { padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--rule); font-size: 12px; vertical-align: top; }
+.warmup-table tr:last-child td { border-bottom: none; }
+.wt-pct { font-family: var(--mono); font-size: 11px; color: var(--red); }
+
+/* ── NIGGLES ── */
+.niggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem; }
+.niggle-card {
+  border: 1px solid var(--rule2);
+  border-radius: 3px;
+  padding: 1rem 1.1rem;
+  background: var(--paper2);
+}
+.niggle-card h4 { font-family: var(--serif); font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.niggle-card p { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+.niggle-card ul { list-style: none; margin-top: 0.4rem; }
+.niggle-card ul li { font-size: 12px; color: var(--muted); padding: 2px 0 2px 0.9rem; position: relative; line-height: 1.5; }
+.niggle-card ul li::before { content: '→'; position: absolute; left: 0; font-size: 10px; color: var(--amber); }
+
+.mod-table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+.mod-table th {
+  font-family: var(--mono); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); padding: 0.4rem 0.8rem; text-align: left;
+  background: var(--paper3); border-bottom: 1px solid var(--rule2); font-weight: 400;
+}
+.mod-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--rule); font-size: 12px; vertical-align: top; }
+.mod-table tr:last-child td { border-bottom: none; }
+
+/* ── RED FLAGS ── */
+.flag-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--rule2);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+.flag-col { padding: 1.2rem; }
+.flag-col.safe { background: rgba(26,92,53,0.05); border-right: 1px solid var(--rule); }
+.flag-col.danger { background: rgba(155,44,44,0.05); }
+.flag-col h3 { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.8rem; }
+.flag-col.safe h3 { color: var(--green); }
+.flag-col.danger h3 { color: var(--red); }
+.flag-col ul { list-style: none; }
+.flag-col ul li {
+  font-size: 12.5px; color: var(--muted); padding: 0.3rem 0 0.3rem 1.2rem;
+  position: relative; border-bottom: 1px solid var(--rule); line-height: 1.5;
+}
+.flag-col ul li:last-child { border-bottom: none; }
+.flag-col.safe ul li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-size: 10px; }
+.flag-col.danger ul li::before { content: '✗'; position: absolute; left: 0; color: var(--red); font-size: 10px; }
+
+.immediate-flags {
+  background: var(--red);
+  color: var(--paper);
+  padding: 1.2rem 1.4rem;
+  border-radius: 3px;
+  margin-bottom: 1.2rem;
+}
+.immediate-flags .if-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 0.5rem;
+}
+.immediate-flags h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.8rem; color: #faf7f2; }
+.immediate-flags ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem; }
+.immediate-flags ul li { font-size: 12.5px; padding-left: 1rem; position: relative; line-height: 1.5; opacity: 0.9; }
+.immediate-flags ul li::before { content: '!'; position: absolute; left: 0; font-family: var(--mono); font-weight: 700; }
+
+/* ── RETURN TO TRAINING ── */
+.rtt-phases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+.rtt-phase {
+  border: 1px solid var(--rule2);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--paper2);
+}
+.rtt-phase-header {
+  background: var(--paper3);
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid var(--rule);
+}
+.rtt-phase-header .rp-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+.rtt-phase-header .rp-title { font-family: var(--serif); font-size: 0.9rem; font-weight: 700; }
+.rtt-phase-header .rp-duration { font-family: var(--mono); font-size: 9px; color: var(--red); }
+.rtt-phase-body { padding: 0.7rem 0.8rem; }
+.rtt-phase-body ul { list-style: none; }
+.rtt-phase-body ul li { font-size: 11px; color: var(--muted); padding: 2px 0 2px 0.8rem; position: relative; line-height: 1.5; }
+.rtt-phase-body ul li::before { content: '·'; position: absolute; left: 0; }
+
+/* ── TECHNIQUE ── */
+.tech-accordion { margin-bottom: 0.6rem; }
+.tech-accordion summary {
+  padding: 0.8rem 1rem;
+  background: var(--paper2);
+  border: 1px solid var(--rule2);
+  border-radius: 3px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.tech-accordion summary::-webkit-details-marker { display: none; }
+.tech-accordion summary::after { content: '▸'; margin-left: auto; color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+.tech-accordion[open] summary::after { transform: rotate(90deg); }
+.tech-accordion[open] summary { border-radius: 3px 3px 0 0; border-bottom: 1px solid var(--rule); }
+.tech-body {
+  background: var(--paper2);
+  border: 1px solid var(--rule2);
+  border-top: none;
+  border-radius: 0 0 3px 3px;
+  padding: 1rem;
+}
+.tech-tag {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-weight: 400;
+}
+
+.adj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.adj-cell {
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0.7rem 0.8rem;
+}
+.adj-cell .ac-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+.adj-cell .ac-title { font-size: 12.5px; font-weight: 600; margin-bottom: 0.3rem; color: var(--ink); }
+.adj-cell .ac-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ── GENERIC CARDS ── */
+.card {
+  background: var(--paper2);
+  border: 1px solid var(--rule2);
+  border-radius: 3px;
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 1rem;
+}
+.card.full { width: 100%; }
+.card-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.4rem;
+}
+.card h3 { font-family: var(--serif); font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+.card p { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.card strong { color: var(--ink); font-weight: 600; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; margin-bottom: 1rem; }
+
+@media (max-width: 640px) {
+  body { padding: 1.2rem 0.9rem 5rem; }
+  .header h1 { font-size: 2.2rem; }
+  .header-top { flex-direction: column; }
+  .lift-grid, .two-col, .three-col, .niggle-grid, .adj-grid, .flag-comparison { grid-template-columns: 1fr; }
+  .risk-row { grid-template-columns: 1fr; }
+  .risk-cell { border-right: none; border-bottom: 1px solid var(--rule); }
+  .warmup-phases, .rtt-phases { grid-template-columns: 1fr 1fr; }
+  .immediate-flags ul { grid-template-columns: 1fr; }
+  .header-meta { text-align: left; }
+}
+
+@media print {
+  body { background: #fff; max-width: 100%; padding: 1rem; }
+  .nav-strip { display: none; }
+  .sec { display: block !important; page-break-before: always; }
+  .sec:first-of-type { page-break-before: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="header-kicker">Sports Physiotherapy & Strength Medicine · Comprehensive Consultation</div>
+      <h1>Injury Prevention<br>& <em>Prehab</em> Protocol</h1>
+    </div>
+    <div class="header-meta">
+      <span class="doc-type">Document</span>
+      <span class="doc-num">IPP-01</span>
+    </div>
+  </div>
+  <div class="header-sub">Covering: Squat · Bench Press · Deadlift · Overhead Press · Barbell Row — For the intermediate natural lifter training 4 days per week under progressive overload.</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-strip">
+  <button class="nb active" onclick="show('risk')">Risk Map</button>
+  <button class="nb" onclick="show('prehab')">Prehab Routine</button>
+  <button class="nb" onclick="show('warmup')">Warm-Up</button>
+  <button class="nb" onclick="show('niggles')">Training Around Niggles</button>
+  <button class="nb" onclick="show('redflags')">Red Flags</button>
+  <button class="nb" onclick="show('rtt')">Return to Training</button>
+  <button class="nb" onclick="show('technique')">Technique Adjustments</button>
+</nav>
+
+<!-- ══════════════════════════════════════
+     RISK MAP
+══════════════════════════════════════ -->
+<div class="sec active" id="risk">
+  <div class="sec-title">Injury Risk Map — <em>Five Major Lifts</em></div>
+
+  <div class="card full" style="margin-bottom:1.5rem;">
+    <div class="card-label">How to use this section</div>
+    <h3>Identify your risk factors before they become injuries</h3>
+    <p>For each lift: the most common injuries are listed, then the underlying movement dysfunction or technique error that typically drives them, then the self-assessment cues that tell you the risk is present. Run through the detection column systematically. If you check any box under "How to detect," address it in prehab before loading.</p>
+  </div>
+
+  <!-- SQUAT -->
+  <div class="lift-grid">
+    <div class="lift-card full">
+      <div class="lift-header">
+        <span class="l-num">01</span>
+        <h3>Back Squat</h3>
+      </div>
+      <div class="lift-body">
+        <div class="risk-row">
+          <div class="risk-cell injury">
+            <div class="rc-label">Common Injuries</div>
+            <ul>
+              <li>Patellar tendinopathy (jumper's knee)</li>
+              <li>IT band syndrome (lateral knee pain)</li>
+              <li>Lumbar disc bulge / lower back pain</li>
+              <li>Hip flexor strain</li>
+              <li>Medial knee pain (pes anserine)</li>
+              <li>Ankle impingement</li>
+            </ul>
+          </div>
+          <div class="risk-cell cause">
+            <div class="rc-label">Root Causes</div>
+            <ul>
+              <li>Knee caving (valgus collapse) — weak glutes/abductors</li>
+              <li>Butt wink (posterior pelvic tilt at depth) — limited hip/ankle mobility</li>
+              <li>Excessive forward lean — weak upper back, tight hip flexors, poor ankle dorsiflexion</li>
+              <li>Heels rising — restricted ankle mobility</li>
+              <li>Lateral shift — hip mobility asymmetry</li>
+              <li>Quad dominance — weak posterior chain</li>
+            </ul>
+          </div>
+          <div class="risk-cell detect">
+            <div class="rc-label">How to Detect</div>
+            <ul>
+              <li>Overhead squat test: arms fall forward = thoracic stiffness or tight hip flexors</li>
+              <li>Knee caving: squat in front of mirror — do knees travel medial to toes?</li>
+              <li>Ankle dorsiflexion test: kneel, 10cm from wall, knee-to-wall tap. Less than 9–10cm = restricted</li>
+              <li>Butt wink: video yourself from the side — spine rounds in bottom position?</li>
+              <li>Lateral shift: squat without load, note if one side descends differently</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BENCH -->
+    <div class="lift-card">
+      <div class="lift-header"><span class="l-num">02</span><h3>Bench Press</h3></div>
+      <div class="lift-body">
+        <div class="risk-row" style="grid-template-columns:1fr;">
+          <div class="risk-cell injury" style="border-right:none;">
+            <div class="rc-label">Common Injuries</div>
+            <ul><li>Pectoralis major tear (heavy load, elbows flared)</li><li>Shoulder impingement (anterior)</li><li>AC joint irritation</li><li>Bicep tendinopathy (proximal)</li><li>Rotator cuff strain (supraspinatus)</li></ul>
+          </div>
+          <div class="risk-cell cause" style="border-right:none; border-top:1px solid var(--rule);">
+            <div class="rc-label">Root Causes</div>
+            <ul><li>Elbows flared excessively (&gt;80° from torso) — places massive pec stress at stretch</li><li>Poor scapular retraction — shoulder impingement risk</li><li>Excessive internal rotation grip width — AC joint stress</li><li>No arch — limits ROM and stresses anterior shoulder</li><li>Bar path drifts to neck — shoulder impingement</li></ul>
+          </div>
+          <div class="risk-cell detect" style="border-right:none; border-top:1px solid var(--rule);">
+            <div class="rc-label">How to Detect</div>
+            <ul><li>Shoulder pain arc (60–120° of abduction) = impingement risk</li><li>Can you retract scapulae and hold while lying on bench? If no → instability risk</li><li>Painful external rotation = rotator cuff issue present</li><li>Elbow angle: 45–60° from torso is the safe zone</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEADLIFT -->
+    <div class="lift-card">
+      <div class="lift-header"><span class="l-num">03</span><h3>Deadlift</h3></div>
+      <div class="lift-body">
+        <div class="risk-row" style="grid-template-columns:1fr;">
+          <div class="risk-cell injury" style="border-right:none;">
+            <div class="rc-label">Common Injuries</div>
+            <ul><li>Lumbar disc herniation (most serious)</li><li>Erector spinae strain</li><li>SI joint dysfunction</li><li>Hamstring proximal tendinopathy</li><li>Bicep tendon rupture (hook grip errors)</li></ul>
+          </div>
+          <div class="risk-cell cause" style="border-right:none; border-top:1px solid var(--rule);">
+            <div class="rc-label">Root Causes</div>
+            <ul><li>Lumbar flexion under load ("cat back") — disc stress</li><li>Jerking the bar off the floor — removes slack, spikes force</li><li>Bar drifting from body — increases moment arm on lumbar spine</li><li>Hips rising faster than shoulders — turns it into a stiff-leg</li><li>Hyperextension at lockout — SI joint / lumbar stress</li></ul>
+          </div>
+          <div class="risk-cell detect" style="border-right:none; border-top:1px solid var(--rule);">
+            <div class="rc-label">How to Detect</div>
+            <ul><li>Touch-toes test: inability to reach below knees = hamstring/lumbar stiffness</li><li>Cat-cow under load: back rounds immediately at heavy weights?</li><li>Hamstring flexibility screen: supine leg raise — less than 70° = risk</li><li>SI pain provocation: FABER test (hip external rotation lying supine)</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OHP -->
+    <div class="lift-card">
+      <div class="lift-header"><span class="l-num">04</span><h3>Overhead Press</h3></div>
+      <div class="lift-body">
+        <div class="risk-row" style="grid-template-columns:1fr;">
+          <div class="risk-cell injury" style="border-right:none;">
+            <div class="rc-label">Common Injuries</div>
+            <ul><li>Rotator cuff impingement / tendinopathy</li><li>AC joint irritation</li><li>Bicep tendinopathy (long head)</li><li>Lumbar hyperextension compression</li><li>Cervical facet irritation</li></ul>
+          </div>
+          <div class="risk-cell cause" style="border-right:none; border-top:1px solid var(--rule);">
+            <div class="rc-label">Root Causes</div>
+            <ul><li>Poor thoracic extension — cannot get bar overhead without lumbar compensation</li><li>Wrist alignment issues — bar too far back in hand</li><li>Elbows drifting forward of the bar at setup</li><li>Aggressive lay-back at lockout — lumbar hyperextension</li><li>Scapular dyskinesis — shoulder blade doesn't upward rotate properly</li></ul>
+          </div>
+          <div class="risk-cell detect" style="border-right:none; border-top:1px solid var(--rule);">
+            <div class="rc-label">How to Detect</div>
+            <ul><li>Wall angel test: stand against wall, try to raise arms overhead while keeping back/arms in contact. Gap = thoracic stiffness</li><li>Thoracic mobility: can you sit tall and raise arms straight overhead without ribs flaring?</li><li>Pain onset: where in the arc does pain appear? Above 90° = likely impingement</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARBELL ROW -->
+    <div class="lift-card full">
+      <div class="lift-header"><span class="l-num">05</span><h3>Barbell Bent-Over Row</h3></div>
+      <div class="lift-body">
+        <div class="risk-row">
+          <div class="risk-cell injury">
+            <div class="rc-label">Common Injuries</div>
+            <ul>
+              <li>Lumbar erector strain (most common)</li>
+              <li>Bicep tendinopathy</li>
+              <li>Thoracic disc stress</li>
+              <li>Posterior shoulder impingement</li>
+              <li>Wrist extensor tendinopathy</li>
+            </ul>
+          </div>
+          <div class="risk-cell cause">
+            <div class="rc-label">Root Causes</div>
+            <ul>
+              <li>Too upright torso angle — shifts load to lumbar, not back</li>
+              <li>Using momentum / Pendlay row done wrong — jerking hips</li>
+              <li>Excessive head jutting forward — cervical stress</li>
+              <li>Rounding of thoracic spine under load</li>
+              <li>Programming rows after heavy deadlifts — cumulative back fatigue</li>
+            </ul>
+          </div>
+          <div class="risk-cell detect">
+            <div class="rc-label">How to Detect</div>
+            <ul>
+              <li>Lower back pumping or aching during rowing — posterior chain not engaged</li>
+              <li>Inability to maintain 45° torso angle without lumbar rounding</li>
+              <li>Bicep fatigue before back fatigue — grip / arm pulling dominance</li>
+              <li>Shoulder blade doesn't fully retract at top — mid-back weakness</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PREHAB ROUTINE
+══════════════════════════════════════ -->
+<div class="sec" id="prehab">
+  <div class="sec-title">Prehab Routine — <em>20 Minutes, 3×/Week</em></div>
+
+  <div class="card full" style="margin-bottom:1.2rem;">
+    <div class="card-label">Protocol overview</div>
+    <h3>Non-fatiguing, targeted, evidence-based — not filler work</h3>
+    <p>Every exercise here has a specific mechanical justification. These are not generic stretches — they directly address the movement dysfunctions identified in the Risk Map. Perform this routine on any 3 days: can be done as warm-up before training, as a standalone morning session, or on rest days. <strong>Never do this to failure or to pain.</strong> The goal is tissue preparation, not stimulus.</p>
+  </div>
+
+  <!-- SHOULDERS -->
+  <div class="prehab-zone">
+    <div class="prehab-zone-header">
+      <span class="zone-tag z-shoulder">Shoulders</span>
+      <span class="zh-title">Rotator Cuff & Scapular Control</span>
+      <span class="zh-time">~5 min</span>
+    </div>
+    <table class="ex-table">
+      <thead><tr><th>Exercise</th><th>Prescription</th><th>Coaching Cues</th><th>Addresses</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="ex-name">Band External Rotation (at side)</div></td>
+          <td class="ex-sets">3 × 15 each</td>
+          <td class="ex-cue">Elbow fixed at 90° against your ribs. Rotate hand outward only — do not let elbow drift. Slow and controlled. No momentum.</td>
+          <td class="ex-why">Infraspinatus + teres minor. Direct rotator cuff strengthening. Prevents bench and OHP impingement.</td>
+        </tr>
+        <tr>
+          <td><div class="ex-name">Wall Angel</div></td>
+          <td class="ex-sets">2 × 10</td>
+          <td class="ex-cue">Stand with heels, glutes, thoracic spine, and head against wall. Arms at 90° goalpost position. Slide arms overhead while maintaining all contact points. If back lifts off, you've gone too far.</td>
+          <td class="ex-why">Thoracic mobility + serratus anterior. Prerequisite for safe OHP. Reverses desk posture.</td>
+        </tr>
+        <tr>
+          <td><div class="ex-name">Face Pull (cable or band, high anchor)</div></td>
+          <td class="ex-sets">3 × 20</td>
+          <td class="ex-cue">Pull to nose level, elbows at or above shoulder height. Rotate hands back at end range — thumbs pointing behind you. Squeeze the rear delts for 1 second. Light load only.</td>
+          <td class="ex-why">Rear deltoid + external rotators + scapular retractors. The single most important shoulder health exercise.</td>
+        </tr>
+        <tr>
+          <td><div class="ex-name">Scapular Push-Up (protraction/retraction)</div></td>
+          <td class="ex-sets">2 × 15</td>
+          <td class="ex-cue">In push-up position, arms locked straight. Push chest toward floor by pinching shoulder blades together (retract), then push floor away so upper back domes (protract). Only the shoulder blades move.</td>
+          <td class="ex-why">Serratus anterior activation. Prevents scapular winging. Required for healthy bench mechanics.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- HIPS -->
+  <div class="prehab-zone">
+    <div class="prehab-zone-header">
+      <span class="zone-tag z-hip">Hips</span>
+      <span class="zh-title">Hip Mobility & Glute Activation</span>
+      <span class="zh-time">~5 min</span>
+    </div>
+    <table class="ex-table">
+      <thead><tr><th>Exercise</th><th>Prescription</th><th>Coaching Cues</th><th>Addresses</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="ex-name">90/90 Hip Stretch (internal + external)</div></td>
+          <td class="ex-sets">2 × 60s each side</td>
+          <td class="ex-cue">Sit with front and back leg at 90°. Sit tall — no slumping. Forward lean over front leg (external rotation), then switch and lean over back leg (internal rotation). Breathe into the stretch. Don't force range.</td>
+          <td class="ex-why">Hip capsule mobility in all planes. Reduces butt wink in squat. Essential for deadlift setup.</td>
+        </tr>
+        <tr>
+          <td><div class="ex-name">Clamshell (banded)</div></td>
+          <td class="ex-sets">3 × 15 each side</td>
+          <td class="ex-cue">Side-lying, knees bent 45°, band above knees. Open top knee like a clamshell without rotating pelvis. Hips stay stacked. Feel the glute med firing at the top — not the hip flexor.</td>
+          <td class="ex-why">Gluteus medius activation. The primary fix for knee valgus in squats. Non-negotiable for knee health.</td>
+        </tr>
+        <tr>
+          <td><div class="ex-name">Hip 90/90 Active Rotation (CARs)</div></td>
+          <td class="ex-sets">2 × 10 each side</td>
+          <td class="ex-cue">In 90/90 position, actively rotate through hip's full range of motion under control. Think of making the biggest circle possible with your knee. Slow. Keep pelvis fixed. This is a mobility drill, not a stretch.</td>
+          <td class="ex-why">Hip capsule lubrication and end-range strength. Directly improves squat depth and deadlift setup position.</td>
+        </tr>
+        <tr>
+          <td><div class="ex-name">Single-Leg Glute Bridge</div></td>
+          <td class="ex-sets">3 × 12 each side</td>
+          <td class="ex-cue">Supine, one foot flat. Drive through heel, squeeze glute at top. Hold 2 seconds. Do NOT allow pelvis to drop on the free side — that tests your glute med. Lower slowly. Foot stays dorsiflexed.</td>
+          <td class="ex-why">Glute max + glute med. Identifies and corrects hip asymmetry. Supports both squat and deadlift.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- KNEES -->
+  <div class="prehab-zone">
+    <div class="prehab-zone-header">
+      <span class="zone-tag z-knee">Knees</span>
+      <span class="zh-title">Patellar Tendon & VMO Control</span>
+      <span class="zh-time">~4 min</span>
+    </div>
+    <table class="ex-table">
+      <thead><tr><th>Exercise</th><th>Prescription</th><th>Coaching Cues</th><th>Addresses</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="ex-name">Ankle Wall Mobility Drill</div></td>
+          <td class="ex-sets">3 × 10 each side</td>
+          <td class="ex-cue">Kneeling lunge position, 10cm from wall. Drive knee to touch wall without heel rising. Increase distance as mobility improves. This directly unlocks squat depth and reduces knee stress.</td>
+          <td class="ex-why">Ankle dorsiflexion. The most underaddressed factor in knee pain during squats. Limited dorsiflexion = heels rise = knee and lumbar compensation.</td>
+        </tr>
+        <tr>
+          <td><div class="ex-name">Sissy Squat (bodyweight, shallow range)</div></td>
+          <td class="ex-sets">3 × 10</td>
+          <td class="ex-cue">Stand with feet hip-width, hold something for balance. Lean back slightly, knees travel forward over toes. Go to comfortable depth — do NOT push through knee pain. This loads the patellar tendon in a controlled, graded way. Stop 20° short of pain onset.</td>
+          <td class="ex-why">Patellar tendon loading and conditioning. Prevents and rehabilitates patellar tendinopathy. Do NOT skip if you have anterior knee pain — this is the fix, not a risk.</td>
+        </tr>
+        <tr>
+          <td><div class="ex-name">Terminal Knee Extension (TKE) — banded</div></td>
+          <td class="ex-sets">3 × 15 each side</td>
+          <td class="ex-cue">Band hooked behind knee, pulling it forward. Stand in slight bend. Straighten knee against the band. Focus on VMO (teardrop muscle above kneecap) contracting. Slow return. Knee tracks over second toe throughout.</td>
+          <td class="ex-why">VMO activation + knee stability. Fixes the terminal extension weakness that drives patellar tracking problems.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- LOWER BACK -->
+  <div class="prehab-zone">
+    <div class="prehab-zone-header">
+      <span class="zone-tag z-back">Lower Back</span>
+      <span class="zh-title">Lumbar Stability & Posterior Chain</span>
+      <span class="zh-time">~3 min</span>
+    </div>
+    <table class="ex-table">
+      <thead><tr><th>Exercise</th><th>Prescription</th><th>Coaching Cues</th><th>Addresses</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="ex-name">Dead Bug</div></td>
+          <td class="ex-sets">3 × 8 each side</td>
+          <td class="ex-cue">Supine, arms up, knees at 90° in the air. Brace core — lower back pressed INTO floor. Lower opposite arm and leg simultaneously toward the floor. Do NOT let the lower back arch. Return. If your back leaves the floor, the range is too big. Exhale fully at the top.</td>
+          <td class="ex-why">Anti-extension core stability. Trains the ability to maintain neutral spine while limbs load — exactly what's required in deadlifts and squats.</td>
+        </tr>
+        <tr>
+          <td><div class="ex-name">Bird Dog</div></td>
+          <td class="ex-sets">3 × 8 each side</td>
+          <td class="ex-cue">On hands and knees. Brace. Extend opposite arm and leg simultaneously. Hold 3 seconds. No hip rotation — a glass of water on your back should not spill. Return slowly. Back stays flat throughout. Do not let the lower back sag.</td>
+          <td class="ex-why">Anti-rotation and anti-extension stability. Stuart McGill's gold standard lumbar prehab exercise. Directly transfers to deadlift stability.</td>
+        </tr>
+        <tr>
+          <td><div class="ex-name">McGill Curl-Up</div></td>
+          <td class="ex-sets">3 × 6</td>
+          <td class="ex-cue">Supine, one knee bent, one leg straight. Hands placed under lower back to maintain its natural curve. Lift only head, shoulders, and elbows off the floor — do not flex lumbar spine. Hold 10 seconds. Breathe throughout.</td>
+          <td class="ex-why">Superficial core activation without lumbar flexion loading. The only ab exercise you should do if you have disc history.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ELBOWS -->
+  <div class="prehab-zone">
+    <div class="prehab-zone-header">
+      <span class="zone-tag z-elbow">Elbows</span>
+      <span class="zh-title">Elbow Flexor/Extensor Tendon Health</span>
+      <span class="zh-time">~3 min</span>
+    </div>
+    <table class="ex-table">
+      <thead><tr><th>Exercise</th><th>Prescription</th><th>Coaching Cues</th><th>Addresses</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="ex-name">Wrist Flexor Stretch + Pronation/Supination</div></td>
+          <td class="ex-sets">2 × 30s each + 2 × 15 rotations</td>
+          <td class="ex-cue">Arm extended, palm up. Gently pull fingers back with other hand until you feel forearm stretch. Hold. Then rotate palm up/down slowly and repeatedly. Cover the full forearm-to-wrist chain.</td>
+          <td class="ex-why">Prevents medial epicondylitis (golfer's elbow) — common in heavy rows and curls. Wrist flexors often extremely tight in barbell athletes.</td>
+        </tr>
+        <tr>
+          <td><div class="ex-name">Reverse Curl (light dumbbell or EZ-bar)</div></td>
+          <td class="ex-sets">2 × 15</td>
+          <td class="ex-cue">Pronated grip (palms down). Curl slowly. Emphasise the eccentric (lowering phase) — 3 seconds down. This loads the wrist extensors eccentrically and is the best tennis elbow prevention exercise. Keep very light — this is not a training exercise.</td>
+          <td class="ex-why">Wrist extensor eccentric loading. Prevents and treats lateral epicondylitis (tennis elbow) — a common consequence of heavy bench pressing.</td>
+        </tr>
+        <tr>
+          <td><div class="ex-name">Band Tricep Pushdown (light, controlled)</div></td>
+          <td class="ex-sets">2 × 20</td>
+          <td class="ex-cue">High anchor band, push down slowly. Full extension at bottom. Resist the return with tricep — do not let band snap arm back. Elbow moves only at the end. Focus on the tendon insertion at the olecranon — keep the load light enough that you feel no pain there.</td>
+          <td class="ex-why">Tricep tendon conditioning. Tricep tendinopathy is increasingly common with heavy OHP and skull crushers. Light, high-rep loading keeps the tendon healthy.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     WARM-UP
+══════════════════════════════════════ -->
+<div class="sec" id="warmup">
+  <div class="sec-title">Session Warm-Up Protocol — <em>Preparing to Train Heavy</em></div>
+
+  <div class="warmup-phases" style="margin-bottom:1.2rem;">
+    <div class="wp">
+      <div class="wp-num">01</div>
+      <div class="wp-label">Phase</div>
+      <div class="wp-title">General Preparation</div>
+      <div class="wp-time">3–5 minutes</div>
+      <ul>
+        <li>Rowing machine or assault bike</li>
+        <li>Moderate pace — not a sprint</li>
+        <li>Raise heart rate to 110–120 bpm</li>
+        <li>Increases synovial fluid production</li>
+        <li>Warms connective tissue</li>
+      </ul>
+    </div>
+    <div class="wp">
+      <div class="wp-num">02</div>
+      <div class="wp-label">Phase</div>
+      <div class="wp-title">Dynamic Mobility</div>
+      <div class="wp-time">4–5 minutes</div>
+      <ul>
+        <li>Leg swings (fore/aft + lateral) × 10</li>
+        <li>Hip circles × 10 each direction</li>
+        <li>Thoracic rotations (seated) × 10</li>
+        <li>Arm circles, shoulder CARs × 10</li>
+        <li>Ankle circles + heel drops × 10</li>
+      </ul>
+    </div>
+    <div class="wp">
+      <div class="wp-num">03</div>
+      <div class="wp-label">Phase</div>
+      <div class="wp-title">Activation</div>
+      <div class="wp-time">3–4 minutes</div>
+      <ul>
+        <li>Banded clamshell × 15 each</li>
+        <li>Band pull-apart × 20</li>
+        <li>Glute bridge × 15</li>
+        <li>Cat-cow × 10</li>
+        <li>Dead bug × 5 each side</li>
+      </ul>
+    </div>
+    <div class="wp">
+      <div class="wp-num">04</div>
+      <div class="wp-label">Phase</div>
+      <div class="wp-title">Specific Warm-Up</div>
+      <div class="wp-time">6–10 minutes</div>
+      <ul>
+        <li>Movement-specific ramp-up sets</li>
+        <li>Start at 40% of working load</li>
+        <li>Progress through 3–4 sets</li>
+        <li>Bar speed: FAST and intentional</li>
+        <li>Stop before cumulative fatigue</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-title" style="font-size:1.2rem; border:none; padding:0; margin-bottom:1rem;">Specific Warm-Up Ramp — by lift</div>
+
+  <div class="warmup-table-wrap">
+    <table class="warmup-table">
+      <thead>
+        <tr><th>Lift</th><th>Set 1</th><th>Set 2</th><th>Set 3</th><th>Set 4</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Squat (working: 100 kg)</strong></td>
+          <td><span class="wt-pct">Empty bar × 10</span></td>
+          <td><span class="wt-pct">50% × 6 (50 kg)</span></td>
+          <td><span class="wt-pct">70% × 3 (70 kg)</span></td>
+          <td><span class="wt-pct">85% × 1 (85 kg)</span></td>
+          <td>Add goblet squat as first warm-up set for hip/ankle mobility</td>
+        </tr>
+        <tr>
+          <td><strong>Bench (working: 80 kg)</strong></td>
+          <td><span class="wt-pct">Empty bar × 10</span></td>
+          <td><span class="wt-pct">50% × 8 (40 kg)</span></td>
+          <td><span class="wt-pct">70% × 5 (56 kg)</span></td>
+          <td><span class="wt-pct">85% × 2 (68 kg)</span></td>
+          <td>Add band pull-aparts between every warm-up set</td>
+        </tr>
+        <tr>
+          <td><strong>Deadlift (working: 120 kg)</strong></td>
+          <td><span class="wt-pct">60 kg × 5</span></td>
+          <td><span class="wt-pct">70% × 4 (84 kg)</span></td>
+          <td><span class="wt-pct">85% × 2 (102 kg)</span></td>
+          <td><span class="wt-pct">95% × 1 (114 kg)</span></td>
+          <td>Never start cold on deadlift. First set: establish the brace, not the load.</td>
+        </tr>
+        <tr>
+          <td><strong>OHP (working: 60 kg)</strong></td>
+          <td><span class="wt-pct">Empty bar × 10</span></td>
+          <td><span class="wt-pct">50% × 8 (30 kg)</span></td>
+          <td><span class="wt-pct">70% × 5 (42 kg)</span></td>
+          <td><span class="wt-pct">85% × 2 (51 kg)</span></td>
+          <td>Add wall angels and thoracic mobility before first set</td>
+        </tr>
+        <tr>
+          <td><strong>Barbell Row (working: 80 kg)</strong></td>
+          <td><span class="wt-pct">Empty bar × 10</span></td>
+          <td><span class="wt-pct">50% × 8 (40 kg)</span></td>
+          <td><span class="wt-pct">70% × 5 (56 kg)</span></td>
+          <td>—</td>
+          <td>Warm-up sets also double as hip-hinge activation after deadlifts</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-label">Critical rule</div>
+      <h3>Fast bar speed in warm-ups</h3>
+      <p>All warm-up reps should be performed with <strong>maximum concentric intent</strong> — as fast as technically possible. This activates the high-threshold motor units you'll need for working sets. Slow, grinding warm-ups do not prime the nervous system. They just fatigue you. Light weight + explosive intent = perfect neural warm-up.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Common mistake</div>
+      <h3>Too many warm-up sets</h3>
+      <p>More than 4–5 ramp sets = pre-fatigue. You should arrive at your first working set feeling switched on, not already pumped. If you're using 3+ plates, you may need the set at 95% — but for intermediate loads, <strong>3–4 sets is the ceiling.</strong> The nervous system responds to quality, not warm-up volume.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     NIGGLES
+══════════════════════════════════════ -->
+<div class="sec" id="niggles">
+  <div class="sec-title">Training Around <em>Minor Niggles</em></div>
+
+  <div class="card full" style="margin-bottom:1.2rem; border-left: 3px solid var(--amber2);">
+    <div class="card-label">The fundamental principle</div>
+    <h3>Find the position that doesn't hurt — train there</h3>
+    <p>The worst thing you can do with a niggle is either (a) push through pain and make it worse, or (b) stop training entirely and lose weeks of progress. The correct approach is <strong>pain-free movement selection.</strong> Almost every major lift has a variation that reduces stress on the affected tissue. Your job is to find it and continue training. Niggles that are ignored or worked through incorrectly become injuries. Niggles that are managed intelligently resolve in days to weeks.</p>
+  </div>
+
+  <div class="niggle-grid" style="margin-bottom:1.2rem;">
+    <div class="niggle-card">
+      <h4>The 0–10 Pain Rule</h4>
+      <p>Before every working set: rate your pain on a 0–10 scale.</p>
+      <ul>
+        <li><strong>0–2:</strong> Train normally. This is normal stiffness or low-level discomfort. Continue as programmed.</li>
+        <li><strong>3–4:</strong> Modify the exercise (see table below). Reduce load 20–30%. Train the variation, not the original movement.</li>
+        <li><strong>5–6:</strong> Switch to a pain-free alternative. Do not train through this. Address the root cause today.</li>
+        <li><strong>7+:</strong> Stop. Do not train this movement pattern today. See red flags section.</li>
+      </ul>
+    </div>
+    <div class="niggle-card">
+      <h4>The 24-Hour Rule</h4>
+      <p>After training: monitor how the niggle responds in the 24 hours post-session.</p>
+      <ul>
+        <li><strong>Pain reduced / same:</strong> The load was appropriate. Continue the modified approach next session.</li>
+        <li><strong>Pain increased up to 24h then resolved:</strong> Borderline. Reduce load 10% further next session.</li>
+        <li><strong>Pain still elevated 24h post-training:</strong> You exceeded tissue tolerance. Drop down a variation level and reassess in 48h.</li>
+        <li><strong>Pain elevated at 48h+:</strong> Rest this movement pattern. Book physiotherapy assessment.</li>
+      </ul>
+    </div>
+  </div>
+
+  <table class="mod-table">
+    <thead>
+      <tr><th>Affected Area</th><th>Original Lift</th><th>Modification</th><th>Load Reduction</th><th>Return Criteria</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Anterior knee pain</strong></td>
+        <td>Back Squat</td>
+        <td>Box squat (reduces depth + anterior knee stress) or leg press with high foot placement</td>
+        <td>25–40%</td>
+        <td>Full squat with 0–2/10 pain for 2 consecutive sessions</td>
+      </tr>
+      <tr>
+        <td><strong>Lumbar pain</strong></td>
+        <td>Deadlift / Row</td>
+        <td>Trap bar deadlift (more upright) → Romanian DL → leg press. Rows: cable row seated, eliminates spinal loading</td>
+        <td>30–50%</td>
+        <td>Neutral spine maintained at 80% original load, no pain</td>
+      </tr>
+      <tr>
+        <td><strong>Shoulder anterior pain</strong></td>
+        <td>Bench Press</td>
+        <td>Close-grip bench (reduces shoulder stress) → floor press (limits ROM) → cable fly only</td>
+        <td>20–35%</td>
+        <td>Shoulder pain arc resolved, 5-second paused bench at 60% load without pain</td>
+      </tr>
+      <tr>
+        <td><strong>AC joint pain</strong></td>
+        <td>OHP / Bench</td>
+        <td>Land mine press (eliminates terminal shoulder elevation) → dumbbell press (natural arc) → cable press</td>
+        <td>20–30%</td>
+        <td>Horizontal adduction test pain-free, then gradual load return over 2 weeks</td>
+      </tr>
+      <tr>
+        <td><strong>Elbow / bicep tendon</strong></td>
+        <td>Rows / Curls</td>
+        <td>Neutral grip rows (reduces supination load) → machine row → TRX row</td>
+        <td>30–40%</td>
+        <td>Resisted supination pain-free, full grip width rowing without discomfort</td>
+      </tr>
+      <tr>
+        <td><strong>SI joint pain</strong></td>
+        <td>Squat / Deadlift</td>
+        <td>Unilateral work (single-leg press, step-ups) — avoids bilateral hip loading that aggravates SI. Goblet squat for squat pattern maintenance</td>
+        <td>50%</td>
+        <td>FABER test pain-free, then bilateral loading at 60% with SI monitoring</td>
+      </tr>
+      <tr>
+        <td><strong>Hip flexor strain</strong></td>
+        <td>Squat</td>
+        <td>Romanian DL and leg curl only — no hip flexion under significant load. Squat: Spanish squat with band (reduces hip flexor demand)</td>
+        <td>Complete modification</td>
+        <td>Resisted hip flexion pain-free through full range</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card full" style="margin-top:1rem;">
+    <div class="card-label">The 4-step management protocol</div>
+    <h3>PEACE & LOVE — modern soft tissue management</h3>
+    <p><strong>P</strong>rotect: unload for 1–3 days if severe. <strong>E</strong>levate: reduce swelling if applicable. <strong>A</strong>void anti-inflammatories: NSAIDs impair long-term healing (use only if pain is preventing sleep). <strong>C</strong>ompress: if swelling present. <strong>E</strong>ducate: understand what's happening, not "rest and hope." Then — <strong>L</strong>oad: progressive loading is the treatment, not the enemy. <strong>O</strong>ptimism: most soft tissue niggles resolve fully with correct management. <strong>V</strong>ascularisation: aerobic movement speeds tissue healing. <strong>E</strong>xercise: active rehabilitation, not passive rest.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     RED FLAGS
+══════════════════════════════════════ -->
+<div class="sec" id="redflags">
+  <div class="sec-title">Red Flags — <em>Injury vs Normal Soreness</em></div>
+
+  <div class="immediate-flags" style="margin-bottom:1.2rem;">
+    <div class="if-label">Stop immediately and seek assessment if you experience any of the following</div>
+    <h3>Absolute Stop Signs — Do Not Train Through These</h3>
+    <ul>
+      <li>Sharp, sudden pain during a lift</li>
+      <li>Audible pop, snap, or crack with pain</li>
+      <li>Joint swelling within 1–2 hours of training</li>
+      <li>Numbness or tingling down an arm or leg</li>
+      <li>Loss of grip strength suddenly during a set</li>
+      <li>Pain at rest that does not improve with movement</li>
+      <li>Bilateral leg weakness or bowel/bladder changes</li>
+      <li>Pain rated 7+ during or after a set</li>
+    </ul>
+  </div>
+
+  <div class="flag-comparison" style="margin-bottom:1.2rem;">
+    <div class="flag-col safe">
+      <h3>Normal Training Soreness — Continue</h3>
+      <ul>
+        <li>DOMS (delayed onset muscle soreness) 24–72 hours after training — dull, diffuse aching in muscle belly</li>
+        <li>Stiffness that resolves with warm-up and movement</li>
+        <li>Fatigue that improves with 48 hours of rest</li>
+        <li>Mild discomfort in muscle during high-rep sets that resolves immediately after the set</li>
+        <li>Temporary pump or ache that's gone within 2 hours of training</li>
+        <li>Joint stiffness in the morning that resolves within 30 minutes of activity</li>
+        <li>Generalised fatigue, low mood, or reduced motivation (overtraining warning — not injury)</li>
+        <li>Mild back tightness after deadlifts that resolves same evening</li>
+      </ul>
+    </div>
+    <div class="flag-col danger">
+      <h3>Injury Signals — Modify or Rest</h3>
+      <ul>
+        <li>Joint pain (not muscle) — sharp, localised to a specific structure</li>
+        <li>Pain that worsens during a set rather than easing after warm-up reps</li>
+        <li>Pain that persists more than 48 hours after training without improvement</li>
+        <li>Tendon pain — thick, palpable pain directly on a tendon (not muscle belly)</li>
+        <li>Pain in the same location across multiple training sessions</li>
+        <li>Night pain — woken from sleep by pain in a joint or limb</li>
+        <li>Point tenderness — a specific spot that hurts when pressed</li>
+        <li>Swelling, heat, or redness around a joint</li>
+        <li>Movement avoidance — subconsciously compensating to avoid a position</li>
+        <li>Referred pain — pain radiating down arm or leg from spine</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <div class="card">
+      <div class="card-label">Knee pain specifics</div>
+      <h3>Anterior vs posterior knee</h3>
+      <p><strong>Anterior (front):</strong> patellar tendinopathy or patellofemoral syndrome. Modify immediately — sissy squat prehab, no deep squatting under load. <br><br><strong>Posterior:</strong> hamstring tendinopathy or Baker's cyst. Avoid end-range knee flexion. RDLs become the primary movement.<br><br><strong>Lateral:</strong> IT band. Avoid cycling, running. Foam rolling and hip abductor strengthening.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Lower back specifics</div>
+      <h3>Disc vs muscular</h3>
+      <p><strong>Disc involvement flags:</strong> pain radiating into glute or leg, worse with sitting, worse with forward flexion, morning pain that improves during the day. Stop all spinal loading. Seek assessment within 48h.<br><br><strong>Muscular:</strong> Localised lower back ache, worse after training, improves with movement, no radiation. Continue with modified loading.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Shoulder specifics</div>
+      <h3>Impingement vs tear</h3>
+      <p><strong>Impingement:</strong> pain arc 60–120° abduction, anterior shoulder location, reproducible with overhead activity. Manageable with technique modification and face pulls.<br><br><strong>Rotator cuff tear:</strong> weakness on resisted external rotation, inability to lift arm to side, night pain, significant functional loss. Assessment required — do not press through this.</p>
+    </div>
+  </div>
+
+  <div class="card full" style="margin-top:0.5rem;">
+    <div class="card-label">When to see a physiotherapist</div>
+    <h3>Don't delay assessment for these presentations</h3>
+    <p><strong>Within 24–48 hours:</strong> Any nerve symptoms (pins and needles, numbness, weakness), significant joint swelling, suspected tendon rupture (loss of function + pop), bilateral leg weakness. <strong>Within 1 week:</strong> Pain that doesn't improve with exercise modification, any joint locking or clicking with pain, pain rated 5+ consistently across sessions. <strong>Worth booking anyway:</strong> If the same area keeps coming back across training cycles — this is a movement dysfunction issue that won't self-resolve, and a session of hands-on assessment will save you months of frustration.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     RETURN TO TRAINING
+══════════════════════════════════════ -->
+<div class="sec" id="rtt">
+  <div class="sec-title">Return to Training — <em>After Layoff or Illness</em></div>
+
+  <div class="card full" style="margin-bottom:1.2rem; border-left:3px solid var(--blue2);">
+    <div class="card-label">The foundational principle</div>
+    <h3>Your fitness returns faster than your connective tissue tolerance</h3>
+    <p>After even 2 weeks off, cardiovascular fitness begins to return rapidly — often within days. Muscle strength follows within 1–2 weeks (muscle memory is real — you re-learn the motor pattern faster than you built it). <strong>But tendons, ligaments, and articular cartilage adapt more slowly — they do not get the memo.</strong> The #1 cause of return-to-training injuries is athletes feeling strong and immediately training at pre-layoff loads. The tissue hasn't adapted. The rule: feel strong → still start conservative.</p>
+  </div>
+
+  <div class="rtt-phases" style="margin-bottom:1.2rem;">
+    <div class="rtt-phase">
+      <div class="rtt-phase-header">
+        <div class="rp-label">Phase 1</div>
+        <div class="rp-title">Re-Entry</div>
+        <div class="rp-duration">Days 1–4 (after 1–2 week layoff)</div>
+      </div>
+      <div class="rtt-phase-body">
+        <ul>
+          <li>60% of pre-layoff working loads</li>
+          <li>Rep ranges: stay in moderate (8–12)</li>
+          <li>Volume: half your normal sessions</li>
+          <li>Focus on movement quality, not load</li>
+          <li>Prehab routine on all days, including training days</li>
+          <li>Assess: any joints feel off? Any movement asymmetry?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rtt-phase">
+      <div class="rtt-phase-header">
+        <div class="rp-label">Phase 2</div>
+        <div class="rp-title">Restoration</div>
+        <div class="rp-duration">Days 5–10</div>
+      </div>
+      <div class="rtt-phase-body">
+        <ul>
+          <li>70–75% of pre-layoff loads</li>
+          <li>Return to 3 sessions per week</li>
+          <li>Progressive ramp within sessions</li>
+          <li>No new PRs — this is not the time</li>
+          <li>Sleep priority: 8+ hours during return</li>
+          <li>Protein: 2.2g/kg — rebuild begins here</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rtt-phase">
+      <div class="rtt-phase-header">
+        <div class="rp-label">Phase 3</div>
+        <div class="rp-title">Rebuild</div>
+        <div class="rp-duration">Week 2–3</div>
+      </div>
+      <div class="rtt-phase-body">
+        <ul>
+          <li>80–85% of pre-layoff loads</li>
+          <li>Return to full 4-day schedule</li>
+          <li>RPE should feel easy-moderate</li>
+          <li>Listen: any new niggles = back to phase 2</li>
+          <li>Add volume back (sets) before load</li>
+          <li>Re-establish progressive overload tracking</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rtt-phase">
+      <div class="rtt-phase-header">
+        <div class="rp-label">Phase 4</div>
+        <div class="rp-title">Full Return</div>
+        <div class="rp-duration">Week 3–4</div>
+      </div>
+      <div class="rtt-phase-body">
+        <ul>
+          <li>Resume normal programming loads</li>
+          <li>Progressive overload resumes normally</li>
+          <li>Do not try to compress missed weeks</li>
+          <li>Strength usually fully restored in 2–4 weeks</li>
+          <li>You are now more injury-resilient — training through illness creates vulnerability</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-title" style="font-size:1.15rem; border:none; padding:0; margin-bottom:0.8rem;">Illness-Specific Considerations</div>
+
+  <table class="mod-table" style="margin-bottom:1.2rem;">
+    <thead>
+      <tr><th>Type of Illness</th><th>Return Timing</th><th>Special Considerations</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Minor upper respiratory (cold)</strong></td>
+        <td>Resume when fever-free 48h, no chest involvement</td>
+        <td>Below-the-neck rule: if symptoms below the neck (chest, GI), do not train. Above-neck only: light movement is fine. Never train with fever — core temperature elevation + exercise = cardiac risk.</td>
+      </tr>
+      <tr>
+        <td><strong>GI illness / food poisoning</strong></td>
+        <td>48h post symptom resolution</td>
+        <td>Dehydration is the concern. Ensure full hydration restoration before returning. Electrolytes for the first session back. Reduce intensity 40% for 2–3 sessions regardless of how you feel.</td>
+      </tr>
+      <tr>
+        <td><strong>COVID / flu (moderate)</strong></td>
+        <td>10–14 days minimum post-fever clearance</td>
+        <td>Cardiac and respiratory impact is real. Return with phase 1 protocol but extend each phase by 1 week. Monitor resting heart rate — if elevated 10+ bpm from your baseline, do not train. Fatigue should be the guide, not the calendar.</td>
+      </tr>
+      <tr>
+        <td><strong>Minor soft tissue injury (Grade 1 strain)</strong></td>
+        <td>4–7 days if pain-free movement restored</td>
+        <td>Must have full passive range of motion before loading. Begin at 40% with slow eccentrics. Increase load only when previous load produced 0–2/10 discomfort for 24h post-training.</td>
+      </tr>
+      <tr>
+        <td><strong>Significant injury (Grade 2 strain or above)</strong></td>
+        <td>Physiotherapy-guided only</td>
+        <td>Do not self-manage. These require clinical assessment for proper staging and loading parameters. Training the wrong thing at the wrong time will extend recovery significantly.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════
+     TECHNIQUE
+══════════════════════════════════════ -->
+<div class="sec" id="technique">
+  <div class="sec-title">Technique Adjustments — <em>Reducing Joint Stress Without Losing Performance</em></div>
+
+  <div class="card full" style="margin-bottom:1.2rem;">
+    <div class="card-label">The coaching principle</div>
+    <h3>Joint stress and muscle stimulus are not the same thing</h3>
+    <p>Every adjustment below reduces joint load while maintaining or improving the muscular training stimulus. These are not "softening" the exercise — in many cases they make the exercise harder for the target muscles while being safer for the joints. Technique is your primary injury prevention tool. It costs nothing and returns everything.</p>
+  </div>
+
+  <!-- SQUAT TECHNIQUE -->
+  <details class="tech-accordion">
+    <summary>
+      <span class="tech-tag" style="background:rgba(26,92,53,0.1);color:var(--green);">01</span>
+      Back Squat — Technique Adjustments
+    </summary>
+    <div class="tech-body">
+      <div class="adj-grid">
+        <div class="adj-cell">
+          <div class="ac-label">Stance Width</div>
+          <div class="ac-title">Slightly wider than shoulder-width with toes turned out 15–30°</div>
+          <div class="ac-body">Allows femur to track laterally in the hip socket, reducing internal hip impingement. Narrower stances require more hip internal rotation — stressful for those with limited hip mobility. The optimal stance is the widest you can maintain knee-over-toe tracking throughout the lift.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Knee Tracking</div>
+          <div class="ac-title">Knees push out — "spread the floor" cue throughout the descent</div>
+          <div class="ac-body">Actively externally rotate from the hip on every rep. This engages the glutes, maintains knee alignment over the second toe, and reduces medial collateral ligament stress. Cue: try to split the floor apart with your feet without actually moving them.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Depth</div>
+          <div class="ac-title">Squat to the depth where neutral spine is maintained — not below it</div>
+          <div class="ac-body">The butt wink (posterior pelvic tilt) marks the limit of your current hip mobility. Squatting below this transfers load from the glutes to the lumbar discs. Improve depth via ankle mobility and hip mobility work — don't force it under load. Adding a small heel plate (1–1.5cm) is a legitimate tool, not a weakness.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Upper Back Bracing</div>
+          <div class="ac-title">Create a "shelf" with the upper traps — pack the bar into a rigid upper back</div>
+          <div class="ac-body">A loose upper back allows the bar to roll forward, increasing forward lean and lumbar stress. Cue: before unracking, try to bend the bar over your back (it won't move, but the attempt engages the lat and upper back). This creates a stable platform and reduces the moment arm on the lumbar spine.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Breathing & Bracing</div>
+          <div class="ac-title">360° brace before descent — hold until the rep is complete</div>
+          <div class="ac-body">Inhale into your belly (not chest), brace 360° like you're about to take a punch to the stomach. This creates intra-abdominal pressure which acts as an internal brace for the spine. Hold this throughout the rep. Only exhale after the rep is complete at the top. Releasing the brace at the bottom is one of the most common causes of back injuries under load.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Bar Position</div>
+          <div class="ac-title">High bar for quad emphasis (more upright torso, less lumbar stress)</div>
+          <div class="ac-body">High bar naturally produces a more upright torso, which reduces the lumbar moment arm. If you're experiencing lower back issues, try high bar even if you usually run low bar. The trade-off: slightly less load, but significantly less spinal stress. For hypertrophy goals, high bar is equally effective.</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- BENCH TECHNIQUE -->
+  <details class="tech-accordion">
+    <summary>
+      <span class="tech-tag" style="background:rgba(155,44,44,0.1);color:var(--red);">02</span>
+      Bench Press — Technique Adjustments
+    </summary>
+    <div class="tech-body">
+      <div class="adj-grid">
+        <div class="adj-cell">
+          <div class="ac-label">Elbow Angle</div>
+          <div class="ac-title">45–60° from torso — not 90° (flared) and not 0° (tucked)</div>
+          <div class="ac-body">90° elbow flare places the pectoralis major at maximum stretch under maximum load — the exact mechanism for pec tears. Full tuck reduces pec engagement. 45–60° is the sweet spot: significant pec stretch without the acute tear risk. This single adjustment eliminates the majority of bench press shoulder injuries.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Scapular Setup</div>
+          <div class="ac-title">Retract AND depress before touching the bar — maintain throughout the set</div>
+          <div class="ac-body">Pull your shoulder blades down and together before the lift begins. This does three things: creates a stable base for pressing force, reduces anterior shoulder stress by moving the humeral head posteriorly, and shortens the distance from chest to bar (giving you a mechanical advantage). If your scapulae move during the set, you've lost the setup.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Bar Path</div>
+          <div class="ac-title">Slight diagonal — descend to sternum, press up and slightly back toward rack</div>
+          <div class="ac-body">A straight vertical bar path requires the shoulder to compensate. A slight diagonal (down to sternum, up toward the j-cups) follows the natural mechanics of the shoulder joint and allows the scapulae to remain set. Cue: imagine pressing the bar toward the wall behind you as you press up.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Wrist Position</div>
+          <div class="ac-title">Wrist directly above elbow — bar resting in heel of palm, not mid-palm</div>
+          <div class="ac-body">Bar sitting in mid-palm forces wrist extension (bent back wrists) which transfers force into the wrist joint rather than through the forearm. Bar in the heel of the palm keeps the wrist neutral and the forearm vertical — the stiffest, most force-efficient position. Wrist wraps are acceptable if the movement requires it.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Foot Position</div>
+          <div class="ac-title">Feet flat on the floor or on plates — not raised or pointed</div>
+          <div class="ac-body">Feet flat with leg drive through the floor creates a stable base. This allows you to transfer force from legs through hips, through spine, into the bar — the kinetic chain. It also reduces arching stress. If you're benching with feet up "to protect the back," you're actually removing stability and making the back work harder.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Grip Width</div>
+          <div class="ac-title">Slightly narrower than max legal powerlifting grip for most people</div>
+          <div class="ac-body">Wider grip = more shoulder stress, greater ROM requirement. For hypertrophy and shoulder health, a grip where forearms are vertical when the bar touches the chest is optimal. This is usually 1–2 fingers inside the rings. Narrower grips shift load to triceps — useful when shoulder is a limiting factor.</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- DEADLIFT TECHNIQUE -->
+  <details class="tech-accordion">
+    <summary>
+      <span class="tech-tag" style="background:rgba(26,58,92,0.1);color:var(--blue);">03</span>
+      Deadlift — Technique Adjustments
+    </summary>
+    <div class="tech-body">
+      <div class="adj-grid">
+        <div class="adj-cell">
+          <div class="ac-label">Setup Spine</div>
+          <div class="ac-title">Neutral spine — neither fully flexed nor hyperextended</div>
+          <div class="ac-body">The "chest up, hips down" cue is good but can cause hyperextension in mobile athletes. True neutral is a small, natural lumbar curve maintained through the whole lift. Find it by performing a pelvic tilt to find flexion, then tilt back toward extension, then find the midpoint. This is your setup position. Video yourself — the lumbar curve should look the same at setup as at lockout.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Removing Slack</div>
+          <div class="ac-title">Before the pull, create tension by "pulling the slack out of the bar" slowly</div>
+          <div class="ac-body">Jerking the bar off the floor produces a spike in force through the lumbar spine. Instead: set up, brace, then slowly increase tension until you feel the bar begin to move. From this tensioned position, initiate the pull. The bar path will be controlled and the load distributed across the posterior chain, not dumped suddenly into the lower back.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Bar Path</div>
+          <div class="ac-title">Bar stays in contact with the legs the entire way up and down</div>
+          <div class="ac-body">Every centimetre the bar drifts from the body increases the lumbar moment arm exponentially. Shin contact on the way up, bar scraping the thighs past the knee. "Shins bleed, back doesn't" — the bar grazing the shins is a feature, not a bug. Wear long socks. This single cue reduces lower back injury risk more than any other deadlift adjustment.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Lockout</div>
+          <div class="ac-title">Squeeze glutes to lockout — do not hyperextend the lumbar spine</div>
+          <div class="ac-body">Many athletes "finish" the deadlift by thrusting hips forward and arching the lower back aggressively. This compresses the lumbar facet joints and can irritate the SI joint. True lockout is achieved by glute contraction bringing the hips through to neutral — not by lumbar extension. Cue: think "hips through" not "lean back."</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Hip Hinge Pattern</div>
+          <div class="ac-title">Drive hips back, not down — this is not a squat</div>
+          <div class="ac-body">When hips drop too low, the deadlift becomes a squat with the bar in front. The quads shorten, the posterior chain unloads, and the lower back compensates. Drive hips back to create hamstring tension before descending. From the side, the hips should be above the knees and below the shoulders at setup — not at knee height.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Eccentric Control</div>
+          <div class="ac-title">Control the descent — do not drop the bar unless competition</div>
+          <div class="ac-body">The eccentric phase of the deadlift trains the posterior chain and reinforces technique. Dropping the bar removes this stimulus and can also cause back injury from poor re-setup on rapid successive reps. Lower with control until the bar passes the knees, then drop from there if needed. This maintains disc health and increases training stimulus.</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- OHP TECHNIQUE -->
+  <details class="tech-accordion">
+    <summary>
+      <span class="tech-tag" style="background:rgba(122,79,26,0.1);color:var(--amber);">04</span>
+      Overhead Press — Technique Adjustments
+    </summary>
+    <div class="tech-body">
+      <div class="adj-grid">
+        <div class="adj-cell">
+          <div class="ac-label">Setup Position</div>
+          <div class="ac-title">Bar rests on anterior deltoids, not in hands — elbows slightly forward of the bar</div>
+          <div class="ac-body">Elbows behind the bar at setup causes wrist extension and posterior shoulder stress. Elbows slightly in front of the bar places the load over the forearm and allows the shoulder to externally rotate properly through the press. The upper arm should be approximately 45° to the torso at setup — not vertical, not horizontal.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Glute & Core Bracing</div>
+          <div class="ac-title">Squeeze glutes aggressively before every rep — this is not optional</div>
+          <div class="ac-body">Glute activation posteriorly tilts the pelvis, preventing lumbar hyperextension during overhead pressing. Without it, the lower back arches to compensate for limited thoracic extension. The layback you see in heavy OHP attempts is largely caused by not bracing the lower body. Brace glutes, brace core, then press.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Head Position</div>
+          <div class="ac-title">"Get your face out of the way" on the way up, then head through on lockout</div>
+          <div class="ac-body">As the bar passes the forehead, move your head back slightly to create a straight bar path. Once the bar passes the crown of the head, move your head through so the bar is over the midfoot at lockout. This produces a stacked, mechanically efficient position. Keeping the head back throughout puts the bar too far forward and stresses the anterior shoulder.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Thoracic Extension</div>
+          <div class="ac-title">Extend through the upper back — not the lower back</div>
+          <div class="ac-body">The slight layback in a strict press should come from thoracic extension, not lumbar hyperextension. Cue: imagine your sternum rising toward the ceiling as you press. A rigid belt can help identify where your spine is extending — if it's stopping the belt from arching at the chest, you're in the thoracic spine correctly. If the belt is being compressed at the low back, you're lumbar extending.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Grip Width</div>
+          <div class="ac-title">Just outside shoulder width — narrower than most people think</div>
+          <div class="ac-body">Wide grip OHP reduces the ability to externally rotate at lockout and places the shoulder in a mechanically weak position. Narrower grip (just outside shoulders) allows proper wrist stacking over the forearm and creates space for the shoulder to upwardly rotate correctly. Wrists should be nearly neutral at the top.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Scapular Upward Rotation</div>
+          <div class="ac-title">Let the scapula rotate upward at the top — do not shrug it down</div>
+          <div class="ac-body">At the top of the OHP, the scapula should be fully upwardly rotated (glenoid facing upward). Actively preventing this by "packing" the scapula at lockout impinges the supraspinatus tendon. Shrug the bar up aggressively at lockout — this is correct. The scapular depression cue that applies to bench pressing does NOT apply to overhead pressing.</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ROW TECHNIQUE -->
+  <details class="tech-accordion">
+    <summary>
+      <span class="tech-tag" style="background:rgba(80,40,80,0.1);color:#6a2a8a;">05</span>
+      Barbell Row — Technique Adjustments
+    </summary>
+    <div class="tech-body">
+      <div class="adj-grid">
+        <div class="adj-cell">
+          <div class="ac-label">Torso Angle</div>
+          <div class="ac-title">30–45° from horizontal — not vertical, not horizontal</div>
+          <div class="ac-body">A more horizontal torso (45° or lower) better isolates the lats and mid-back versus loading the lumbar erectors. A vertical or near-vertical torso turns the barbell row into a hip hinge — the back becomes a stabiliser rather than a primary mover. Video from the side: hips should be higher than knees, shoulders higher than hips, but not vertical.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Initiation</div>
+          <div class="ac-title">Initiate the pull with the elbows, not the hands</div>
+          <div class="ac-body">If you think about pulling with your hands, your biceps and forearms dominate. Think about driving your elbows back toward the wall behind you — this bypasses the arm muscles and engages the lats and rhomboids directly. Cue: "lead with the elbows, hands are just hooks." This also prevents the bicep tendon stress that comes from over-gripping and arm-curling the weight up.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Scapular Retraction</div>
+          <div class="ac-title">Full retraction at the top — hold 1 second</div>
+          <div class="ac-body">Many athletes pull to where their arms won't go further but never achieve full scapular retraction. This misses the mid-back stimulus entirely. At the top of the row, your shoulder blades should be fully pinched together and the bar should be at sternum height. If this isn't happening, you're too heavy — reduce load until you can achieve full retraction.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Lumbar Protection</div>
+          <div class="ac-title">Never programme heavy rows the same day as or immediately after heavy deadlifts</div>
+          <div class="ac-body">Both exercises use the lumbar erectors as stabilisers. Back-to-back heavy loading of the same tissue is a significant injury risk. The programme here runs deadlifts on Pull A (Tuesday) and rows on Upper (Friday) — this is intentional. If you must combine them in one session, perform deadlifts first and reduce row load by 20%.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Grip</div>
+          <div class="ac-title">Double overhand — avoid mixed grip for rows</div>
+          <div class="ac-body">Mixed grip in rows creates uneven shoulder loading — one shoulder internally rotates while the other externally rotates, creating a torque through the thoracic spine. Double overhand is biomechanically symmetric. If grip is a limiting factor, use straps for working sets — this is not a sign of weakness, it's intelligent load management.</div>
+        </div>
+        <div class="adj-cell">
+          <div class="ac-label">Head Position</div>
+          <div class="ac-title">Neutral — eyes focused 2–3 feet ahead on the floor</div>
+          <div class="ac-body">Looking up while in a hinged position compresses the cervical facets. Looking down too far causes thoracic flexion. Find a spot on the floor 2–3 feet in front of you and fix your gaze there. This produces a neutral cervical spine that aligns with the rest of your spine. "Proud chest" cue also helps — chest up naturally brings the head to a neutral position.</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

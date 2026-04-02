@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whoop-Integrated 12-Week Plan — Durga</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Fira+Code:wght@300;400;500&display=swap');
+
+:root {
+  --bg: #080c12;
+  --bg2: #0d1219;
+  --bg3: #121a24;
+  --bg4: #18222f;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #dde4ef;
+  --muted: #6a7a90;
+  --dim: #3d4d60;
+  --accent: #00c2ff;
+  --accent2: #0087cc;
+  --whoop: #3dff9a;
+  --whoop2: #1ab86a;
+  --red: #ff4d4d;
+  --red2: #cc2a2a;
+  --amber: #ffb03d;
+  --amber2: #cc7a00;
+  --green: #3dff9a;
+  --purple: #a855f7;
+  --serif: 'Newsreader', Georgia, serif;
+  --sans: 'Syne', sans-serif;
+  --mono: 'Fira Code', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 8rem;
+}
+
+/* ── HEADER ── */
+.header {
+  padding: 2rem 0 1.5rem;
+  border-bottom: 1px solid var(--border2);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -1.5rem; right: -1.5rem; height: 3px;
+  background: linear-gradient(90deg, var(--whoop), var(--accent), var(--purple));
+}
+.header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; }
+.header-kicker {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--whoop);
+  margin-bottom: 0.6rem;
+}
+.header h1 {
+  font-family: var(--sans);
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.03em;
+}
+.header h1 .accent { color: var(--accent); }
+.header h1 .whoop-col { color: var(--whoop); }
+.header-sub {
+  margin-top: 0.7rem;
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+}
+.header-badge {
+  text-align: right;
+  flex-shrink: 0;
+}
+.badge-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-bottom: 0.5rem;
+}
+.badge-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.badge-val {
+  font-family: var(--sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.badge-val.whoop { color: var(--whoop); }
+.badge-val.accent { color: var(--accent); }
+
+/* ── WHOOP STRIP ── */
+.whoop-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  background: var(--bg2);
+}
+.ws {
+  padding: 0.9rem 0.7rem;
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+.ws:last-child { border-right: none; }
+.ws-label {
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+.ws-val {
+  font-family: var(--sans);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.ws-sub { font-size: 9px; color: var(--muted); margin-top: 0.2rem; font-family: var(--mono); }
+.ws-val.good { color: var(--whoop); }
+.ws-val.warn { color: var(--amber); }
+.ws-val.bad { color: var(--red); }
+.ws-val.ok { color: var(--accent); }
+
+/* ── NAV ── */
+.nav {
+  display: flex;
+  border-bottom: 1px solid var(--border2);
+  margin-bottom: 2rem;
+  overflow-x: auto;
+  gap: 0;
+}
+.nav::-webkit-scrollbar { height: 0; }
+.nb {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.nb:hover { color: var(--text); }
+.nb.active { color: var(--whoop); border-bottom-color: var(--whoop); }
+
+/* ── SECTIONS ── */
+.sec { display: none; }
+.sec.active { display: block; }
+.sec-title {
+  font-family: var(--sans);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: 1px solid var(--border2);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.3rem;
+}
+.sec-title .accent { color: var(--accent); }
+.sec-title .whoop-col { color: var(--whoop); }
+
+/* ── VERDICT ── */
+.verdict {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-left: 3px solid var(--whoop);
+  border-radius: 6px;
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.2rem;
+}
+.verdict .v-tag {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--whoop);
+  margin-bottom: 0.5rem;
+}
+.verdict h2 {
+  font-family: var(--sans);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+  line-height: 1.25;
+}
+.verdict p { font-size: 13px; color: var(--muted); line-height: 1.75; }
+.verdict strong { color: var(--accent); font-weight: 500; }
+
+/* ── GRIDS ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1rem; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; margin-bottom: 1rem; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 1.1rem 1.3rem;
+}
+.card.full { width: 100%; margin-bottom: 1rem; }
+.card-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+.card-label.whoop { color: var(--whoop); }
+.card h3 {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+.card p { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.card strong { color: var(--text); font-weight: 600; }
+
+/* ── SIGNAL BLOCKS ── */
+.signal {
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 0.6rem;
+  background: var(--bg2);
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.signal-icon {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.sig-green { background: rgba(61,255,154,0.12); color: var(--whoop); }
+.sig-amber { background: rgba(255,176,61,0.12); color: var(--amber); }
+.sig-red { background: rgba(255,77,77,0.12); color: var(--red); }
+.sig-blue { background: rgba(0,194,255,0.12); color: var(--accent); }
+.signal-body h4 { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+.signal-body p { font-size: 12px; color: var(--muted); line-height: 1.65; }
+.signal-body strong { color: var(--accent); font-weight: 500; }
+
+/* ── HRV GUIDE ── */
+.hrv-zones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.hrv-zone { padding: 1rem; border-right: 1px solid var(--border); }
+.hrv-zone:last-child { border-right: none; }
+.hrv-zone .hz-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.3rem; }
+.hrv-zone .hz-range { font-family: var(--sans); font-size: 1.2rem; font-weight: 700; line-height: 1; margin-bottom: 0.4rem; }
+.hrv-zone .hz-name { font-size: 11px; font-weight: 600; margin-bottom: 0.3rem; }
+.hrv-zone ul { list-style: none; }
+.hrv-zone ul li { font-size: 11px; color: var(--muted); padding: 2px 0 2px 0.8rem; position: relative; line-height: 1.5; }
+.hrv-zone ul li::before { content: '·'; position: absolute; left: 0; }
+.hrv-zone.green { background: rgba(61,255,154,0.04); }
+.hrv-zone.green .hz-label { color: var(--whoop); }
+.hrv-zone.green .hz-range { color: var(--whoop); }
+.hrv-zone.amber { background: rgba(255,176,61,0.04); }
+.hrv-zone.amber .hz-label { color: var(--amber); }
+.hrv-zone.amber .hz-range { color: var(--amber); }
+.hrv-zone.red { background: rgba(255,77,77,0.04); }
+.hrv-zone.red .hz-label { color: var(--red); }
+.hrv-zone.red .hz-range { color: var(--red); }
+
+/* ── WEEK SCHEDULE ── */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.day-col { border-right: 1px solid var(--border); }
+.day-col:last-child { border-right: none; }
+.day-header { padding: 0.5rem 0.4rem; text-align: center; border-bottom: 1px solid var(--border); background: var(--bg3); }
+.day-header .d-name { font-family: var(--mono); font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.day-header .d-recovery { font-family: var(--sans); font-size: 11px; font-weight: 700; margin-top: 0.2rem; }
+.d-recovery.green { color: var(--whoop); }
+.d-recovery.amber { color: var(--amber); }
+.d-recovery.red { color: var(--red); }
+.day-body { padding: 0.6rem 0.4rem; text-align: center; }
+.day-type { font-family: var(--sans); font-size: 10px; font-weight: 600; }
+.day-session { font-size: 10px; color: var(--muted); margin-top: 0.2rem; line-height: 1.4; }
+.day-col.push .day-type { color: var(--amber); }
+.day-col.pull .day-type { color: var(--accent); }
+.day-col.legs .day-type { color: var(--whoop); }
+.day-col.upper .day-type { color: var(--purple); }
+.day-col.rest .day-type { color: var(--muted); }
+.day-col.flex .day-type { color: #ff8c42; }
+
+/* ── TABLES ── */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.45rem 0.8rem;
+  text-align: left;
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border2);
+  font-weight: 400;
+}
+.data-table td {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  vertical-align: top;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: rgba(255,255,255,0.02); }
+.mono { font-family: var(--mono); font-size: 11px; }
+.good { color: var(--whoop); }
+.warn { color: var(--amber); }
+.bad { color: var(--red); }
+.ok { color: var(--accent); }
+
+/* ── MEAL BLOCKS ── */
+.meal-block { border: 1px solid var(--border2); border-radius: 6px; overflow: hidden; margin-bottom: 0.7rem; }
+.meal-header {
+  padding: 0.6rem 1rem;
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.meal-header h4 { font-family: var(--sans); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); font-weight: 600; }
+.meal-macros { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.meal-macros .mc { font-family: var(--mono); font-size: 9px; color: var(--muted); }
+.meal-macros .mc span { color: var(--text); font-weight: 500; }
+.meal-body { padding: 0.7rem 1rem; }
+.meal-item { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.22rem 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+.meal-item:last-child { border-bottom: none; }
+.mi-qty { font-family: var(--mono); font-size: 10px; color: var(--accent); min-width: 75px; flex-shrink: 0; }
+.mi-food { color: var(--text); }
+.mi-note { font-size: 11px; color: var(--muted); margin-left: auto; font-style: italic; white-space: nowrap; }
+.meal-change { background: rgba(61,255,154,0.05); border-top: 1px solid rgba(61,255,154,0.15); padding: 0.4rem 1rem; font-size: 11px; color: var(--whoop); font-style: italic; }
+.meal-alt { background: rgba(255,176,61,0.05); border-top: 1px solid rgba(255,176,61,0.15); padding: 0.4rem 1rem; font-size: 11px; color: var(--amber); font-style: italic; }
+
+/* ── PHASE BLOCKS ── */
+.phase-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.phase { padding: 1.1rem 1rem; border-right: 1px solid var(--border); }
+.phase:last-child { border-right: none; }
+.phase .p-tag { font-family: var(--mono); font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.3rem; }
+.phase .p-name { font-family: var(--sans); font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+.phase .p-weeks { font-family: var(--mono); font-size: 9px; color: var(--muted); margin-bottom: 0.7rem; }
+.phase ul { list-style: none; }
+.phase ul li { font-size: 11.5px; color: var(--muted); padding: 2px 0 2px 0.8rem; position: relative; line-height: 1.55; }
+.phase ul li::before { content: '›'; position: absolute; left: 0; font-size: 10px; }
+.phase.p1 { background: rgba(61,255,154,0.03); }
+.phase.p1 .p-tag { color: var(--whoop); }
+.phase.p1 .p-name { color: var(--whoop); }
+.phase.p1 ul li::before { color: var(--whoop); }
+.phase.p2 { background: rgba(0,194,255,0.03); }
+.phase.p2 .p-tag { color: var(--accent); }
+.phase.p2 .p-name { color: var(--accent); }
+.phase.p2 ul li::before { color: var(--accent); }
+.phase.p3 { background: rgba(168,85,247,0.03); }
+.phase.p3 .p-tag { color: var(--purple); }
+.phase.p3 .p-name { color: var(--purple); }
+.phase.p3 ul li::before { color: var(--purple); }
+
+/* ── WORKOUT TABLE ── */
+.session-block { border: 1px solid var(--border2); border-radius: 6px; overflow: hidden; margin-bottom: 0.7rem; }
+.session-header {
+  padding: 0.6rem 1rem;
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 0.7rem;
+}
+.session-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.sd-push { background: var(--amber); }
+.sd-pull { background: var(--accent); }
+.sd-legs { background: var(--whoop); }
+.sd-upper { background: var(--purple); }
+.session-header h4 { font-family: var(--sans); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+.session-header .sess-dur { margin-left: auto; font-family: var(--mono); font-size: 9px; color: var(--muted); }
+
+.ex-t { width: 100%; border-collapse: collapse; }
+.ex-t thead th { font-family: var(--mono); font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 0.4rem 0.8rem; text-align: left; background: var(--bg2); border-bottom: 1px solid var(--border); font-weight: 400; }
+.ex-t td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--border); font-size: 12px; vertical-align: top; }
+.ex-t tr:last-child td { border-bottom: none; }
+.ex-t tr:hover td { background: rgba(255,255,255,0.015); }
+.ex-name { font-weight: 600; color: var(--text); font-family: var(--serif); }
+.ex-note { font-size: 10.5px; color: var(--muted); margin-top: 2px; font-style: italic; }
+.ex-sets { font-family: var(--mono); font-size: 11px; color: var(--amber); white-space: nowrap; }
+.ex-tempo { font-family: var(--mono); font-size: 10px; color: var(--accent); }
+.ex-rest { font-family: var(--mono); font-size: 10px; color: var(--whoop); }
+.ex-rpe { font-family: var(--mono); font-size: 10px; }
+.rpe-low { color: var(--whoop); }
+.rpe-med { color: var(--amber); }
+.rpe-high { color: var(--red); }
+
+/* ── SESSION TABS ── */
+.sess-tabs { display: flex; gap: 0.4rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
+.st { padding: 5px 12px; border: 1px solid var(--border2); border-radius: 3px; background: var(--bg2); color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: all 0.12s; }
+.st:hover { color: var(--text); }
+.st.active-push { background: rgba(255,176,61,0.1); border-color: rgba(255,176,61,0.3); color: var(--amber); }
+.st.active-pull { background: rgba(0,194,255,0.1); border-color: rgba(0,194,255,0.3); color: var(--accent); }
+.st.active-legs { background: rgba(61,255,154,0.1); border-color: rgba(61,255,154,0.3); color: var(--whoop); }
+.st.active-upper { background: rgba(168,85,247,0.1); border-color: rgba(168,85,247,0.3); color: var(--purple); }
+.sess-content { display: none; }
+.sess-content.active { display: block; }
+
+/* ── SLEEP PROTOCOL ── */
+.sleep-timeline {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+.st-row { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; }
+.st-row:last-child { margin-bottom: 0; }
+.st-time { font-family: var(--mono); font-size: 11px; color: var(--accent); min-width: 65px; flex-shrink: 0; }
+.st-action { font-size: 12.5px; color: var(--text); }
+.st-why { font-size: 11px; color: var(--muted); font-style: italic; }
+.st-bar { height: 1px; flex: 1; background: var(--border2); }
+
+/* ── PROGRESS TABLE ── */
+.prog-wrap { overflow-x: auto; margin-bottom: 1rem; }
+.prog-table { width: 100%; border-collapse: collapse; min-width: 700px; }
+.prog-table th { font-family: var(--mono); font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 0.4rem 0.7rem; text-align: center; background: var(--bg3); border-bottom: 1px solid var(--border2); font-weight: 400; }
+.prog-table th:first-child { text-align: left; }
+.prog-table td { padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--border); font-size: 11.5px; text-align: center; }
+.prog-table td:first-child { text-align: left; font-weight: 600; color: var(--text); }
+.prog-table tr:last-child td { border-bottom: none; }
+.prog-table tr:hover td { background: rgba(255,255,255,0.02); }
+.prog-table .p1-row td:not(:first-child) { color: var(--whoop); }
+.prog-table .p2-row td:not(:first-child) { color: var(--accent); }
+.prog-table .p3-row td:not(:first-child) { color: var(--purple); }
+.prog-table .del-row td { color: var(--dim); font-style: italic; }
+.prog-table .del-row td:first-child { color: var(--muted); }
+
+/* ── HRV DECISION ── */
+.hrv-decision {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.hd { padding: 1.1rem 1rem; border-right: 1px solid var(--border); }
+.hd:last-child { border-right: none; }
+.hd .hd-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.4rem; }
+.hd .hd-trigger { font-family: var(--sans); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.hd ul { list-style: none; }
+.hd ul li { font-size: 11.5px; color: var(--muted); padding: 2px 0 2px 0.9rem; position: relative; line-height: 1.55; }
+.hd ul li::before { content: '→'; position: absolute; left: 0; font-size: 10px; }
+.hd.green-day { background: rgba(61,255,154,0.04); }
+.hd.green-day .hd-label { color: var(--whoop); }
+.hd.green-day .hd-trigger { color: var(--whoop); }
+.hd.green-day ul li::before { color: var(--whoop); }
+.hd.amber-day { background: rgba(255,176,61,0.04); }
+.hd.amber-day .hd-label { color: var(--amber); }
+.hd.amber-day .hd-trigger { color: var(--amber); }
+.hd.amber-day ul li::before { color: var(--amber); }
+.hd.red-day { background: rgba(255,77,77,0.04); }
+.hd.red-day .hd-label { color: var(--red); }
+.hd.red-day .hd-trigger { color: var(--red); }
+.hd.red-day ul li::before { color: var(--red); }
+
+/* ── TARGETS ── */
+.target-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 0.8rem;
+}
+.tc { padding: 1rem 0.8rem; border-right: 1px solid var(--border); text-align: center; }
+.tc:last-child { border-right: none; }
+.tc .tc-label { font-family: var(--mono); font-size: 7px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+.tc .tc-now { font-size: 10px; color: var(--muted); margin-bottom: 0.2rem; }
+.tc .tc-goal { font-family: var(--sans); font-size: 1.3rem; font-weight: 700; color: var(--whoop); }
+.tc .tc-delta { font-family: var(--mono); font-size: 9px; color: var(--accent); }
+
+@media (max-width: 640px) {
+  body { padding: 1.2rem 0.9rem 5rem; }
+  .header h1 { font-size: 2rem; }
+  .header-top { flex-direction: column; }
+  .whoop-strip { grid-template-columns: repeat(3, 1fr); }
+  .whoop-strip .ws:nth-child(4) { border-top: 1px solid var(--border); }
+  .two-col, .three-col, .hrv-zones, .phase-row, .hrv-decision { grid-template-columns: 1fr; }
+  .week-grid { grid-template-columns: repeat(4, 1fr); }
+  .target-row { grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  body { background: #fff; color: #111; max-width: 100%; }
+  .nav { display: none; }
+  .sec { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="header-kicker">Whoop + Seca mBCA + Body Weight — Fully Integrated · Mar 28, 2026</div>
+      <h1>Personalised <span class="accent">12-Week</span><br><span class="whoop-col">Master Plan</span></h1>
+      <p class="header-sub">Built from 90 days of Whoop biometrics, Feb 7 body scan, and 78 kg current weight. Every variable is yours — not a template.</p>
+    </div>
+    <div class="header-badge">
+      <div class="badge-item">
+        <span class="badge-label">Current Weight</span>
+        <span class="badge-val accent">78.0 kg</span>
+      </div>
+      <div class="badge-item">
+        <span class="badge-label">HRV Avg</span>
+        <span class="badge-val whoop">47 ms</span>
+      </div>
+      <div class="badge-item">
+        <span class="badge-label">Recovery Avg</span>
+        <span class="badge-val warn">62%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHOOP STRIP -->
+<div class="whoop-strip">
+  <div class="ws">
+    <div class="ws-label">HRV Avg</div>
+    <div class="ws-val warn">47 ms</div>
+    <div class="ws-sub">Range 35–59 ms</div>
+  </div>
+  <div class="ws">
+    <div class="ws-label">Recovery Avg</div>
+    <div class="ws-val warn">62%</div>
+    <div class="ws-sub">18% Red days</div>
+  </div>
+  <div class="ws">
+    <div class="ws-label">Sleep Avg</div>
+    <div class="ws-val bad">6.9 h</div>
+    <div class="ws-sub">3–4 nights &lt;7h</div>
+  </div>
+  <div class="ws">
+    <div class="ws-label">RHR Trend</div>
+    <div class="ws-val good">↓ 71 bpm</div>
+    <div class="ws-sub">Was 74 · Good</div>
+  </div>
+  <div class="ws">
+    <div class="ws-label">Training Strain</div>
+    <div class="ws-val warn">14.3</div>
+    <div class="ws-sub">↑ 10% last 30d</div>
+  </div>
+  <div class="ws">
+    <div class="ws-label">Body Weight</div>
+    <div class="ws-val ok">78 kg</div>
+    <div class="ws-sub">+2.4 kg since scan</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nb active" onclick="show('intel')">Whoop Intelligence</button>
+  <button class="nb" onclick="show('split')">Training Split</button>
+  <button class="nb" onclick="show('sessions')">Full Sessions</button>
+  <button class="nb" onclick="show('progression')">Progression</button>
+  <button class="nb" onclick="show('nutrition')">Nutrition</button>
+  <button class="nb" onclick="show('sleep')">Sleep Protocol</button>
+  <button class="nb" onclick="show('hrv-guide')">HRV Decision Guide</button>
+  <button class="nb" onclick="show('targets')">12-Week Targets</button>
+</nav>
+
+<!-- ══════ WHOOP INTELLIGENCE ══════ -->
+<div class="sec active" id="intel">
+  <div class="sec-title">Whoop <span class="whoop-col">Intelligence</span> — What Your Data Means</div>
+
+  <div class="verdict">
+    <div class="v-tag">Primary finding</div>
+    <h2>You are training harder than you are recovering. Your strain is climbing while your sleep is below threshold. This gap is the primary limiter on your results.</h2>
+    <p>Training strain has increased 10% in the last 30 days. Sleep is averaging 6.9 hours with 3–4 nights per week under 7 hours. SWS (deep sleep) averaging 1.6 hours is marginally adequate but vulnerable to any further sleep compression. Your HRV at 47ms is stable but stuck — it should be trending meaningfully upward in a well-recovered intermediate athlete over 90 days. The fact it's only moved 2ms despite consistent training tells you recovery quality is capping your adaptation. <strong>Fix the sleep first. Everything else is downstream of that.</strong></p>
+  </div>
+
+  <div class="signal">
+    <span class="signal-icon sig-red">CRITICAL</span>
+    <div class="signal-body">
+      <h4>Monday training on compromised recovery — restructure immediately</h4>
+      <p>Monday is your <strong>lowest average recovery day at 56%</strong>. You are currently running Push A (your heaviest compound pressing session) on the day you are least recovered each week. This is backwards. Heavy compound work on a 56% recovery day means you're generating significantly less mechanical tension per rep, using worse technique, and accumulating more joint stress than your tissues can handle. The fix: move your highest-demand session to Tuesday (your likely best-recovered weekday) and place a lower-demand session or prehab on Monday.</p>
+    </div>
+  </div>
+
+  <div class="signal">
+    <span class="signal-icon sig-amber">SLEEP</span>
+    <div class="signal-body">
+      <h4>12:30 AM bedtime is directly suppressing your muscle growth</h4>
+      <p>Growth hormone is released in the first 90 minutes of sleep during SWS. Your typical 12:30 AM sleep onset means GH peaks at ~2:00 AM. The downstream problem: if you're waking at 8:00 AM for work or job applications, you're losing the final REM cycle (which handles cortisol regulation and memory consolidation) when it matters most. <strong>Moving bedtime to 11:30 PM — just one hour earlier — would add approximately 3–4 extra SWS minutes per night</strong> and meaningfully improve next-day HRV. That compounds across 84 nights of this programme.</p>
+    </div>
+  </div>
+
+  <div class="signal">
+    <span class="signal-icon sig-amber">WEIGHT</span>
+    <div class="signal-body">
+      <h4>+2.4 kg since Feb 7 scan — composition estimate matters</h4>
+      <p>You've gone from 75.6 kg to 78.0 kg in 7 weeks. Creatine accounts for approximately 1–1.5 kg of intramuscular water retention (loading phase complete by Feb 2026). Estimated composition of remaining ~0.9–1.4 kg: <strong>0.4–0.7 kg lean mass gain</strong> (muscle + water in new tissue) and <strong>0.5–0.7 kg fat re-gain</strong> from the weekend cheat frequency and previously underestimated calories. This means your current body fat is approximately <strong>26.5–27.0%</strong> — slightly higher than the Feb 7 scan reading of 26.2%. Deficit needs to be real and consistent. See Nutrition tab.</p>
+    </div>
+  </div>
+
+  <div class="signal">
+    <span class="signal-icon sig-green">POSITIVE</span>
+    <div class="signal-body">
+      <h4>RHR trending down 74 → 71 bpm — cardiovascular adaptation confirmed</h4>
+      <p>A 3+ bpm reduction in resting heart rate over 90 days is a genuine cardiovascular fitness signal. Your heart is becoming more efficient. This indicates your aerobic base is improving and your heart is pumping more blood per beat. This directly supports gym performance — better oxygen delivery, faster recovery between sets, lower baseline sympathetic nervous system tone. Keep the 10-minute post-dinner walks from the nutrition plan. They are driving this.</p>
+    </div>
+  </div>
+
+  <div class="signal">
+    <span class="signal-icon sig-red">STRESS</span>
+    <div class="signal-body">
+      <h4>Jan 29 – Feb 4 suppressed week + Feb 7 scan — your scan was taken at your worst</h4>
+      <p>Your body scan (Feb 7) was performed immediately after your worst recovery week of the entire 90-day period — weekly average recovery in the mid-30s%, driven by 3h54m of sleep on Jan 29. This is critical: <strong>your 38th percentile SMM reading may be artificially low</strong> due to cellular dehydration and tissue stress from that week affecting the BIA measurement. Your real SMM percentile under normal recovery conditions is likely 40–45th percentile. This is still a target for improvement, but the situation is not as bad as the scan implied. However — the scan also caught your VAT at its likely peak. The good news compounds.</p>
+    </div>
+  </div>
+
+  <div class="signal">
+    <span class="signal-icon sig-blue">PATTERN</span>
+    <div class="signal-body">
+      <h4>Friday/Saturday also low recovery — weekend behaviour is measurable in your biometrics</h4>
+      <p>Friday and Saturday averaging 58–60% recovery is consistent with late meals, weekend social activity, and the "cheat" pattern from your diet report. Your Whoop is confirming what the nutrition audit found: weekends are creating a measurable recovery debt that carries into Monday. The recovery is reading the biology. <strong>Moving the cheat meal to Saturday lunch instead of Saturday evening</strong> would allow your body to process the load before sleep, meaningfully improving Saturday night sleep quality and Sunday + Monday recovery scores.</p>
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="card-label whoop">Whoop-derived training principle</div>
+    <h3>Your programme now runs on HRV-guided auto-regulation, not a fixed schedule</h3>
+    <p style="margin-top:0.4rem;">Every training day, check your Whoop recovery score before deciding session intensity. The HRV Decision Guide tab gives you exact protocols for green/amber/red days. This is not optional softness — it is the difference between accumulating productive training stress and accumulating fatigue that masks all your progress. See your HRV Decision Guide tab for the complete framework.</p>
+  </div>
+</div>
+
+<!-- ══════ TRAINING SPLIT ══════ -->
+<div class="sec" id="split">
+  <div class="sec-title">Whoop-Optimised <span class="accent">Training Split</span></div>
+
+  <div class="verdict">
+    <div class="v-tag">Why the split changed</div>
+    <h2>Your training days have been restructured around your actual recovery rhythm — not an arbitrary calendar.</h2>
+    <p>Monday was your worst recovery day. It's now a prehab/active recovery day. Tuesday is likely your best weekday recovery (following Monday rest and Sunday rest). It becomes your primary strength day. The new split also introduces a <strong>flex day</strong> on Saturday — train if green, rest if amber/red. This single change will produce better performance on every heavy session than any other programme adjustment.</p>
+  </div>
+
+  <div class="week-grid" style="margin-bottom:1rem;">
+    <div class="day-col rest">
+      <div class="day-header">
+        <div class="d-name">Mon</div>
+        <div class="d-recovery amber">~56% avg</div>
+      </div>
+      <div class="day-body">
+        <div class="day-type">Prehab + Walk</div>
+        <div class="day-session">20min prehab routine + 10min walk. No loading.</div>
+      </div>
+    </div>
+    <div class="day-col push">
+      <div class="day-header">
+        <div class="d-name">Tue</div>
+        <div class="d-recovery green">~68% est</div>
+      </div>
+      <div class="day-body">
+        <div class="day-type">Push A</div>
+        <div class="day-session">Bench, Incline, OHP, Shoulders, Tris</div>
+      </div>
+    </div>
+    <div class="day-col pull">
+      <div class="day-header">
+        <div class="d-name">Wed</div>
+        <div class="d-recovery amber">~62% est</div>
+      </div>
+      <div class="day-body">
+        <div class="day-type">Pull A</div>
+        <div class="day-session">Deadlift, Rows, Pullups, Bis, Rear Delts</div>
+      </div>
+    </div>
+    <div class="day-col rest">
+      <div class="day-header">
+        <div class="d-name">Thu</div>
+        <div class="d-recovery green">~65% est</div>
+      </div>
+      <div class="day-body">
+        <div class="day-type">Rest / Walk</div>
+        <div class="day-session">Active recovery only. 10–20min walk.</div>
+      </div>
+    </div>
+    <div class="day-col legs">
+      <div class="day-header">
+        <div class="d-name">Fri</div>
+        <div class="d-recovery amber">~59% avg</div>
+      </div>
+      <div class="day-body">
+        <div class="day-type">Legs A</div>
+        <div class="day-session">Squat, RDL, Lunges, Leg Curl, Calves, Core</div>
+      </div>
+    </div>
+    <div class="day-col flex">
+      <div class="day-header">
+        <div class="d-name">Sat</div>
+        <div class="d-recovery amber">~58% avg</div>
+      </div>
+      <div class="day-body">
+        <div class="day-type">Flex Day</div>
+        <div class="day-session">Green → Upper session. Amber/Red → Rest + prehab.</div>
+      </div>
+    </div>
+    <div class="day-col rest">
+      <div class="day-header">
+        <div class="d-name">Sun</div>
+        <div class="d-recovery green">~66% est</div>
+      </div>
+      <div class="day-body">
+        <div class="day-type">Full Rest</div>
+        <div class="day-session">Sleep priority day. Meal prep. No training.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-label">Why Tuesday for Push A</div>
+      <h3>You need your best recovery for your heaviest session</h3>
+      <p>Bench press and OHP require the most neuromuscular output of all your sessions. Scheduling them on Tuesday — after two full rest/recovery days (Sunday + Monday prehab only) — maximises your HRV-available output. You'll hit better numbers, generate more mechanical tension, and accumulate less joint stress per rep at equivalent loads. This is not a small adjustment. Over 12 weeks this compounds to meaningfully better strength gains.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">The Flex Day logic</div>
+      <h3>Saturday trains when your biology says yes</h3>
+      <p>Saturday currently averages 58% recovery — borderline. Rather than forcing an Upper session regardless, Saturday is now an HRV-gated session. <strong>Green (67%+): run the Upper session at full intensity.</strong> Amber (34–66%): optional Upper at 80% load, or substitute 30 min of zone 2 cardio. Red (&lt;34%): full rest, prehab only. This ensures you're getting 4 quality sessions per week rather than 4 sessions of varying quality.</p>
+    </div>
+  </div>
+
+  <div class="phase-row">
+    <div class="phase p1">
+      <div class="p-tag">Phase 1</div>
+      <div class="p-name">Accumulation</div>
+      <div class="p-weeks">Weeks 1–4</div>
+      <ul>
+        <li>Establish new split rhythm</li>
+        <li>3 sets compounds, 3 sets isolation</li>
+        <li>RPE 6–7 throughout</li>
+        <li>Priority: sleep &gt; 7h every night</li>
+        <li>Track Whoop daily, log recovery score</li>
+      </ul>
+    </div>
+    <div class="phase p2">
+      <div class="p-tag">Phase 2</div>
+      <div class="p-name">Hypertrophy Peak</div>
+      <div class="p-weeks">Weeks 5–8</div>
+      <ul>
+        <li>Volume increases: 4–5 sets isolation</li>
+        <li>Rep ranges: 8–12 compounds, 12–15 isolation</li>
+        <li>RPE 7–8, HRV-gated on red days</li>
+        <li>Calorie slight increase (see Nutrition)</li>
+        <li>Creatine loading confirmed complete</li>
+      </ul>
+    </div>
+    <div class="phase p3">
+      <div class="p-tag">Phase 3</div>
+      <div class="p-name">Intensification + Test</div>
+      <div class="p-weeks">Weeks 9–12</div>
+      <ul>
+        <li>Load climbs, volume drops</li>
+        <li>4–5 rep compounds at RPE 8–9</li>
+        <li>Week 11: full deload</li>
+        <li>Week 12: 1RM testing all 4 lifts</li>
+        <li>Target: HRV above 50ms by week 12</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ FULL SESSIONS ══════ -->
+<div class="sec" id="sessions">
+  <div class="sec-title">Full <span class="accent">Session Library</span> — Phase 1 (Weeks 1–4)</div>
+
+  <div class="card full">
+    <div class="card-label">Phase 1 parameters</div>
+    <h3>Foundation: movement quality, not load accumulation</h3>
+    <p>Week 1: All sets at RPE 6–7. Week 2: Add 2.5 kg upper / 5 kg lower to compounds where top of rep range achieved. Week 3: Add 1 set to all isolation exercises. Week 4: Maintain load, RPE 7–8 throughout — final accumulation week before phase shift. <strong>On red days: reduce all loads by 20%, cut last isolation exercise of each session.</strong></p>
+  </div>
+
+  <div class="sess-tabs">
+    <button class="st active-push" onclick="showSess('push-a', 'push')">Tue · Push A</button>
+    <button class="st" onclick="showSess('pull-a', 'pull')">Wed · Pull A</button>
+    <button class="st" onclick="showSess('legs-a', 'legs')">Fri · Legs A</button>
+    <button class="st" onclick="showSess('upper-a', 'upper')">Sat · Upper (if green)</button>
+  </div>
+
+  <div class="sess-content active" id="push-a">
+    <div class="session-block">
+      <div class="session-header">
+        <div class="session-dot sd-push"></div>
+        <h4>Push A — Chest, Shoulders, Triceps</h4>
+        <span class="sess-dur">~85 min · Strain target 13–15</span>
+      </div>
+      <table class="ex-t">
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Tempo</th><th>Rest</th><th>RPE</th></tr></thead>
+        <tbody>
+          <tr><td><div class="ex-name">Barbell Bench Press</div><div class="ex-note">Primary strength lift. Full ROM. Bar to sternum. Elbows 45–60° from torso.</div></td><td class="ex-sets">3 × 6–8</td><td class="ex-tempo">3010</td><td class="ex-rest">3 min</td><td class="ex-rpe rpe-med">7</td></tr>
+          <tr><td><div class="ex-name">Incline Dumbbell Press (30°)</div><div class="ex-note">Upper chest emphasis. Natural elbow arc. Full stretch at bottom.</div></td><td class="ex-sets">3 × 10–12</td><td class="ex-tempo">3010</td><td class="ex-rest">2 min</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Seated Dumbbell OHP</div><div class="ex-note">Strict — no back arch. Develops OHP strength without axial spine load.</div></td><td class="ex-sets">3 × 10–12</td><td class="ex-tempo">3010</td><td class="ex-rest">2 min</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Cable Lateral Raise (unilateral)</div><div class="ex-note">Constant tension. Key for medial delt width. Light and strict only.</div></td><td class="ex-sets">3 × 15–20</td><td class="ex-tempo">2010</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Cable Rope Pushdown</div><div class="ex-note">Elbows fixed. Spread rope at bottom. Tricep long head activation.</div></td><td class="ex-sets">3 × 12–15</td><td class="ex-tempo">2010</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Overhead DB Tricep Extension</div><div class="ex-note">Long head under stretch. Control eccentric. Seat supported.</div></td><td class="ex-sets">3 × 12–15</td><td class="ex-tempo">3010</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Cable Pec Fly (low-to-high)</div><div class="ex-note">Full adduction. Squeeze midline. Inner chest isolation finish.</div></td><td class="ex-sets">3 × 15–20</td><td class="ex-tempo">2010</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="border-color:rgba(255,176,61,0.2);background:rgba(255,176,61,0.04);">
+      <div class="card-label" style="color:var(--amber);">Red day modification (Push A)</div>
+      <p>Drop: Cable Pec Fly entirely. Reduce all loads by 20%. Cut 1 set from Bench (2×6–8). Keep isolation sets but stop 3 reps short of failure. Target strain: 11–12 only. Log the score and note Whoop recovery reading alongside it.</p>
+    </div>
+  </div>
+
+  <div class="sess-content" id="pull-a">
+    <div class="session-block">
+      <div class="session-header">
+        <div class="session-dot sd-pull"></div>
+        <h4>Pull A — Back, Biceps, Rear Delts</h4>
+        <span class="sess-dur">~90 min · Strain target 14–16</span>
+      </div>
+      <table class="ex-t">
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Tempo</th><th>Rest</th><th>RPE</th></tr></thead>
+        <tbody>
+          <tr><td><div class="ex-name">Barbell Deadlift (conventional)</div><div class="ex-note">Primary posterior chain compound. Remove slack before pull. Bar stays on legs.</div></td><td class="ex-sets">3 × 4–6</td><td class="ex-tempo">21X0</td><td class="ex-rest">3–4 min</td><td class="ex-rpe rpe-med">7</td></tr>
+          <tr><td><div class="ex-name">Chest-Supported DB Row</div><div class="ex-note">Posterior chain already loaded — support removes lumbar fatigue factor. Drive elbow to hip.</div></td><td class="ex-sets">3 × 10–12</td><td class="ex-tempo">3010</td><td class="ex-rest">2 min</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Weighted Pull-Up (or Lat Pulldown)</div><div class="ex-note">Full hang at bottom, chin clears bar. Width builder. Add load when 8 reps is easy.</div></td><td class="ex-sets">3 × 6–8</td><td class="ex-tempo">3010</td><td class="ex-rest">2 min</td><td class="ex-rpe rpe-med">7</td></tr>
+          <tr><td><div class="ex-name">Cable Straight-Arm Pulldown</div><div class="ex-note">Isolates lat, no bicep involvement. Elbow to pocket. 1s pause at bottom.</div></td><td class="ex-sets">3 × 12–15</td><td class="ex-tempo">2011</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Incline Dumbbell Curl</div><div class="ex-note">Shoulder behind hip = long head stretch. Superior bicep peak. Strict form only.</div></td><td class="ex-sets">3 × 10–12</td><td class="ex-tempo">3010</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Face Pull (cable rope, high anchor)</div><div class="ex-note">Elbows high, pull to nose. External rotation at end range. Thumbs back. Light and slow.</div></td><td class="ex-sets">3 × 15–20</td><td class="ex-tempo">2011</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">6</td></tr>
+          <tr><td><div class="ex-name">Hammer Curl (alternating)</div><div class="ex-note">Brachialis + forearm. No swing. Strict. Arm thickness accumulation.</div></td><td class="ex-sets">3 × 12–15</td><td class="ex-tempo">2010</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">7</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sess-content" id="legs-a">
+    <div class="session-block">
+      <div class="session-header">
+        <div class="session-dot sd-legs"></div>
+        <h4>Legs A — Quads, Hamstrings, Glutes, Calves, Core</h4>
+        <span class="sess-dur">~95 min · Strain target 14–16</span>
+      </div>
+      <table class="ex-t">
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Tempo</th><th>Rest</th><th>RPE</th></tr></thead>
+        <tbody>
+          <tr><td><div class="ex-name">High Bar Back Squat</div><div class="ex-note">Primary quad compound. Squat to depth where neutral spine holds. No butt wink.</div></td><td class="ex-sets">3 × 5–6</td><td class="ex-tempo">3010</td><td class="ex-rest">3–4 min</td><td class="ex-rpe rpe-med">7</td></tr>
+          <tr><td><div class="ex-name">Romanian Deadlift (RDL)</div><div class="ex-note">Push hips back, soft knee. 4s eccentric. Feel the hamstring stretch — not the weight.</div></td><td class="ex-sets">3 × 8–10</td><td class="ex-tempo">4010</td><td class="ex-rest">2 min</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">DB Reverse Lunge</div><div class="ex-note">Step back — glute/ham emphasis, safer on knee than forward lunge. Left leg first every time.</div></td><td class="ex-sets">3 × 10 each</td><td class="ex-tempo">3010</td><td class="ex-rest">2 min</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Leg Press</div><div class="ex-note">High foot placement (glutes) or mid (quads). Adds volume without spinal loading.</div></td><td class="ex-sets">3 × 12–15</td><td class="ex-tempo">3010</td><td class="ex-rest">2 min</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Seated Leg Curl</div><div class="ex-note">Longer muscle length = better hypertrophy signal. 3s eccentric. Full ROM.</div></td><td class="ex-sets">3 × 12–15</td><td class="ex-tempo">3010</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Back Extension (45° bench)</div><div class="ex-note">Slight forward lean for glute bias. Hold 2s at top. Can add plate across chest.</div></td><td class="ex-sets">3 × 12–15</td><td class="ex-tempo">3011</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Hanging Leg Raise</div><div class="ex-note">Posterior pelvic tilt at top. Control descent. No swing. Decompress spine post-loading.</div></td><td class="ex-sets">3 × 10–12</td><td class="ex-tempo">2010</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Standing Calf Raise</div><div class="ex-note">Full ROM — deep stretch at bottom. 3s pause at top. Slow only. No bouncing.</div></td><td class="ex-sets">3 × 15–20</td><td class="ex-tempo">3013</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">7</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sess-content" id="upper-a">
+    <div class="session-block">
+      <div class="session-header">
+        <div class="session-dot sd-upper"></div>
+        <h4>Upper (Flex — Green Days Only) — Full Upper Body</h4>
+        <span class="sess-dur">~80 min · Only run if Whoop ≥ 67%</span>
+      </div>
+      <table class="ex-t">
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Tempo</th><th>Rest</th><th>RPE</th></tr></thead>
+        <tbody>
+          <tr><td><div class="ex-name">Standing Barbell OHP</div><div class="ex-note">Primary OHP strength benchmark. Strict — no leg drive. Glutes squeezed, brace hard.</div></td><td class="ex-sets">3 × 5–6</td><td class="ex-tempo">3010</td><td class="ex-rest">3 min</td><td class="ex-rpe rpe-med">7</td></tr>
+          <tr><td><div class="ex-name">DB Flat Bench Press</div><div class="ex-note">Greater ROM than barbell. Independent arm loading. Second chest stimulus of week.</div></td><td class="ex-sets">3 × 10–12</td><td class="ex-tempo">3010</td><td class="ex-rest">2 min</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Barbell Bent-Over Row (overhand)</div><div class="ex-note">45° torso. Row to sternum. Full retraction at top. 1s hold. Not after deadlifts — different day.</div></td><td class="ex-sets">3 × 8–10</td><td class="ex-tempo">3010</td><td class="ex-rest">2 min</td><td class="ex-rpe rpe-med">7</td></tr>
+          <tr><td><div class="ex-name">Cable Lateral Raise</div><div class="ex-note">Second weekly medial delt hit. Pump work. Volume accumulation.</div></td><td class="ex-sets">3 × 15–20</td><td class="ex-tempo">2010</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">6</td></tr>
+          <tr><td><div class="ex-name">EZ-Bar Curl</div><div class="ex-note">Reduced wrist stress. Supinated grip. Second bicep stimulus of week.</div></td><td class="ex-sets">3 × 10–12</td><td class="ex-tempo">3010</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Skull Crushers (EZ-Bar)</div><div class="ex-note">Long head priority. Elbows stable. Lower to forehead. Pair with curls as superset if time.</div></td><td class="ex-sets">3 × 10–12</td><td class="ex-tempo">3010</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">7</td></tr>
+          <tr><td><div class="ex-name">Face Pull</div><div class="ex-note">Second weekly rear delt / rotator cuff hit. Non-negotiable. Light and strict.</div></td><td class="ex-sets">3 × 15–20</td><td class="ex-tempo">2011</td><td class="ex-rest">90 s</td><td class="ex-rpe rpe-low">6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="border-color:rgba(255,176,61,0.2);background:rgba(255,176,61,0.04);">
+      <div class="card-label" style="color:var(--amber);">Amber day substitute (Sat)</div>
+      <p>Swap the Upper session for: 25–30 minutes Zone 2 cardio (bike or walk at 120–135 bpm) + full 20-minute prehab routine. This maintains aerobic development and active recovery without adding neuromuscular fatigue on a compromised day. This counts as a productive training day, not a skip.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PROGRESSION ══════ -->
+<div class="sec" id="progression">
+  <div class="sec-title">Week-by-Week <span class="accent">Progression</span> — Whoop-Adjusted</div>
+
+  <div class="card full">
+    <div class="card-label">HRV-gated overload rule</div>
+    <h3>Only add load when both conditions are met</h3>
+    <p><strong>Condition 1:</strong> You completed all reps in the prescribed range with RPE ≤ 8 in the previous session. <strong>Condition 2:</strong> Your Whoop recovery score on the session day was ≥ 50% (Yellow or Green). If you attempted load progression on a Red day and failed reps, that data is invalid — do not log it as a failure. Repeat the session properly on a recovery-adequate day before deciding whether to progress.</p>
+  </div>
+
+  <div class="prog-wrap">
+    <table class="prog-table">
+      <thead>
+        <tr><th>Week</th><th>Phase</th><th>Bench</th><th>Deadlift</th><th>Squat</th><th>OHP</th><th>Isolation Sets</th><th>Target HRV</th></tr>
+      </thead>
+      <tbody>
+        <tr class="p1-row"><td>1</td><td>Accumulation</td><td>3×6–8 · RPE 7</td><td>3×4–6 · RPE 7</td><td>3×5–6 · RPE 7</td><td>3×5–6 · RPE 7</td><td>3 sets</td><td>&gt;42 ms</td></tr>
+        <tr class="p1-row"><td>2</td><td>Accumulation</td><td>+2.5 kg</td><td>+5 kg</td><td>+5 kg</td><td>+2.5 kg</td><td>3 sets</td><td>&gt;44 ms</td></tr>
+        <tr class="p1-row"><td>3</td><td>Accumulation</td><td>+2.5 kg</td><td>+5 kg</td><td>+5 kg</td><td>+2.5 kg</td><td>4 sets</td><td>&gt;45 ms</td></tr>
+        <tr class="p1-row"><td>4</td><td>Accumulation</td><td>Hold · RPE 8</td><td>Hold · RPE 8</td><td>Hold · RPE 8</td><td>Hold · RPE 8</td><td>4 sets · RPE 8</td><td>&gt;46 ms</td></tr>
+        <tr class="p2-row"><td>5</td><td>Hypertrophy</td><td>4×8–10 · 80% Wk4</td><td>4×6–8 · 80%</td><td>4×8–10 · 80%</td><td>4×8–10 · 80%</td><td>4×12–15</td><td>&gt;47 ms</td></tr>
+        <tr class="p2-row"><td>6</td><td>Hypertrophy</td><td>+2.5 kg</td><td>+5 kg</td><td>+5 kg</td><td>+2.5 kg</td><td>5×12–15</td><td>&gt;48 ms</td></tr>
+        <tr class="p2-row"><td>7</td><td>Hypertrophy</td><td>+2.5 kg</td><td>+5 kg</td><td>+5 kg</td><td>+2.5 kg</td><td>5×12–15</td><td>&gt;48 ms</td></tr>
+        <tr class="p2-row"><td>8</td><td>Hypertrophy Peak</td><td>+2.5 kg · RPE 8–9</td><td>+5 kg · RPE 8–9</td><td>+5 kg · RPE 8–9</td><td>+2.5 kg · RPE 8–9</td><td>5×RPE 9</td><td>&gt;49 ms</td></tr>
+        <tr class="p3-row"><td>9</td><td>Intensification</td><td>4×4–6 · 88% 1RM</td><td>4×3–4 · 88%</td><td>4×4–5 · 88%</td><td>4×4–5 · 88%</td><td>3×10–12</td><td>&gt;49 ms</td></tr>
+        <tr class="p3-row"><td>10</td><td>Strength</td><td>3×3–4 · RPE 9</td><td>3×2–3 · RPE 9</td><td>3×3–4 · RPE 9</td><td>3×3–4 · RPE 9</td><td>2×10–12</td><td>&gt;50 ms</td></tr>
+        <tr class="p3-row"><td>11</td><td>Deload</td><td>2×8 · 60% 1RM</td><td>2×5 · 60%</td><td>2×8 · 60%</td><td>2×8 · 60%</td><td>2×10</td><td>&gt;52 ms</td></tr>
+        <tr class="del-row"><td>12</td><td>Peak + Test</td><td>1RM attempt</td><td>1RM attempt</td><td>1RM attempt</td><td>1RM attempt</td><td>—</td><td>&gt;54 ms</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card full">
+    <div class="card-label">HRV as a progression signal</div>
+    <h3>The HRV targets in the table above are leading indicators — not vanity metrics</h3>
+    <p>If your HRV is not hitting the week-by-week targets, it means your recovery infrastructure is not keeping pace with training stress. The response is: <strong>do not skip the sleep protocol</strong>, <strong>do not eat in a calorie surplus</strong> (the deficit suppresses HRV slightly but the protein and magnesium supplementation should counteract this), and <strong>do not add training volume</strong> beyond what is programmed. Hitting the HRV targets is the most reliable leading indicator that your Week 12 strength tests will produce PRs.</p>
+  </div>
+</div>
+
+<!-- ══════ NUTRITION ══════ -->
+<div class="sec" id="nutrition">
+  <div class="sec-title">Whoop-Calibrated <span class="whoop-col">Nutrition</span> Plan</div>
+
+  <div class="verdict">
+    <div class="v-tag">Updated from body scan plan — current weight 78 kg</div>
+    <h2>Calories up slightly from previous plan. Current weight requires recalibration of all targets.</h2>
+    <p>At 78 kg (vs 75.6 kg at scan), your TEE has increased slightly. Estimated current TEE: ~2,920 kcal/day. Your Whoop strain data (avg 11.2/day, training days 14.3) confirms PAL 1.6–1.65 is accurate. The deficit target remains 400–500 kcal, giving a training day target of <strong>2,420–2,500 kcal</strong>. Protein target recalculated at 78 kg bodyweight: <strong>180g/day</strong> (up from 175g). All meal quantities adjusted accordingly.</p>
+  </div>
+
+  <div class="two-col" style="margin-bottom:1rem;">
+    <div class="card">
+      <div class="card-label whoop">Whoop strain → nutrition link</div>
+      <h3>High strain days eat more carbs</h3>
+      <p>When your training strain is &gt;15 (heavy legs or back sessions), add <strong>50g cooked rice</strong> to lunch. When strain is &lt;10 (rest day or prehab only), remove the lunch banana and reduce dinner rice by 50g. Your Whoop is telling you precisely how much fuel your body used. Use it. This is Whoop-driven carb periodisation — not guesswork.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Recovery score → meal timing</div>
+      <h3>Red days: eat your last meal by 8 PM</h3>
+      <p>Your Whoop data shows Friday/Saturday recovery dips correlate with late meals. On red or low-amber recovery days, move dinner to no later than 8 PM. This gives your digestion 3+ hours before your 11:30 PM target bedtime, meaningfully improving SWS quality. Late meals are one of the most underappreciated suppressors of deep sleep — your Whoop has been recording this for 90 days.</p>
+    </div>
+  </div>
+
+  <!-- MEAL 1 -->
+  <div class="meal-block">
+    <div class="meal-header">
+      <h4>Meal 1 · Breakfast — 7:30–8:00 AM</h4>
+      <div class="meal-macros">
+        <div class="mc">P: <span>52g</span></div>
+        <div class="mc">C: <span>75g</span></div>
+        <div class="mc">F: <span>17g</span></div>
+        <div class="mc">Kcal: <span>~660</span></div>
+      </div>
+    </div>
+    <div class="meal-body">
+      <div class="meal-item"><span class="mi-qty">1 scoop (30g)</span><span class="mi-food">Whey protein</span><span class="mi-note">Keep</span></div>
+      <div class="meal-item"><span class="mi-qty">220g</span><span class="mi-food">Low-fat Greek yogurt</span><span class="mi-note">Slight increase from 200g</span></div>
+      <div class="meal-item"><span class="mi-qty">60g dry</span><span class="mi-food">Oats</span><span class="mi-note">Up from 30g — more carbs needed at 78kg</span></div>
+      <div class="meal-item"><span class="mi-qty">10g</span><span class="mi-food">Chia seeds</span><span class="mi-note">Keep — fibre, omega-3</span></div>
+      <div class="meal-item"><span class="mi-qty">12g</span><span class="mi-food">Almonds</span><span class="mi-note">Slight reduce</span></div>
+      <div class="meal-item"><span class="mi-qty">100ml</span><span class="mi-food">Oat milk</span><span class="mi-note">Keep</span></div>
+      <div class="meal-item"><span class="mi-qty">5000 IU</span><span class="mi-food">Vitamin D3 + K2</span><span class="mi-note">Take with breakfast fat</span></div>
+    </div>
+    <div class="meal-change">Whoop insight: Morning HRV reading done before eating. If green → standard breakfast. If red → add an extra 10g oats for glycogen support today.</div>
+  </div>
+
+  <!-- MEAL 2 -->
+  <div class="meal-block">
+    <div class="meal-header">
+      <h4>Meal 2 · Mid-Morning — 11:00 AM (NEW — closes protein gap)</h4>
+      <div class="meal-macros">
+        <div class="mc">P: <span>37g</span></div>
+        <div class="mc">C: <span>28g</span></div>
+        <div class="mc">F: <span>6g</span></div>
+        <div class="mc">Kcal: <span>~315</span></div>
+      </div>
+    </div>
+    <div class="meal-body">
+      <div class="meal-item"><span class="mi-qty">200g</span><span class="mi-food">Low-fat cottage cheese</span><span class="mi-note">~28g protein, slow-digesting casein</span></div>
+      <div class="meal-item"><span class="mi-qty">1 medium</span><span class="mi-food">Apple or banana</span><span class="mi-note">~25–28g carbs</span></div>
+      <div class="meal-item"><span class="mi-qty">300mg</span><span class="mi-food">Omega-3 fish oil (1 capsule)</span><span class="mi-note">First daily dose with food</span></div>
+    </div>
+    <div class="meal-change">This meal closes the 5–6 hour protein gap identified in your original diet. MPS requires a leucine threshold hit every 3–4 hours. This is the single highest-leverage addition to your nutrition.</div>
+  </div>
+
+  <!-- MEAL 3 -->
+  <div class="meal-block">
+    <div class="meal-header">
+      <h4>Meal 3 · Lunch — 1:30–2:00 PM</h4>
+      <div class="meal-macros">
+        <div class="mc">P: <span>58g</span></div>
+        <div class="mc">C: <span>95g train / 65g rest</span></div>
+        <div class="mc">F: <span>12g</span></div>
+        <div class="mc">Kcal: <span>~730 train / ~630 rest</span></div>
+      </div>
+    </div>
+    <div class="meal-body">
+      <div class="meal-item"><span class="mi-qty">250g cooked</span><span class="mi-food">Chicken breast</span><span class="mi-note">Up from 200g — protein target now 180g</span></div>
+      <div class="meal-item"><span class="mi-qty">260g cooked</span><span class="mi-food">White rice (training days)</span><span class="mi-note">Reduce to 170g on rest days</span></div>
+      <div class="meal-item"><span class="mi-qty">150g</span><span class="mi-food">Boiled vegetables (broccoli/spinach)</span><span class="mi-note">Keep</span></div>
+      <div class="meal-item"><span class="mi-qty">1 medium</span><span class="mi-food">Banana</span><span class="mi-note">Training days only — potassium + carbs</span></div>
+      <div class="meal-item"><span class="mi-qty">10ml</span><span class="mi-food">Olive oil on vegetables</span><span class="mi-note">Hormone support, micronutrient absorption</span></div>
+    </div>
+    <div class="meal-alt">High-strain day (Strain >15 projected): Add 50g cooked rice and remove banana. Net same kcal, better glycogen loading for the session.</div>
+  </div>
+
+  <!-- PRE-WO -->
+  <div class="meal-block">
+    <div class="meal-header">
+      <h4>Pre-Workout — 60–75 min before training</h4>
+      <div class="meal-macros">
+        <div class="mc">P: <span>0g</span></div>
+        <div class="mc">C: <span>35–45g</span></div>
+        <div class="mc">F: <span>0g</span></div>
+        <div class="mc">Kcal: <span>~160</span></div>
+      </div>
+    </div>
+    <div class="meal-body">
+      <div class="meal-item"><span class="mi-qty">1 serving</span><span class="mi-food">Pre-workout supplement</span><span class="mi-note">Keep — if training before 7PM only</span></div>
+      <div class="meal-item"><span class="mi-qty">1 large</span><span class="mi-food">Banana or 40g rice cakes</span><span class="mi-note">Fast carbs — glycogen top-up</span></div>
+    </div>
+    <div class="meal-change">Whoop rule: If your recovery is Red today, replace pre-workout stimulant with black coffee (100mg caffeine max). High stimulant + Red day = cortisol spike + suppressed HRV = worse session and worse tomorrow.</div>
+  </div>
+
+  <!-- DINNER -->
+  <div class="meal-block">
+    <div class="meal-header">
+      <h4>Meal 4 · Dinner — By 8:00 PM (non-negotiable based on your Whoop data)</h4>
+      <div class="meal-macros">
+        <div class="mc">P: <span>58g</span></div>
+        <div class="mc">C: <span>80g train / 50g rest</span></div>
+        <div class="mc">F: <span>18g</span></div>
+        <div class="mc">Kcal: <span>~720 train / ~600 rest</span></div>
+      </div>
+    </div>
+    <div class="meal-body">
+      <div class="meal-item"><span class="mi-qty">250g cooked</span><span class="mi-food">Chicken breast</span><span class="mi-note">Up from 200g</span></div>
+      <div class="meal-item"><span class="mi-qty">230g cooked</span><span class="mi-food">White rice (training days)</span><span class="mi-note">120g on rest days</span></div>
+      <div class="meal-item"><span class="mi-qty">200g</span><span class="mi-food">Vegetables (stir-fried or steamed)</span><span class="mi-note">Increase from 150g</span></div>
+      <div class="meal-item"><span class="mi-qty">15ml</span><span class="mi-food">Olive or coconut oil for cooking</span><span class="mi-note">Fat source, satiety, hormone support</span></div>
+      <div class="meal-item"><span class="mi-qty">5g</span><span class="mi-food">Creatine monohydrate</span><span class="mi-note">Continue — take with dinner</span></div>
+      <div class="meal-item"><span class="mi-qty">600mg</span><span class="mi-food">Omega-3 fish oil (2 capsules)</span><span class="mi-note">Second daily dose with largest meal</span></div>
+    </div>
+    <div class="meal-change">8 PM hard cutoff: Your Whoop data shows late meals = suppressed Friday/Saturday recovery. This single change will improve your average recovery score by 3–5 percentage points over 12 weeks.</div>
+  </div>
+
+  <div class="card full">
+    <div class="card-label">Updated daily totals at 78 kg</div>
+    <table class="data-table">
+      <thead><tr><th>Day Type</th><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fats</th><th>Deficit vs TEE (~2920)</th></tr></thead>
+      <tbody>
+        <tr><td>Training day (Tue/Wed/Fri)</td><td class="mono good">~2,460 kcal</td><td class="mono good">180g</td><td class="mono good">295g</td><td class="mono">67g</td><td class="mono warn">~460 deficit</td></tr>
+        <tr><td>Flex day — Green (Sat)</td><td class="mono ok">~2,350 kcal</td><td class="mono good">180g</td><td class="mono ok">270g</td><td class="mono">68g</td><td class="mono warn">~570 deficit</td></tr>
+        <tr><td>Flex day — Amber (Sat)</td><td class="mono ok">~2,100 kcal</td><td class="mono good">180g</td><td class="mono warn">185g</td><td class="mono">72g</td><td class="mono good">~820 deficit</td></tr>
+        <tr><td>Rest day (Mon prehab/Thu/Sun)</td><td class="mono warn">~2,050 kcal</td><td class="mono good">180g</td><td class="mono warn">175g</td><td class="mono">72g</td><td class="mono good">~870 deficit</td></tr>
+        <tr><td>Weekend cheat meal day</td><td class="mono warn">~2,650 kcal</td><td class="mono good">175g+</td><td class="mono">varied</td><td class="mono">varied</td><td class="mono warn">~270 deficit still</td></tr>
+        <tr><td><strong>Weekly average</strong></td><td class="mono good">~2,320 kcal</td><td class="mono good">~180g</td><td class="mono">~240g avg</td><td class="mono">~69g avg</td><td class="mono good">~600 deficit avg</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════ SLEEP PROTOCOL ══════ -->
+<div class="sec" id="sleep">
+  <div class="sec-title"><span class="whoop-col">Sleep Protocol</span> — Your #1 Performance Variable</div>
+
+  <div class="verdict">
+    <div class="v-tag">Non-negotiable finding from 90 days of data</div>
+    <h2>You are sleeping 6.9 hours when you need 7.5–8.5 hours. This gap is costing you muscle, suppressing your HRV, and inflating your cortisol. It is the single highest-leverage change available.</h2>
+    <p>Your SWS averaging 1.6 hours is marginal. SWS is when growth hormone pulses. It's when muscle protein synthesis is upregulated. It's when cortisol clears. At 1.6 hours you're getting <em>some</em> of this — but not enough. Adding 45 minutes of sleep via an earlier bedtime (midnight → 11:15 PM) would add approximately 8–12 minutes of additional SWS per night. Over 84 nights that is <strong>11–17 additional hours of deep recovery sleep</strong> across this 12-week block. That is not a rounding error. That is weeks of additional growth hormone release.</p>
+  </div>
+
+  <div class="sleep-timeline">
+    <div class="st-row">
+      <span class="st-time">7:30–8 PM</span>
+      <span class="st-action">Dinner completed. Kitchen closed.</span>
+      <div class="st-bar"></div>
+      <span class="st-why">3h+ gap before sleep target = better SWS quality</span>
+    </div>
+    <div class="st-row">
+      <span class="st-time">9:30 PM</span>
+      <span class="st-action">Job search activity ends. Devices down for job applications.</span>
+      <div class="st-bar"></div>
+      <span class="st-why">Anticipatory anxiety from job search is a primary cortisol driver into evening</span>
+    </div>
+    <div class="st-row">
+      <span class="st-time">10:00 PM</span>
+      <span class="st-action">300–400mg Magnesium Glycinate taken.</span>
+      <div class="st-bar"></div>
+      <span class="st-why">45–60 min onset time — takes effect at 11 PM, perfectly timed</span>
+    </div>
+    <div class="st-row">
+      <span class="st-time">10:30 PM</span>
+      <span class="st-action">Screen brightness reduced / blue light filter on / dim lights.</span>
+      <div class="st-bar"></div>
+      <span class="st-why">Melatonin suppression from blue light delays sleep onset by 45–90 min</span>
+    </div>
+    <div class="st-row">
+      <span class="st-time">10:45 PM</span>
+      <span class="st-action">3-item journal: done today / 1 thing for tomorrow / any worry externalised.</span>
+      <div class="st-bar"></div>
+      <span class="st-why">Reduces rumination that causes late-night cortisol spikes. Job search anxiety specifically responds to this</span>
+    </div>
+    <div class="st-row">
+      <span class="st-time">11:00 PM</span>
+      <span class="st-action">Room cooled to 17–19°C. Phone on Do Not Disturb. Whoop charging done.</span>
+      <div class="st-bar"></div>
+      <span class="st-why">Core temperature drop is the primary physiological signal for sleep onset</span>
+    </div>
+    <div class="st-row">
+      <span class="st-time">11:15 PM</span>
+      <span class="st-action">Target sleep onset. Lights off.</span>
+      <div class="st-bar"></div>
+      <span class="st-why">1h15m earlier than your current 12:30 AM average. Adds one full SWS cycle opportunity</span>
+    </div>
+    <div class="st-row">
+      <span class="st-time">7:00–7:30 AM</span>
+      <span class="st-action">Target wake. Consistent regardless of weekend.</span>
+      <div class="st-bar"></div>
+      <span class="st-why">7h45m–8h15m total sleep. Consistent wake anchor stabilises circadian rhythm = better HRV within 2 weeks</span>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <div class="card">
+      <div class="card-label whoop">Whoop metric to watch</div>
+      <h3>SWS target: &gt;1.8 h/night</h3>
+      <p>Your current 1.6h average. Target: push to 1.8–2.0h by week 4 via the earlier bedtime. Check your Whoop sleep breakdown weekly (not nightly — too much noise). If SWS doesn't improve after 2 weeks of the new protocol, the issue is caffeine timing — see below.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Caffeine cut-off</div>
+      <h3>6 hours before sleep onset</h3>
+      <p>With an 11:15 PM target: last caffeine by <strong>5:15 PM</strong>. Your pre-workout stimulant needs to be taken by 4:30–5:00 PM latest. If you're training after 6 PM: switch pre-workout to stimulant-free + 1 black coffee at 4 PM. Half-life of caffeine is 5–7 hours. Your 12:30 AM bedtime means caffeine at 6–7 PM was actively suppressing your SWS every training day.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Weekend anchor rule</div>
+      <h3>Wake within 30 min of weekday time</h3>
+      <p>Your Saturday/Sunday recovery data shows it is suppressed partly by social rhythm disruption. Sleeping in 2+ hours on weekends shifts your circadian phase — it is biological jet lag. Wake within 30 minutes of your weekday time even on weekends. If you need more sleep: go to bed earlier Friday, not wake up later Saturday. Your Monday recovery will improve within 2 weeks of implementing this.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ HRV DECISION GUIDE ══════ -->
+<div class="sec" id="hrv-guide">
+  <div class="sec-title"><span class="whoop-col">HRV Decision Guide</span> — Daily Training Autoregulation</div>
+
+  <div class="card full">
+    <div class="card-label whoop">Your personal HRV zones — based on your 90-day data</div>
+    <h3>Your HRV range: 35–59 ms. Your average: 47 ms. Decisions made relative to YOUR baseline.</h3>
+    <p style="margin-top:0.4rem;">Do not compare your HRV to other people. 47ms in someone with your physiology and training history is different from 47ms in a different athlete. The zones below are calibrated to <strong>your 35–59ms range</strong>. Every morning before eating, drinking, or moving: check Whoop. That reading determines your session.</p>
+  </div>
+
+  <div class="hrv-zones" style="margin-bottom:1.2rem;">
+    <div class="hrv-zone green">
+      <div class="hz-label">Green Zone</div>
+      <div class="hz-range">&gt;50 ms</div>
+      <div class="hz-name">Above your baseline average</div>
+      <ul>
+        <li>Train as programmed at full intensity</li>
+        <li>Progress load if conditions met</li>
+        <li>Push RPE to programmed ceiling</li>
+        <li>Flex day: run Upper session in full</li>
+      </ul>
+    </div>
+    <div class="hrv-zone amber">
+      <div class="hz-label">Amber Zone</div>
+      <div class="hz-range">40–50 ms</div>
+      <div class="hz-name">At or near baseline</div>
+      <ul>
+        <li>Train but cap RPE at 7 maximum</li>
+        <li>Do not attempt load progression today</li>
+        <li>Reduce isolation work by 1 set</li>
+        <li>Flex day: Zone 2 cardio + prehab only</li>
+      </ul>
+    </div>
+    <div class="hrv-zone red">
+      <div class="hz-label">Red Zone</div>
+      <div class="hz-range">&lt;40 ms</div>
+      <div class="hz-name">Below baseline — recovery debt</div>
+      <ul>
+        <li>Reduce all loads by 20%</li>
+        <li>Remove last isolation exercise each session</li>
+        <li>Target session strain: 10–11 max</li>
+        <li>Prioritise sleep, protein, magnesium tonight</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hrv-decision" style="margin-bottom:1.2rem;">
+    <div class="hd green-day">
+      <div class="hd-label">Green Day (&gt;50ms)</div>
+      <div class="hd-trigger">Full programme</div>
+      <ul>
+        <li>Load as programmed for the week</li>
+        <li>Attempt progression if due</li>
+        <li>RPE ceiling: as programmed (7–9)</li>
+        <li>Rest periods: as programmed</li>
+        <li>Isolation volume: full sets prescribed</li>
+        <li>Pre-workout: full dose</li>
+        <li>Post-session: track strain + note HRV</li>
+      </ul>
+    </div>
+    <div class="hd amber-day">
+      <div class="hd-label">Amber Day (40–50ms)</div>
+      <div class="hd-trigger">Modified programme</div>
+      <ul>
+        <li>Keep same loads — no progression attempt</li>
+        <li>Cap all sets at RPE 7</li>
+        <li>Add 30s to all rest periods</li>
+        <li>Skip last isolation exercise</li>
+        <li>Pre-workout: half dose or coffee only</li>
+        <li>Extend warm-up by 5 min</li>
+        <li>Post-session: prioritise dinner by 7 PM + early bed</li>
+      </ul>
+    </div>
+    <div class="hd red-day">
+      <div class="hd-label">Red Day (&lt;40ms)</div>
+      <div class="hd-trigger">Survival programme</div>
+      <ul>
+        <li>All loads: −20% from programmed weight</li>
+        <li>Sets: −1 from all compound exercises</li>
+        <li>RPE cap: 6 on everything</li>
+        <li>Remove all isolation work except Face Pull</li>
+        <li>No pre-workout stimulant — coffee or nothing</li>
+        <li>End session early if pain or unusual fatigue</li>
+        <li>Tonight: bed by 10:30 PM, 400mg magnesium, phone off</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="card-label">The most important rule in this entire plan</div>
+    <h3>Two consecutive red days = mandatory rest day</h3>
+    <p>If your Whoop shows HRV below 40ms for two consecutive days, do not train on the second day regardless of what the programme says. Replace with the full 20-minute prehab routine and a 30-minute walk. Two consecutive red days signals systemic fatigue that no training session will overcome — you will generate more adaptation from the rest than from the session. This rule will be triggered by your job search stress spikes, travel, poor sleep streaks, or illness. Honour it. It will save you from the cumulative fatigue that makes progress plateau.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-label whoop">HRV trend matters more than daily HRV</div>
+      <h3>Check the 7-day trend, not just today's number</h3>
+      <p>A single day of 38ms after a run of 50ms+ days is noise. A 7-day average that has dropped 8ms over a week is signal. Check your Whoop weekly average every Sunday. If it's dropped more than 8ms from the previous week: reduce volume next week by 20% across all sessions and prioritise sleep. Do not add training stress to a downtrending HRV. This is the autoregulation principle that separates smart intermediates from perpetually injured ones.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">HRV and job search stress</div>
+      <h3>Predict your worst HRV days in advance</h3>
+      <p>Your Whoop data from Jan 29–Feb 4 shows your HRV crashes when you have short sleep + application stress + no separation from devices. You can predict incoming red days: <strong>any night you sleep under 6 hours will likely produce a red or low-amber HRV the next morning.</strong> Act on this the night before — not the morning of. If you know tonight will be short sleep, eat dinner by 7 PM, take magnesium earlier, and mentally prepare for a modified session tomorrow.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ TARGETS ══════ -->
+<div class="sec" id="targets">
+  <div class="sec-title">12-Week <span class="whoop-col">Targets</span> — Body + Biometric + Strength</div>
+
+  <div class="verdict">
+    <div class="v-tag">Recalibrated from current 78 kg starting point</div>
+    <h2>Realistic, Whoop-validated targets. If your HRV trends up and sleep improves, the upper end of every range is achievable.</h2>
+    <p>These targets are built on three assumptions: you implement the sleep protocol within week 1, you hit protein at 180g/day consistently, and you follow HRV auto-regulation on red days. If any of those three break down regularly, revise down 15–20%. The Whoop will tell you which assumption is failing — the data doesn't lie.</p>
+  </div>
+
+  <div class="target-row" style="margin-bottom:0.6rem;">
+    <div class="tc">
+      <div class="tc-label">Body Weight</div>
+      <div class="tc-now">Now: 78.0 kg</div>
+      <div class="tc-goal">73–74 kg</div>
+      <div class="tc-delta">−4–5 kg</div>
+    </div>
+    <div class="tc">
+      <div class="tc-label">Body Fat %</div>
+      <div class="tc-now">Est: ~27%</div>
+      <div class="tc-goal">21–23%</div>
+      <div class="tc-delta">−4–6 pts</div>
+    </div>
+    <div class="tc">
+      <div class="tc-label">Fat Mass</div>
+      <div class="tc-now">Est: ~46 lbs</div>
+      <div class="tc-goal">~36–39 lbs</div>
+      <div class="tc-delta">−7–10 lbs fat</div>
+    </div>
+    <div class="tc">
+      <div class="tc-label">Muscle Mass</div>
+      <div class="tc-now">Scan: 59.2 lbs</div>
+      <div class="tc-goal">61–63 lbs</div>
+      <div class="tc-delta">+1.8–3.8 lbs</div>
+    </div>
+  </div>
+
+  <div class="target-row" style="margin-bottom:1.2rem;">
+    <div class="tc">
+      <div class="tc-label">Whoop HRV Avg</div>
+      <div class="tc-now">Now: 47 ms</div>
+      <div class="tc-goal">&gt;54 ms</div>
+      <div class="tc-delta">+7 ms target</div>
+    </div>
+    <div class="tc">
+      <div class="tc-label">Recovery % Green</div>
+      <div class="tc-now">Now: 43%</div>
+      <div class="tc-goal">&gt;60%</div>
+      <div class="tc-delta">+17 pts</div>
+    </div>
+    <div class="tc">
+      <div class="tc-label">Sleep Duration</div>
+      <div class="tc-now">Now: 6.9 h</div>
+      <div class="tc-goal">7.6–8.0 h</div>
+      <div class="tc-delta">+45–65 min</div>
+    </div>
+    <div class="tc">
+      <div class="tc-label">SWS / Deep Sleep</div>
+      <div class="tc-now">Now: 1.6 h</div>
+      <div class="tc-goal">&gt;1.9 h</div>
+      <div class="tc-delta">+18 min avg</div>
+    </div>
+  </div>
+
+  <div class="card full" style="margin-bottom:1rem;">
+    <div class="card-label">Strength targets — Week 12 1RM tests</div>
+    <table class="data-table">
+      <thead><tr><th>Lift</th><th>Current 1RM</th><th>Conservative Target</th><th>Optimistic Target (good sleep/HRV)</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bench Press</strong></td><td class="mono">170 lb</td><td class="mono good">178–182 lb</td><td class="mono good">185 lb</td><td>Better recovery = better neuromuscular output on testing day</td></tr>
+        <tr><td><strong>Deadlift</strong></td><td class="mono">275 lb</td><td class="mono good">292–302 lb</td><td class="mono good">308 lb</td><td>Largest potential gain — posterior chain responds fastest to volume + rest</td></tr>
+        <tr><td><strong>Back Squat</strong></td><td class="mono">225 lb</td><td class="mono good">240–250 lb</td><td class="mono good">255 lb</td><td>Sleep and carb timing improvements directly fuel squat performance</td></tr>
+        <tr><td><strong>OHP</strong></td><td class="mono">70 lb</td><td class="mono good">80–85 lb</td><td class="mono good">88 lb</td><td>Most lagging lift = most room. Tuesday placement = best recovery for pressing.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card full">
+    <div class="card-label">The 4 weekly check-ins — every Sunday</div>
+    <h3>Track these four numbers every Sunday morning</h3>
+    <p style="margin-top:0.4rem;"><strong style="color:var(--whoop);">1. Body weight</strong> — 7-day average from daily morning weigh-ins. Target: −0.3 to −0.5 kg per week. More than −0.7 kg/week = too aggressive, add 150 kcal to training days. Less than −0.1 kg/week for 2 consecutive weeks = reduce rest day rice by 50g.
+    <br><br><strong style="color:var(--accent);">2. Whoop 7-day HRV average</strong> — target increasing trend, minimum stable. A drop of more than 8ms week-over-week = volume reduction next week.
+    <br><br><strong style="color:var(--amber);">3. Strength performance</strong> — did you hit your programmed reps at programmed load this week? Yes = on track. No on a green-day session = technique issue. No on a red-day session = data invalid, retry.
+    <br><br><strong style="color:var(--purple);">4. Green day percentage</strong> — what % of your training days this week were green? Under 50%: something structural needs to change in sleep or stress management. Over 70%: you're recovering excellently — consider adding 1 set to the following week's isolation work.</p>
+  </div>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showSess(id, type) {
+  document.querySelectorAll('.sess-content').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.st').forEach(b => {
+    b.classList.remove('active-push','active-pull','active-legs','active-upper');
+  });
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active-' + type);
+}
+</script>
+</body>
+</html>

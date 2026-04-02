@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12-Week Recomp Plan — Durga</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Azeret+Mono:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #f7f4ef;
+    --bg2: #eeebe4;
+    --bg3: #e5e1d8;
+    --text: #1c1a16;
+    --muted: #6b6455;
+    --border: rgba(28,26,22,0.1);
+    --border2: rgba(28,26,22,0.18);
+    --accent: #b85c2a;
+    --accent2: #d4784a;
+    --gold: #8a6f2e;
+    --gold2: #c4a24a;
+    --green: #2e6642;
+    --green2: #4a9962;
+    --blue: #2a4a7a;
+    --red: #9e2a2a;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --mono: 'Azeret Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 3rem 2rem 8rem;
+  }
+
+  /* MASTHEAD */
+  .masthead {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 2px solid var(--text);
+  }
+  .masthead .eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text);
+  }
+  .masthead h1 em { color: var(--accent); font-style: italic; }
+  .masthead .sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 0.5rem;
+    font-family: var(--sans);
+  }
+  .scan-badge {
+    background: var(--text);
+    color: var(--bg);
+    padding: 1rem 1.2rem;
+    border-radius: 4px;
+    text-align: center;
+    min-width: 130px;
+  }
+  .scan-badge .sb-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.6; }
+  .scan-badge .sb-val { font-family: var(--serif); font-size: 2rem; font-weight: 700; line-height: 1.1; margin: 0.2rem 0; }
+  .scan-badge .sb-sub { font-size: 11px; opacity: 0.7; }
+
+  /* SCAN METRICS STRIP */
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .metric {
+    padding: 1rem 0.8rem;
+    border-right: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .metric:last-child { border-right: none; }
+  .metric .m-label {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .metric .m-val {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text);
+  }
+  .metric .m-sub { font-size: 10px; color: var(--muted); margin-top: 0.2rem; }
+  .metric.warn .m-val { color: var(--accent); }
+  .metric.good .m-val { color: var(--green); }
+  .metric.flag .m-val { color: var(--gold); }
+
+  /* NAV */
+  .nav {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border2);
+  }
+  .nav-btn {
+    padding: 10px 18px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* VERDICT BOX */
+  .verdict {
+    background: var(--text);
+    color: var(--bg);
+    padding: 1.8rem 2rem;
+    border-radius: 6px;
+    margin-bottom: 1.5rem;
+  }
+  .verdict .v-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.6rem;
+  }
+  .verdict h2 {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #f7f4ef;
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+  .verdict p { font-size: 13px; line-height: 1.75; color: rgba(247,244,239,0.8); }
+  .verdict strong { color: var(--accent2); font-weight: 500; }
+
+  /* GRID LAYOUTS */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+
+  /* CARDS */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 1.2rem 1.4rem;
+  }
+  .card.full { grid-column: 1/-1; }
+  .card-label {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .card h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .card p { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+  /* SECTION HEADING */
+  .sec-head {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border2);
+    margin-bottom: 1.2rem;
+  }
+
+  /* TIMELINE */
+  .phase-timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .phase-block {
+    padding: 1.2rem;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .phase-block:last-child { border-right: none; }
+  .phase-block .ph-num {
+    font-family: var(--mono);
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--border2);
+    position: absolute;
+    top: 0.5rem;
+    right: 0.8rem;
+    line-height: 1;
+  }
+  .phase-block .ph-tag {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .phase-block h4 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .phase-block .ph-weeks {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+  .phase-block ul { list-style: none; }
+  .phase-block ul li {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 2px 0 2px 0.8rem;
+    position: relative;
+    line-height: 1.5;
+  }
+  .phase-block ul li::before { content: '·'; position: absolute; left: 0; }
+  .phase-recomp { background: rgba(46,102,66,0.06); }
+  .phase-recomp .ph-tag { color: var(--green); }
+  .phase-recomp h4 { color: var(--green); }
+  .phase-cut { background: rgba(184,92,42,0.05); }
+  .phase-cut .ph-tag { color: var(--accent); }
+  .phase-cut h4 { color: var(--accent); }
+  .phase-build { background: rgba(42,74,122,0.05); }
+  .phase-build .ph-tag { color: var(--blue); }
+  .phase-build h4 { color: var(--blue); }
+
+  /* MACRO TABLE */
+  .macro-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; }
+  .macro-table th {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.5rem 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border2);
+    font-weight: 400;
+    background: var(--bg3);
+  }
+  .macro-table td {
+    padding: 0.6rem 0.8rem;
+    font-size: 12.5px;
+    border-bottom: 1px solid var(--border);
+  }
+  .macro-table tr:last-child td { border-bottom: none; }
+  .macro-table .val {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .val-green { color: var(--green); }
+  .val-amber { color: var(--gold); }
+  .val-red { color: var(--accent); }
+  .val-blue { color: var(--blue); }
+  .macro-table .highlight td { background: rgba(46,102,66,0.06); }
+
+  /* MEAL PLAN */
+  .meal-block {
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 0.8rem;
+  }
+  .meal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1rem;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border2);
+  }
+  .meal-header h4 {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .meal-macros {
+    display: flex;
+    gap: 1rem;
+    font-family: var(--mono);
+    font-size: 10px;
+  }
+  .meal-macros .mc { color: var(--muted); }
+  .meal-macros .mc span { color: var(--text); font-weight: 500; }
+  .meal-body { padding: 0.8rem 1rem; }
+  .meal-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.25rem 0;
+    font-size: 12.5px;
+    border-bottom: 1px solid var(--border);
+  }
+  .meal-item:last-child { border-bottom: none; }
+  .meal-item .mi-qty {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    min-width: 70px;
+    flex-shrink: 0;
+  }
+  .meal-item .mi-food { color: var(--text); }
+  .meal-item .mi-note { font-size: 11px; color: var(--muted); margin-left: auto; font-style: italic; }
+  .meal-change {
+    background: rgba(46,102,66,0.06);
+    border-left: 2px solid var(--green);
+    padding: 0.4rem 0.8rem;
+    font-size: 11px;
+    color: var(--green);
+    font-style: italic;
+    border-top: 1px solid rgba(46,102,66,0.1);
+  }
+
+  /* ADJUSTMENTS */
+  .adj-block {
+    border-left: 3px solid var(--accent);
+    padding: 0.8rem 1rem;
+    background: var(--bg2);
+    margin-bottom: 0.6rem;
+    border-radius: 0 4px 4px 0;
+  }
+  .adj-block.good { border-left-color: var(--green); }
+  .adj-block.warn { border-left-color: var(--gold); }
+  .adj-block h4 {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .adj-block.good h4 { color: var(--green); }
+  .adj-block.warn h4 { color: var(--gold); }
+  .adj-block h4.red { color: var(--accent); }
+  .adj-block p { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+  .adj-block strong { color: var(--text); font-weight: 500; }
+
+  /* STRESS SECTION */
+  .stress-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stress-card {
+    padding: 1rem 1.2rem;
+    border-radius: 6px;
+    border: 1px solid var(--border2);
+  }
+  .stress-card h4 {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .stress-card p { font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .stress-card ul { list-style: none; margin-top: 0.4rem; }
+  .stress-card ul li {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 2px 0 2px 0.9rem;
+    position: relative;
+  }
+  .stress-card ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 10px; }
+
+  /* PROGRESS TARGETS */
+  .target-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 0.8rem;
+  }
+  .target-cell {
+    padding: 1rem;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .target-cell:last-child { border-right: none; }
+  .target-cell .tc-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+  .target-cell .tc-now { font-size: 11px; color: var(--muted); }
+  .target-cell .tc-goal { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; color: var(--green); }
+  .target-cell .tc-change { font-family: var(--mono); font-size: 10px; color: var(--accent); }
+
+  /* RULES */
+  .rule-list { list-style: none; }
+  .rule-list li {
+    padding: 0.6rem 0.8rem 0.6rem 1.8rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+    position: relative;
+    line-height: 1.6;
+  }
+  .rule-list li:last-child { border-bottom: none; }
+  .rule-list li::before { content: counter(rules); counter-increment: rules; position: absolute; left: 0.4rem; color: var(--accent); font-family: var(--mono); font-size: 9px; font-weight: 600; }
+  .rule-list { counter-reset: rules; }
+  .rule-list strong { color: var(--text); font-weight: 500; }
+
+  /* CREATINE CALLOUT */
+  .callout {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .callout-icon {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--text);
+    color: var(--bg);
+    padding: 3px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .callout-body h4 { font-size: 13px; font-weight: 500; margin-bottom: 0.3rem; }
+  .callout-body p { font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .callout-body strong { color: var(--text); font-weight: 500; }
+
+  /* WEEKEND PROTOCOL */
+  .weekend-table { width: 100%; border-collapse: collapse; }
+  .weekend-table th {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.5rem 0.8rem;
+    text-align: left;
+    background: var(--bg3);
+    font-weight: 400;
+    border-bottom: 1px solid var(--border2);
+  }
+  .weekend-table td { padding: 0.6rem 0.8rem; font-size: 12.5px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .weekend-table td:first-child { font-weight: 500; color: var(--text); white-space: nowrap; }
+  .weekend-table td:not(:first-child) { color: var(--muted); }
+
+  @media (max-width: 620px) {
+    body { padding: 1.5rem 1rem 5rem; }
+    .masthead { grid-template-columns: 1fr; }
+    .metrics-strip { grid-template-columns: repeat(3, 1fr); }
+    .metrics-strip .metric:nth-child(4), .metrics-strip .metric:nth-child(5) { border-top: 1px solid var(--border); }
+    .two-col, .three-col, .stress-grid { grid-template-columns: 1fr; }
+    .phase-timeline { grid-template-columns: 1fr; }
+    .phase-block { border-right: none; border-bottom: 1px solid var(--border); }
+    .target-row { grid-template-columns: 1fr 1fr; }
+    .masthead h1 { font-size: 2.2rem; }
+    .nav { overflow-x: auto; }
+  }
+
+  @media print {
+    body { background: #fff; max-width: 100%; padding: 1rem; }
+    .nav { display: none; }
+    .section { display: block !important; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div>
+    <div class="eyebrow">BodymetRx seca mBCA · Feb 7, 2026 · Personalised Analysis</div>
+    <h1>12-Week <em>Recomp</em><br>Optimised Plan</h1>
+    <p class="sub">Based on your body scan data + current diet audit. Built for your specific numbers, not a template.</p>
+  </div>
+  <div class="scan-badge">
+    <div class="sb-label">Weight lost</div>
+    <div class="sb-val">47 lb</div>
+    <div class="sb-sub">Feb 2024 → Feb 2026</div>
+  </div>
+</div>
+
+<!-- SCAN METRICS STRIP -->
+<div class="metrics-strip">
+  <div class="metric warn">
+    <div class="m-label">Body Fat</div>
+    <div class="m-val">26.2%</div>
+    <div class="m-sub">43.6 lbs fat mass · Increased</div>
+  </div>
+  <div class="metric good">
+    <div class="m-label">Muscle Mass</div>
+    <div class="m-val">59.2 lb</div>
+    <div class="m-sub">38th percentile · Build priority</div>
+  </div>
+  <div class="metric flag">
+    <div class="m-label">Visceral Fat</div>
+    <div class="m-val">2.3 L</div>
+    <div class="m-sub">Slightly elevated · Health flag</div>
+  </div>
+  <div class="metric good">
+    <div class="m-label">Phase Angle</div>
+    <div class="m-val">6.7°</div>
+    <div class="m-sub">87th percentile · Excellent</div>
+  </div>
+  <div class="metric">
+    <div class="m-label">TEE</div>
+    <div class="m-val">2844</div>
+    <div class="m-sub">kcal/day · PAL 1.6</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="show('diagnosis')">Diagnosis</button>
+  <button class="nav-btn" onclick="show('calories')">Calorie Strategy</button>
+  <button class="nav-btn" onclick="show('meals')">Meal Plan</button>
+  <button class="nav-btn" onclick="show('phases')">12-Week Phases</button>
+  <button class="nav-btn" onclick="show('supplements')">Supplements</button>
+  <button class="nav-btn" onclick="show('stress')">Stress & Recovery</button>
+  <button class="nav-btn" onclick="show('targets')">Targets</button>
+</nav>
+
+<!-- ═══════════════ DIAGNOSIS ═══════════════ -->
+<div class="section active" id="diagnosis">
+
+  <div class="verdict">
+    <div class="v-label">Ruthless honest assessment</div>
+    <h2>You lost 47 lbs but left gains on the table.<br>Here's exactly why — and how to fix it.</h2>
+    <p>You've done something 90% of people can't: you lost 47 lbs over 2 years. That takes real discipline. But your scan tells a specific story: your SMM percentile is only <strong>38th</strong> despite 20 months of training. That means you lost a significant amount of muscle alongside fat during your cut. Your fat score (29 points) is dragging your TRU score to bronze when your phase angle (87th percentile) says your cellular machinery is elite-grade. The problem isn't your genetics — it's that you've been eating at too large a deficit for too long, and your protein timing isn't optimal for muscle retention.</p>
+  </div>
+
+  <div class="sec-head">What the scan numbers actually mean for you</div>
+
+  <div class="two-col" style="margin-bottom:1rem;">
+    <div class="adj-block">
+      <h4 class="red">❌ The deficit problem</h4>
+      <p>Your current diet provides roughly <strong>1,850–1,980 kcal/day</strong>. Your TEE (actual daily burn) is <strong>2,844 kcal</strong>. You're running a ~900 kcal deficit every day. That's aggressive enough to cause muscle loss, which is exactly what the 38th percentile SMM tells you has been happening. A natural lifter trying to simultaneously build muscle and lose fat needs a much smaller deficit — 300–400 kcal max.</p>
+    </div>
+    <div class="adj-block">
+      <h4 class="red">❌ The protein timing gap</h4>
+      <p>Your total protein (~150g/day) is close to adequate but your distribution is uneven. You're front-loading at breakfast then going hours until lunch. Muscle protein synthesis requires leucine threshold hits every <strong>3–4 hours</strong>. If you're training at 6–7pm and your last protein hit was at 2pm, you're entering your training session already in a suboptimal anabolic state.</p>
+    </div>
+    <div class="adj-block good">
+      <h4>✓ What's working</h4>
+      <p>Your <strong>phase angle of 6.7° (87th percentile)</strong> is genuinely impressive. This measures cell membrane integrity and hydration — it reflects excellent sleep quality, good micronutrient status, and healthy cellular function. Your creatine addition in January is correct. Your food choices are fundamentally sound — lean protein sources, complex carbs, vegetables. The structure is right; the quantities and timing need adjusting.</p>
+    </div>
+    <div class="adj-block warn">
+      <h4>⚠ Left leg asymmetry</h4>
+      <p>Right leg: <strong>13.4 lbs SMM</strong> vs Left leg: <strong>12.9 lbs SMM</strong> — a 0.5 lb asymmetry. This is mild but warrants addressing. The reverse lunges in your training programme will help. Add unilateral leg press starting with your left leg for all sets before your right. If the gap doesn't close over 12 weeks, assess your squat stance for compensation patterns.</p>
+    </div>
+  </div>
+
+  <div class="adj-block" style="margin-bottom:1rem;">
+    <h4 class="red">The visceral fat number you need to care about most</h4>
+    <p>VAT of <strong>2.3L is in the "Increased" zone</strong> (green zone ends at 2.1L). At 26, this is an early warning signal. Visceral fat is metabolically active — it drives insulin resistance and cortisol dysregulation. The good news: VAT is the most responsive fat depot to diet and resistance training combined. It will come down fastest in Phase 1. Job search stress actively increases cortisol which promotes VAT accumulation — this is not a coincidence. Managing your stress protocol is as important as your nutrition for this specific metric.</p>
+  </div>
+</div>
+
+<!-- ═══════════════ CALORIES ═══════════════ -->
+<div class="section" id="calories">
+
+  <div class="sec-head">Calorie & Macro Strategy</div>
+
+  <div class="verdict" style="margin-bottom:1.5rem;">
+    <div class="v-label">Core principle</div>
+    <h2>Eat more than you are now.<br>Specifically: 300–400 kcal more daily.</h2>
+    <p>This is the counterintuitive fix most people resist. You're already lean enough that an aggressive deficit is destroying muscle faster than it's burning fat. Bringing calories up to a <strong>moderate deficit of 300–400 kcal</strong> will feel like "eating more" but will actually accelerate fat loss by preserving the muscle that drives your metabolism. Your TEE is 2,844 — your target eating window is <strong>2,350–2,500 kcal/day on training days</strong>.</p>
+  </div>
+
+  <div class="card full" style="margin-bottom:1rem;">
+    <div class="card-label">Calorie Audit vs Target</div>
+    <table class="macro-table">
+      <thead>
+        <tr><th>Metric</th><th>Current</th><th>Target (Training Day)</th><th>Target (Rest Day)</th><th>Change</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Total Calories</td><td class="val val-red">~1,920 kcal</td><td class="val val-green">2,400 kcal</td><td class="val val-green">2,100 kcal</td><td class="val val-amber">+480 / +180</td></tr>
+        <tr class="highlight"><td>Protein</td><td class="val val-amber">~150g</td><td class="val val-green">175g</td><td class="val val-green">175g</td><td class="val val-green">+25g</td></tr>
+        <tr><td>Carbohydrates</td><td class="val">~200g</td><td class="val val-green">280g</td><td class="val val-amber">180g</td><td class="val val-green">+80g / -20g</td></tr>
+        <tr><td>Fats</td><td class="val">~55g</td><td class="val val-green">65g</td><td class="val val-green">70g</td><td class="val val-green">+10–15g</td></tr>
+        <tr><td>Deficit vs TEE</td><td class="val val-red">~920 kcal</td><td class="val val-green">~444 kcal</td><td class="val val-green">~744 kcal</td><td class="val val-green">Optimal range</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-label">Why carb cycling</div>
+      <h3>Training days get more carbs</h3>
+      <p>Higher carbs on training days replenish muscle glycogen, support performance, and spike insulin (anabolic signal) at the right time. Lower carbs on rest days create a deeper deficit when your body doesn't need the fuel — and those calories are replaced by slightly higher fat, which supports hormonal health (especially testosterone, which is already under pressure from your job search stress).</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Protein distribution rule</div>
+      <h3>4 protein hits, every 3–4 hours</h3>
+      <p>Target: ~40–45g protein per meal, 4 times daily. This ensures you hit the leucine threshold (~2.5–3g leucine per meal) required to trigger muscle protein synthesis. Your current 3-meal structure gets close but the breakfast–lunch gap on busy days likely extends to 5–6 hours, which interrupts MPS. A mid-afternoon protein hit fixes this entirely.</p>
+    </div>
+  </div>
+
+  <div class="card full" style="margin-top:1rem;">
+    <div class="card-label">Macronutrient rationale</div>
+    <h3>Why 175g protein specifically</h3>
+    <p style="margin-top:0.4rem;">At 75.6 kg bodyweight with 26.2% body fat, your lean body mass (LBM) is approximately 55.8 kg. The optimal protein intake for muscle retention in a deficit for a trained natural athlete is <strong>2.4–3.1g per kg of LBM</strong> (Helms et al., 2014). That gives a range of 134–173g. Targeting 175g gives a small buffer above the upper end — appropriate given that you're in a caloric deficit and stress-elevated cortisol increases protein catabolism. Your current 150g is below optimal. The extra 25g/day is the single highest-leverage change you can make.</p>
+  </div>
+</div>
+
+<!-- ═══════════════ MEALS ═══════════════ -->
+<div class="section" id="meals">
+
+  <div class="sec-head">Optimised Daily Meal Plan</div>
+
+  <div class="adj-block" style="margin-bottom:1.2rem;">
+    <h4 class="red">Your current plan — honest audit</h4>
+    <p>Your existing food choices are <strong>fundamentally excellent</strong>. Chicken breast, rice, vegetables, Greek yogurt, oats — this is exactly what a recomp diet should look like. The changes below are about <strong>quantities, timing, and a few strategic additions</strong> — not a complete rebuild. Don't throw out what's working.</p>
+  </div>
+
+  <!-- BREAKFAST -->
+  <div class="meal-block">
+    <div class="meal-header">
+      <h4>Meal 1 · Breakfast — 7:00–8:00 AM</h4>
+      <div class="meal-macros">
+        <div class="mc">Protein: <span>52g</span></div>
+        <div class="mc">Carbs: <span>72g</span></div>
+        <div class="mc">Fat: <span>16g</span></div>
+        <div class="mc">Kcal: <span>~640</span></div>
+      </div>
+    </div>
+    <div class="meal-body">
+      <div class="meal-item"><span class="mi-qty">1 scoop (30g)</span><span class="mi-food">Whey protein</span><span class="mi-note">Keep as is</span></div>
+      <div class="meal-item"><span class="mi-qty">200g → 220g</span><span class="mi-food">Low-fat Greek yogurt</span><span class="mi-note">Slight increase</span></div>
+      <div class="meal-item"><span class="mi-qty">50g → 60g</span><span class="mi-food">Oats (dry weight)</span><span class="mi-note">Increase from 30g for more carbs</span></div>
+      <div class="meal-item"><span class="mi-qty">15g → 12g</span><span class="mi-food">Almonds</span><span class="mi-note">Slight reduce — fat managed elsewhere</span></div>
+      <div class="meal-item"><span class="mi-qty">10g</span><span class="mi-food">Chia seeds</span><span class="mi-note">Keep — fibre, omega-3, satiety</span></div>
+      <div class="meal-item"><span class="mi-qty">100ml</span><span class="mi-food">Oat milk</span><span class="mi-note">Keep as is</span></div>
+      <div class="meal-item"><span class="mi-qty">1 medium</span><span class="mi-food">Apple</span><span class="mi-note">Move to mid-morning if possible</span></div>
+    </div>
+    <div class="meal-change">Change: Increase oats to 60g for more training-day carbs. Total protein boosted by yogurt increase.</div>
+  </div>
+
+  <!-- MID MORNING -->
+  <div class="meal-block">
+    <div class="meal-header">
+      <h4>Meal 2 · Mid-Morning Protein Hit — 11:00–11:30 AM (NEW)</h4>
+      <div class="meal-macros">
+        <div class="mc">Protein: <span>35g</span></div>
+        <div class="mc">Carbs: <span>25g</span></div>
+        <div class="mc">Fat: <span>8g</span></div>
+        <div class="mc">Kcal: <span>~310</span></div>
+      </div>
+    </div>
+    <div class="meal-body">
+      <div class="meal-item"><span class="mi-qty">150g</span><span class="mi-food">Low-fat cottage cheese or Greek yogurt</span><span class="mi-note">~25g protein</span></div>
+      <div class="meal-item"><span class="mi-qty">1 large</span><span class="mi-food">Apple or banana</span><span class="mi-note">~25g carbs for energy</span></div>
+      <div class="meal-item"><span class="mi-qty">1 scoop</span><span class="mi-food">Whey (if no cottage cheese available)</span><span class="mi-note">Alternative option</span></div>
+    </div>
+    <div class="meal-change">NEW MEAL: This is the single most important addition. Closes the 5–6 hour protein gap between breakfast and lunch. Prevents muscle protein breakdown mid-morning. Takes 2 minutes to prepare.</div>
+  </div>
+
+  <!-- LUNCH -->
+  <div class="meal-block">
+    <div class="meal-header">
+      <h4>Meal 3 · Lunch — 1:00–2:00 PM</h4>
+      <div class="meal-macros">
+        <div class="mc">Protein: <span>55g</span></div>
+        <div class="mc">Carbs: <span>90g</span></div>
+        <div class="mc">Fat: <span>10g</span></div>
+        <div class="mc">Kcal: <span>~680</span></div>
+      </div>
+    </div>
+    <div class="meal-body">
+      <div class="meal-item"><span class="mi-qty">220g → 250g</span><span class="mi-food">Chicken breast (cooked weight)</span><span class="mi-note">Increase from 200g</span></div>
+      <div class="meal-item"><span class="mi-qty">220g → 250g</span><span class="mi-food">Cooked rice (white or basmati)</span><span class="mi-note">Increase on training days</span></div>
+      <div class="meal-item"><span class="mi-qty">150g</span><span class="mi-food">Boiled vegetables (broccoli/spinach/beans)</span><span class="mi-note">Keep, consider adding variety</span></div>
+      <div class="meal-item"><span class="mi-qty">1 medium</span><span class="mi-food">Banana</span><span class="mi-note">Keep — potassium for training</span></div>
+      <div class="meal-item"><span class="mi-qty">10ml</span><span class="mi-food">Olive oil on vegetables</span><span class="mi-note">NEW — healthy fat, hormones, micronutrient absorption</span></div>
+    </div>
+    <div class="meal-change">Change: Increase chicken to 250g, rice to 250g on training days (200g on rest days). Add olive oil for hormone support. Rest day: drop banana, reduce rice to 180g.</div>
+  </div>
+
+  <!-- PRE WORKOUT -->
+  <div class="meal-block">
+    <div class="meal-header">
+      <h4>Pre-Workout — 60–90 min before training</h4>
+      <div class="meal-macros">
+        <div class="mc">Protein: <span>0g</span></div>
+        <div class="mc">Carbs: <span>30–40g</span></div>
+        <div class="mc">Fat: <span>0g</span></div>
+        <div class="mc">Kcal: <span>~130</span></div>
+      </div>
+    </div>
+    <div class="meal-body">
+      <div class="meal-item"><span class="mi-qty">1 serving</span><span class="mi-food">Pre-workout supplement</span><span class="mi-note">Keep — caffeine + performance</span></div>
+      <div class="meal-item"><span class="mi-qty">1 medium + 1 small</span><span class="mi-food">Banana or 40g rice cakes</span><span class="mi-note">ADD — fast carbs for glycogen top-up</span></div>
+    </div>
+    <div class="meal-change">NEW ADDITION: Adding fast carbs pre-workout ensures glycogen availability for your heaviest sets. This directly improves performance and reduces cortisol spike from training-while-depleted. Do not train fasted.</div>
+  </div>
+
+  <!-- DINNER -->
+  <div class="meal-block">
+    <div class="meal-header">
+      <h4>Meal 4 · Dinner (Post-Workout) — Within 90 min of training</h4>
+      <div class="meal-macros">
+        <div class="mc">Protein: <span>55g</span></div>
+        <div class="mc">Carbs: <span>75g</span></div>
+        <div class="mc">Fat: <span>18g</span></div>
+        <div class="mc">Kcal: <span>~690</span></div>
+      </div>
+    </div>
+    <div class="meal-body">
+      <div class="meal-item"><span class="mi-qty">250g</span><span class="mi-food">Chicken breast (cooked weight)</span><span class="mi-note">Increase from 200g</span></div>
+      <div class="meal-item"><span class="mi-qty">220g</span><span class="mi-food">Cooked rice (training days)</span><span class="mi-note">Reduce to 120g on rest days</span></div>
+      <div class="meal-item"><span class="mi-qty">200g</span><span class="mi-food">Vegetables (steamed or stir-fried)</span><span class="mi-note">Increase from 150g</span></div>
+      <div class="meal-item"><span class="mi-qty">15ml</span><span class="mi-food">Olive oil or coconut oil for cooking</span><span class="mi-note">ADD — fat source, satiety</span></div>
+      <div class="meal-item"><span class="mi-qty">5g</span><span class="mi-food">Creatine monohydrate</span><span class="mi-note">Take with dinner — keep your current timing</span></div>
+    </div>
+    <div class="meal-change">Change: Post-workout dinner is critical. Increase protein to 250g chicken. The anabolic window is real but not as narrow as once thought — within 90 min is fine. Add cooking oil for fat balance.</div>
+  </div>
+
+  <!-- DAILY TOTALS -->
+  <div class="card full" style="margin-top:1rem;">
+    <div class="card-label">Daily Totals — Optimised Plan</div>
+    <table class="macro-table">
+      <thead>
+        <tr><th>Day Type</th><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fats</th><th>Deficit vs TEE</th></tr>
+      </thead>
+      <tbody>
+        <tr class="highlight"><td>Training Day (Mon/Tue/Thu/Fri)</td><td class="val val-green">~2,400 kcal</td><td class="val val-green">175g</td><td class="val val-green">280g</td><td class="val val-green">65g</td><td class="val val-amber">~444 kcal deficit</td></tr>
+        <tr><td>Rest Day (Wed/Sat/Sun)</td><td class="val val-green">~2,050 kcal</td><td class="val val-green">175g</td><td class="val val-amber">180g</td><td class="val val-green">70g</td><td class="val val-amber">~794 kcal deficit</td></tr>
+        <tr><td>Weekend (with cheat)</td><td class="val val-amber">~2,600 kcal</td><td class="val val-green">170g+</td><td class="val">varied</td><td class="val">varied</td><td class="val val-amber">~244 kcal deficit still</td></tr>
+        <tr><td>Weekly Average</td><td class="val val-green">~2,270 kcal</td><td class="val val-green">~175g</td><td class="val">~230g avg</td><td class="val">~67g avg</td><td class="val val-green">~574 kcal deficit</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════ PHASES ═══════════════ -->
+<div class="section" id="phases">
+
+  <div class="sec-head">12-Week Nutritional Phases</div>
+
+  <div class="phase-timeline" style="margin-bottom:1.5rem;">
+    <div class="phase-block phase-recomp">
+      <div class="ph-num">1</div>
+      <div class="ph-tag">Recomp</div>
+      <h4>Body Recomposition</h4>
+      <div class="ph-weeks">Weeks 1–4</div>
+      <ul>
+        <li>2,400 kcal training / 2,050 rest</li>
+        <li>Establish 4-meal protein distribution</li>
+        <li>Target: lose 0.5–0.8 kg fat, gain 0.3 kg muscle</li>
+        <li>Lock in consistency with new plan</li>
+        <li>Track everything — every meal</li>
+      </ul>
+    </div>
+    <div class="phase-block phase-cut">
+      <div class="ph-num">2</div>
+      <div class="ph-tag">Moderate Cut</div>
+      <h4>Accelerated Fat Loss</h4>
+      <div class="ph-weeks">Weeks 5–9</div>
+      <ul>
+        <li>Drop to 2,200 kcal training / 1,900 rest</li>
+        <li>Reduce rice by 40g on rest days</li>
+        <li>Protein stays at 175g — non-negotiable</li>
+        <li>Target: 0.7–1 kg fat loss per week</li>
+        <li>Reassess if performance drops</li>
+      </ul>
+    </div>
+    <div class="phase-block phase-build">
+      <div class="ph-num">3</div>
+      <div class="ph-tag">Strength Peak</div>
+      <h4>Maintenance + Strength</h4>
+      <div class="ph-weeks">Weeks 10–12</div>
+      <ul>
+        <li>Bring calories up to 2,600 kcal</li>
+        <li>Support Week 10 peak strength phase</li>
+        <li>Allow supercompensation for Week 12 test</li>
+        <li>Carbs increase around training days</li>
+        <li>Target: maintain fat, maximise performance</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card full" style="margin-bottom:1rem;">
+    <div class="card-label">Phase 1 weekly tracking targets</div>
+    <table class="macro-table">
+      <thead><tr><th>Week</th><th>Body Weight Target</th><th>Calories</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Week 1</td><td class="val">75.6 kg baseline</td><td class="val val-green">2,400 / 2,050</td><td>Establish new plan. No exceptions on protein.</td></tr>
+        <tr><td>Week 2</td><td class="val">75.0–75.3 kg</td><td class="val val-green">2,400 / 2,050</td><td>Expect weight fluctuation from creatine water — don't panic.</td></tr>
+        <tr><td>Week 3</td><td class="val">74.5–75.0 kg</td><td class="val val-green">2,400 / 2,050</td><td>Fat loss should be visible. Strength should be stable or rising.</td></tr>
+        <tr><td>Week 4</td><td class="val">74.0–74.5 kg</td><td class="val val-green">2,400 / 2,050</td><td>End of Phase 1. Review: if losing >1 kg/week, add 100 kcal. If not losing, subtract 100 kcal.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-label">Weekend cheat — managed protocol</div>
+      <h3>You can still enjoy weekends</h3>
+      <p>The plan allows for 1 cheat meal on Saturday (not the entire day). Before the cheat meal, eat your normal protein breakfast. After the cheat meal, return to clean eating. Keep protein at 175g even on cheat days. This approach maintains your weekly average deficit at ~574 kcal regardless of what you eat on Saturday evening.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">When to recalibrate</div>
+      <h3>Auto-regulate every 4 weeks</h3>
+      <p>If body weight drops more than 1 kg/week for 2 consecutive weeks: add 150 kcal to training days. If body weight doesn't move for 2 weeks: subtract 150 kcal from rest days first. Never drop below 1,800 kcal regardless of circumstances — below this, muscle catabolism accelerates sharply.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SUPPLEMENTS ═══════════════ -->
+<div class="section" id="supplements">
+
+  <div class="sec-head">Supplement Protocol</div>
+
+  <div class="callout">
+    <span class="callout-icon">✓ KEEP</span>
+    <div class="callout-body">
+      <h4>Creatine Monohydrate — 5g/day</h4>
+      <p>You're doing this right. Started January 2026 — you're now in the saturation phase. <strong>Keep taking every day, including rest days.</strong> Timing doesn't matter as much as consistency. Taking with dinner (your largest meal) is fine. Do not cycle off. Creatine increases muscle cell hydration (contributing to that initial weight gain) and directly enhances phosphocreatine regeneration — more ATP available = more reps at heavy loads = more muscle stimulus. This is the single most evidence-backed supplement that exists. Your Phase Angle of 6.7° will improve further as cell hydration increases.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="callout-icon">✓ KEEP</span>
+    <div class="callout-body">
+      <h4>Whey Protein — 1 scoop/day (breakfast)</h4>
+      <p>Keep at breakfast. If you adopt the mid-morning meal, consider splitting the scoop: <strong>half at breakfast, half mid-morning</strong> with cottage cheese — this extends the leucine stimulus across the morning window. Whey is fast-digesting — ideal at breakfast. Casein or Greek yogurt serves better as a pre-bed protein source.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="callout-icon">✓ KEEP</span>
+    <div class="callout-body">
+      <h4>Pre-Workout — Continue</h4>
+      <p>Caffeine at 3–6 mg/kg is ergogenic for strength performance. At 75.6 kg that's 225–450 mg. Most pre-workouts provide 150–300 mg. Fine. <strong>Do not take within 6 hours of sleep</strong> — this is critical given your job search stress is already affecting sleep quality. If you train after 7 PM, consider switching to a stimulant-free pre-workout or using just black coffee at 100–150 mg.</p>
+    </div>
+  </div>
+
+  <div class="callout" style="border-left: 3px solid var(--gold); background: rgba(138,111,46,0.06);">
+    <span class="callout-icon" style="background:var(--gold);">+ ADD</span>
+    <div class="callout-body">
+      <h4>Vitamin D3 + K2 — 2,000–4,000 IU D3 + 100–200 mcg K2 daily</h4>
+      <p>At your scan date (Feb 7), Overland Park Kansas receives minimal UV — you are almost certainly deficient. Vitamin D deficiency directly reduces testosterone production, impairs muscle protein synthesis, and worsens cortisol regulation. <strong>This is especially critical given your job search stress.</strong> Take with your fattiest meal (dinner with olive oil). K2 ensures the calcium D3 mobilises goes to bones, not arteries. Cost: ~$10/month. Impact: significant. Non-optional addition.</p>
+    </div>
+  </div>
+
+  <div class="callout" style="border-left: 3px solid var(--gold); background: rgba(138,111,46,0.06);">
+    <span class="callout-icon" style="background:var(--gold);">+ ADD</span>
+    <div class="callout-body">
+      <h4>Magnesium Glycinate — 300–400 mg before bed</h4>
+      <p>Job search stress depletes magnesium rapidly (elevated cortisol = increased magnesium excretion). Magnesium deficiency disrupts sleep quality, increases anxiety, and impairs muscle recovery. Glycinate form is highly bioavailable and does not cause digestive issues. <strong>Take 30–60 min before sleep.</strong> You will notice improved sleep depth within 2 weeks. Better sleep = lower cortisol = better fat loss = better muscle building. This is not optional given your stress situation.</p>
+    </div>
+  </div>
+
+  <div class="callout" style="border-left: 3px solid var(--green2); background: rgba(46,102,66,0.06);">
+    <span class="callout-icon" style="background:var(--green);">CONSIDER</span>
+    <div class="callout-body">
+      <h4>Omega-3 Fish Oil — 2–3g EPA+DHA daily</h4>
+      <p>Your chia seeds provide ALA (plant-based omega-3) but ALA conversion to EPA/DHA is poor (~5–10%). EPA and DHA directly reduce visceral adipose tissue inflammation, improve insulin sensitivity, and reduce training-induced muscle damage. Given your VAT is already "Increased," this is a targeted intervention. <strong>2 fish oil capsules with breakfast, 1 with dinner.</strong> Look for a product providing at least 600mg EPA + 400mg DHA per serving.</p>
+    </div>
+  </div>
+
+  <div class="card full" style="margin-top:1rem;">
+    <div class="card-label">What you do not need</div>
+    <h3>Do not add anything else</h3>
+    <p style="margin-top:0.4rem; font-size:13px; color:var(--muted); line-height:1.7;">Fat burners, BCAAs (redundant at your protein intake), glutamine, testosterone boosters, or any supplement marketed for "cutting" — none of these have meaningful evidence at your level. Your money is better spent on food quality. The supplements above (creatine, D3, magnesium, omega-3) have the most robust evidence base of any non-pharmaceutical interventions for your specific goals and situation.</p>
+  </div>
+</div>
+
+<!-- ═══════════════ STRESS ═══════════════ -->
+<div class="section" id="stress">
+
+  <div class="sec-head">Stress Management & Recovery Protocol</div>
+
+  <div class="verdict" style="margin-bottom:1.5rem;">
+    <div class="v-label">Critical context</div>
+    <h2>Job search stress is actively working<br>against your body recomposition.</h2>
+    <p>Chronic psychological stress elevates cortisol. Elevated cortisol <strong>directly promotes visceral fat accumulation</strong> (your VAT is already in the "Increased" zone at 26), <strong>suppresses testosterone</strong> (your primary anabolic hormone), <strong>impairs sleep architecture</strong> (disrupting GH release which drives overnight muscle repair), and <strong>reduces insulin sensitivity</strong> (making fat storage more likely even in a caloric deficit). This is not abstract — it is the biological mechanism behind why people get fatter under stress even when eating the same. Managing this is as important as any training variable.</p>
+  </div>
+
+  <div class="stress-grid" style="margin-bottom:1rem;">
+    <div class="stress-card" style="background:rgba(46,102,66,0.06); border-color:rgba(46,102,66,0.2);">
+      <h4 style="color:var(--green);">Non-negotiable recovery pillars</h4>
+      <ul>
+        <li>Sleep 7.5–8.5 hours. Set a consistent bedtime. This is the highest-leverage intervention available.</li>
+        <li>No screens 45 min before bed — cortisol from blue light directly delays sleep onset.</li>
+        <li>Magnesium glycinate 300mg, 45 min before sleep (see supplements).</li>
+        <li>Training is the outlet, not the punishment — do not add extra sessions during stress spikes.</li>
+        <li>10-min walk after dinner — reduces cortisol, improves glucose partitioning, lowers VAT.</li>
+      </ul>
+    </div>
+    <div class="stress-card" style="background:rgba(184,92,42,0.05); border-color:rgba(184,92,42,0.2);">
+      <h4 style="color:var(--accent);">What stress does to your results</h4>
+      <ul>
+        <li>Elevated cortisol → muscle protein breakdown (catabolism) even in caloric surplus.</li>
+        <li>Cortisol → VAT deposition — your 2.3L VAT is partially stress-driven.</li>
+        <li>Poor sleep → reduced GH release → slowed muscle repair overnight.</li>
+        <li>Chronic stress → reduced testosterone → harder to build muscle.</li>
+        <li>Stress eating → binge pattern on weekends → disrupts weekly deficit.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card full" style="margin-bottom:1rem;">
+    <div class="card-label">Practical stress protocol — daily</div>
+    <table class="weekend-table">
+      <thead><tr><th>Time</th><th>Protocol</th><th>Why it works</th></tr></thead>
+      <tbody>
+        <tr><td>Morning</td><td>5–10 min sunlight exposure on waking (window or outside)</td><td>Sets circadian cortisol peak at correct time, preventing evening cortisol elevation that disrupts sleep</td></tr>
+        <tr><td>Pre-training</td><td>Set a clear end-time for job searching before gym. Do not mix.</td><td>Compartmentalising reduces rumination-induced cortisol during training, improving session quality</td></tr>
+        <tr><td>Post-training</td><td>10-min walk. No phone. Just walk.</td><td>Active recovery, cortisol clearance, dopamine upregulation without digital stimulus</td></tr>
+        <tr><td>Evening</td><td>Journaling: 3 things done today + 1 thing for tomorrow</td><td>Reduces anticipatory anxiety (a primary driver of evening cortisol elevation) by externalising to-do list</td></tr>
+        <tr><td>Pre-bed</td><td>Magnesium glycinate + room temp at 17–19°C if possible</td><td>Cooler core temperature is required for sleep onset. Magnesium reduces nervous system activation.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-label">About weekend cheat meals and stress</div>
+      <h3>Reward system — structure it</h3>
+      <p>Your weekend "cheating" is partially a stress response — your brain seeking dopamine from food because job searching is depleting and unrewarding. This is normal and human. The solution isn't willpower — it's structure. <strong>Pick one meal on Saturday evening as your planned cheat.</strong> Give it permission. Outside that window, eat your plan. This removes the guilt cycle (cheat → guilt → restrict → cheat again) that derails most people.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Training as stress outlet — risks</div>
+      <h3>Don't over-train when stressed</h3>
+      <p>When job searching is going badly, the temptation is to train harder as the one thing you control. Resist this. Adding extra sessions during stress spikes increases cortisol further, impairs recovery, and increases injury risk. <strong>Stick to the 4-day programme.</strong> If you need an outlet, add a 30-min walk — not another training session. Your results come from recovery, not volume.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ TARGETS ═══════════════ -->
+<div class="section" id="targets">
+
+  <div class="sec-head">12-Week Body Composition Targets</div>
+
+  <div class="verdict" style="margin-bottom:1.5rem;">
+    <div class="v-label">Realistic expectations — natural intermediate</div>
+    <h2>What 12 weeks of this plan<br>should actually look like.</h2>
+    <p>These are <strong>realistic conservative targets</strong> for a natural intermediate athlete in a moderate deficit. You will not gain 5 kg of muscle in 12 weeks — that is not physiologically possible without steroids. What you <em>will</em> do is shift your muscle-to-fat ratio meaningfully, dramatically improve your TRU score, bring VAT back into the green zone, and set new personal records on all four main lifts. That combination is elite-tier progress for 12 weeks.</p>
+  </div>
+
+  <div class="target-row" style="margin-bottom:0.8rem;">
+    <div class="target-cell">
+      <div class="tc-label">Body Weight</div>
+      <div class="tc-now">Now: 75.6 kg</div>
+      <div class="tc-goal">72–73 kg</div>
+      <div class="tc-change">−2.5–3.5 kg</div>
+    </div>
+    <div class="target-cell">
+      <div class="tc-label">Body Fat %</div>
+      <div class="tc-now">Now: 26.2%</div>
+      <div class="tc-goal">22–23%</div>
+      <div class="tc-change">−3–4% points</div>
+    </div>
+    <div class="target-cell">
+      <div class="tc-label">Fat Mass (lbs)</div>
+      <div class="tc-now">Now: 43.6 lbs</div>
+      <div class="tc-goal">~35–37 lbs</div>
+      <div class="tc-change">−6–8 lbs fat</div>
+    </div>
+    <div class="target-cell">
+      <div class="tc-label">SMM</div>
+      <div class="tc-now">Now: 59.2 lbs</div>
+      <div class="tc-goal">60–62 lbs</div>
+      <div class="tc-change">+1–3 lbs muscle</div>
+    </div>
+  </div>
+
+  <div class="target-row" style="margin-bottom:1.5rem;">
+    <div class="target-cell">
+      <div class="tc-label">Visceral Fat</div>
+      <div class="tc-now">Now: 2.3 L</div>
+      <div class="tc-goal">&lt; 2.1 L</div>
+      <div class="tc-change">Back to green</div>
+    </div>
+    <div class="target-cell">
+      <div class="tc-label">TRU Score</div>
+      <div class="tc-now">Now: 97 (Bronze)</div>
+      <div class="tc-goal">108–115</div>
+      <div class="tc-change">Silver tier</div>
+    </div>
+    <div class="target-cell">
+      <div class="tc-label">SMM Percentile</div>
+      <div class="tc-now">Now: 38th</div>
+      <div class="tc-goal">45–55th</div>
+      <div class="tc-change">+7–17 percentile</div>
+    </div>
+    <div class="target-cell">
+      <div class="tc-label">Phase Angle</div>
+      <div class="tc-now">Now: 6.7° (87th)</div>
+      <div class="tc-goal">6.8–7.0°</div>
+      <div class="tc-change">Maintain/improve</div>
+    </div>
+  </div>
+
+  <div class="card full" style="margin-bottom:1rem;">
+    <div class="card-label">Strength targets — Week 12 1RM test</div>
+    <table class="macro-table">
+      <thead><tr><th>Lift</th><th>Current 1RM</th><th>Week 12 Target</th><th>% Improvement</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Bench Press</td><td class="val">170 lb</td><td class="val val-green">178–182 lb</td><td class="val val-green">+5–7%</td><td>Achievable with consistent progression + increased calories</td></tr>
+        <tr><td>Deadlift</td><td class="val">275 lb</td><td class="val val-green">290–300 lb</td><td class="val val-green">+5–9%</td><td>Biggest gains expected — largest posterior chain development potential</td></tr>
+        <tr><td>Back Squat</td><td class="val">225 lb</td><td class="val val-green">240–248 lb</td><td class="val val-green">+7–10%</td><td>More carbs pre-training + ankle mobility work = significant squat improvement</td></tr>
+        <tr><td>OHP</td><td class="val">70 lb</td><td class="val val-green">78–83 lb</td><td class="val val-green">+11–18%</td><td>Biggest % gain expected — this lift is most lagging relative to your stats</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card full">
+    <div class="card-label">The rules that decide everything</div>
+    <ol class="rule-list">
+      <li><strong>Hit 175g protein every single day.</strong> Training day, rest day, cheat day — doesn't matter. Protein is the non-negotiable variable.</li>
+      <li><strong>Weigh yourself every morning after waking, before eating or drinking.</strong> Log it. Take a 7-day average. Judge your progress on the average, not the daily fluctuation. Creatine and food volume cause ±1–2 kg daily swings.</li>
+      <li><strong>Take progress photos every 4 weeks, not every day.</strong> Body composition changes slower than emotion. Weekly photos create anxiety. Monthly photos show genuine progress.</li>
+      <li><strong>Do not reduce calories if strength is going up.</strong> Strength gains while losing weight = you are building muscle and losing fat simultaneously. Do not interfere with a process that's working.</li>
+      <li><strong>Sleep is the variable that everything else runs on.</strong> If your sleep drops below 6 hours for 3+ consecutive days: reduce training intensity temporarily, do not add extra sessions, and address the sleep before adjusting nutrition.</li>
+      <li><strong>The weekend cheat is one meal, not one day.</strong> One meal of whatever you want: fine. One full day of eating whatever: this eliminates your weekly deficit entirely and potentially puts you in surplus. The difference matters over 12 weeks.</li>
+      <li><strong>Stress and cortisol are training variables.</strong> Treat them with the same seriousness as your lifting programme. A week of high job search stress requires a recovery intervention — magnesium, sleep, walks — not an extra gym session.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
